@@ -1,6 +1,7 @@
 """Small CPU SFT diagnostic. Only assistant tokens and EOS contribute to loss.
 Keeps original checkpoint immutable and supports exact same-plan resume.
 """
+from optim import adamw_groups
 import argparse
 import hashlib
 import json
@@ -104,7 +105,7 @@ def run(args):
         set_seed(args.seed)
         model=NEXTModel(config)
         model.load_state_dict(c['model_state_dict'],strict=True)
-        optimizer=torch.optim.AdamW(model.parameters(),lr=args.lr,weight_decay=.01)
+        optimizer=torch.optim.AdamW(adamw_groups(model,.01),lr=args.lr)
         scheduler=make_scheduler(optimizer,total_steps)
         progress={'epoch':0,'next_batch':0,'metrics':{}}
         step=0

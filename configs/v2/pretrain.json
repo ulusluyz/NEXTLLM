@@ -29,5 +29,7 @@
   "save_every_seconds": 300,
   "keep_checkpoints": 3,
   "seed": 42,
-  "minimum_host_memory_gib": 32
+  "minimum_host_memory_gib": 32,
+  "token_budget_unit": "input_stream_tokens",
+  "loss_boundary_policy": "mask_eos_to_bos"
 }

@@ -105,3 +105,7 @@ Bu hazırlığın kodu, ayarları, tokenizer'ı ve raporları GitHub deposunda; 
 - Yerel toplam doğrulama: 122 test. Paddingli/paddingsiz gradient referansı, tekli/toplu çıktı eşitliği, cache açık/kapalı eşitliği, tüm olası yollarla beam puanı karşılaştırması ve CLI testleri dahil.
 
 Bu güncelleme büyük modelin eğitimini tamamlamaz; encoder veya cross-attention eklenmesini gerektirmez. GPU üzerinde performans ve dil yeteneği doğrulaması ayrı işlerdir. Önceki hazırlık arşivi sabit kalır; güncel kod Git dalındadır.
+
+## Son inceleme düzeltmeleri
+
+RMSNorm decay grubu, fiziksel RAM ön kontrolü, EOS→BOS loss/perplexity maskesi ve arşivin Git LFS'e geçişi uygulandı. Önceki optimizer grupları veya kod imzası değiştiğinde exact resume sessizce sürmez. Güncel toplam doğrulama 137 CPU testidir; [ayrıntılar](REVIEW_FIXES.md). Eski arşiv blob'u Git geçmişinde korunur; depo geçmişi küçültülmüş sayılmaz.

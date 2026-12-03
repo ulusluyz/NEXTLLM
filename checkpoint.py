@@ -183,6 +183,9 @@ def load_checkpoint(filepath, model, optimizer=None, scheduler=None, device="cpu
         raise ValueError("Checkpoint configuration does not match model")
     if tokenizer is not None and checkpoint.get("tokenizer_hash") != tokenizer.fingerprint:
         raise ValueError("Checkpoint tokenizer does not match supplied tokenizer")
+    if optimizer is not None and checkpoint.get('optimizer_state_dict') is not None:
+        if len(optimizer.param_groups)!=len(checkpoint['optimizer_state_dict']['param_groups']):
+            raise ValueError('Optimizer grouping changed; exact resume is incompatible. Use weight-only initialization in a new run (train.py --init_from); existing checkpoints are unchanged.')
     model.load_state_dict(checkpoint["model_state_dict"])
     for obj, key in ((optimizer, "optimizer_state_dict"), (scheduler, "scheduler_state_dict"),
                      (scaler, "scaler_state_dict")):

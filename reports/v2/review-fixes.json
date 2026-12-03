@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "baseline_tests": 122,
+  "current_tests": 137,
+  "rmsnorm_decay": "fixed: 0.0 decay for norm/bias; tied matrices appear once",
+  "physical_ram": "fixed: physical/sysconf capacity and available RAM, tighter cgroup bounds, fail closed when unknown",
+  "document_boundary_loss": "fixed: EOS->BOS targets masked in both pretraining and PPL",
+  "training_token_budget_unit": "input_stream_tokens; supervised loss_targets_seen tracked separately",
+  "archive": "Git LFS upload succeeded; isolated download verification in lfs-readback.json",
+  "historical_archive_blob_removed": false,
+  "history_rewritten": false,
+  "legacy_weights_unchanged": true,
+  "packed_token_sha256_unchanged": true,
+  "production_training_started": false,
+  "gpu_tests_run": false,
+  "masked_eos_bos_transitions": {
+    "train": 40754,
+    "val": 3411,
+    "test": 3612
+  },
+  "sources_sha256": {
+    "optim.py": "21ee6546234c0ffc841c955b4714b1496579562885672e688647a53d5c69517e",
+    "checkpoint.py": "07c8c5d5b28f260f2aa53b6a369722a7c44f7aa2238285972cefc3897adf6dc0",
+    "nextllm_v2/data.py": "b16397aff3276bf2e262ee752449711aae82baf30aa12e954f11f1e85a001f44",
+    "nextllm_v2/planning.py": "470e19291a7de5772e8cba702224a01d11c7dc48ab396f45fe39c4c5f84816e3",
+    "nextllm_v2/trainer.py": "5793eca18c7669dbd7bc6643096e879d1b1cbc1e4f8bfbbbc068b000bf063b78",
+    "nextllm_v2/evaluation.py": "91b97e61af640aefc9868e2d197d49f4c1bf48a9dd5a35241bdc4b303acf21ac"
+  }
+}

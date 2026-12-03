@@ -1,5 +1,13 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — İnceleme düzeltmeleri
+
+- Norm/bias parametreleri AdamW decay dışına alındı; tied ağırlıklar tekilleştirilir.
+- Fiziksel RAM, sysconf ve cgroup v1/v2 toplam/kullanılabilir bellek ön kontrolleri eklendi; bilinmeyen kapasiteyle eğitim başlatılmaz.
+- EOS→BOS hedefleri temel eğitim loss'u ve perplexity dışında tutulur; giriş token bütçesiyle loss hedef sayımı ayrı izlenir.
+- Arşiv Git LFS'e taşındı; eski commit'ler ve içlerindeki blob korunur.
+- 137 yerel CPU testi; gerçek 1B eğitimi yapılmadı.
+
 ## 2026-12-03 — Padding ve üretim desteği
 
 - Decoder attention maskesi, soldan/sağdan padding ve maskeden çıkarılan RoPE pozisyonları eklendi; causal ve cache maskeleri birlikte uygulanır.

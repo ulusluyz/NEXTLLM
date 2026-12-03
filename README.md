@@ -15,7 +15,7 @@ Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi bek
 
 Yeni hedef **1.012.500.480 parametre**, 4096 token bağlamdır. 32.768 parçalık
 Türkçe tokenizer eğitildi; temel eğitim ve SFT için kayıt/devam altyapısı ile
-MELA araç katmanı hazırlandı. Padding/toplu üretim/beam search güncellemesiyle yerel doğrulamada **122 test geçti**.
+MELA araç katmanı hazırlandı. Padding/toplu üretim/beam search ve inceleme düzeltmeleriyle yerel doğrulamada **137 test geçti**.
 
 **Yeni 1B model eğitilmedi; doğrulanmış sohbet modeli henüz yok.** Bu ortamda
 GPU, yeterli RAM/disk ve hedefin gerektirdiği geniş korpus bulunmuyor. Eski
@@ -25,10 +25,14 @@ Ayrıntılar ve komutlar: [NEXTLLM_V2.md](NEXTLLM_V2.md).
 Hazırlanmış veri, tokenizer ve kaynak paketi:
 [V2 hazırlık sürümü](https://github.com/ulusluyz/NEXTLLM/releases/tag/v2-preparation-2026-12-03).
 Hazırlanmış korpusun yaklaşık 95 MB'lık sıkıştırılmış paketi
-[`packages/`](packages/) altında tutulur. Ham Wikipedia parquet dosyaları ve
+[`packages/`](packages/) altında **Git LFS** ile yönetilir; indirme adımları oradadır. Ham Wikipedia parquet dosyaları ve
 model ağırlıkları depoya eklenmez. Arşivi ayrı bir klasöre çıkartıp
 `NEXTLLM/data/` altından gereken verileri güncel checkout'a kopyalayın.
 
+
+İncelemedeki RMSNorm decay, fiziksel RAM ve belge sınırı loss bulgularının
+düzeltmeleri: [REVIEW_FIXES.md](REVIEW_FIXES.md). Eski Git geçmişindeki arşiv
+kopyası korunur; bu geçiş geçmişi yeniden yazmaz.
 
 ## Padding, toplu üretim ve beam search
 

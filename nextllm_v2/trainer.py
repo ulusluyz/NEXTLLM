@@ -12,6 +12,7 @@ from model import NEXTModel
 from checkpoint import find_latest_checkpoint,restore_rng
 from recovery import StopRequest,TrainingLock,ResumableBatchSampler
 from utils import set_seed
+from optim import adamw_groups
 from . import bundles
 from .data import PackedDataset,ChatDataset,collate
 from .planning import ROOT,read_json,file_sha,canonical_sha,parameter_count,preflight
@@ -46,7 +47,7 @@ def train(plan,*,qualification=False,stop_after_steps=None):
         if file_sha(manifest[split]['file'])!=manifest[split]['sha256']:raise ValueError('Data checksum mismatch')
     fingerprint=canonical_sha(manifest)
     if plan['phase']=='pretrain':
-        dataset=PackedDataset(manifest['train']['file'],plan['sequence_length'])
+        dataset=PackedDataset(manifest['train']['file'],plan['sequence_length'],tokenizer.bos_id,tokenizer.eos_id)
         make_batch=None
     elif plan['phase']=='sft':
         dataset=ChatDataset(_rows(manifest['train']['file']),tokenizer,plan['sequence_length'])
@@ -64,17 +65,17 @@ def train(plan,*,qualification=False,stop_after_steps=None):
     output=Path(plan['output_dir'])
     with TrainingLock(output):
         device=torch.device('cpu' if qualification else 'cuda')
-        implementation=['model.py','config.py','checkpoint.py','recovery.py','attention.py','transformer_block.py','embeddings.py','rmsnorm.py','mlp.py','rope.py','lm_head.py','utils.py','nextllm_v2/trainer.py','nextllm_v2/bundles.py','nextllm_v2/data.py','nextllm_v2/tokenization.py']
+        implementation=['model.py','config.py','checkpoint.py','recovery.py','attention.py','transformer_block.py','embeddings.py','rmsnorm.py','mlp.py','rope.py','lm_head.py','utils.py','nextllm_v2/trainer.py','nextllm_v2/bundles.py','nextllm_v2/data.py','nextllm_v2/tokenization.py','optim.py']
         runtime={'torch':str(torch.__version__),'python':platform.python_version(),'device':device.type,
                  'cuda':torch.version.cuda,'implementation_sha256':canonical_sha({p:file_sha(ROOT/p) for p in implementation})}
         set_seed(plan['seed'])
         model=NEXTModel(ModelConfig(**config)).to(device)
         model.gradient_checkpointing=plan['gradient_checkpointing']
-        optimizer=torch.optim.AdamW(model.parameters(),lr=plan['learning_rate'],betas=tuple(plan['betas']),
+        optimizer=torch.optim.AdamW(adamw_groups(model,plan['weight_decay']),lr=plan['learning_rate'],betas=tuple(plan['betas']),
                                     weight_decay=plan['weight_decay'],fused=device.type=='cuda')
         scheduler=scheduler_for(optimizer,total_steps,plan['warmup_steps'],plan['min_lr_ratio'])
         path=find_latest_checkpoint(output)
-        step=0;progress={'epoch':0,'next_batch':0,'tokens_seen':0,'complete':False}
+        step=0;progress={'epoch':0,'next_batch':0,'tokens_seen':0,'loss_targets_seen':0,'complete':False}
         if path:
             saved,stored_tokenizer=bundles.read(path,str(device))
             info=saved['extra_info']
@@ -126,30 +127,33 @@ def train(plan,*,qualification=False,stop_after_steps=None):
                 model.train()
                 for index,(x,y) in enumerate(loader,start=start):
                     x=x.to(device);y=y.to(device)
+                    input_tokens=y.numel()
                     if plan['phase']=='pretrain':
                         remaining=plan['target_tokens']-progress['tokens_seen']
                         flat=y.reshape(-1)
                         if remaining<flat.numel():flat[int(remaining):]=-100
+                        input_tokens=min(remaining,flat.numel())
                     targets=int((y!=-100).sum())
-                    if targets<=0:raise RuntimeError('No targets remain at an optimizer boundary')
                     context=torch.autocast(device_type='cuda',dtype=torch.bfloat16) if device.type=='cuda' else nullcontext()
                     with context:
                         logits=model(x,attention_mask=x.ne(tokenizer.pad_id)) if plan['phase']=='sft' else model(x)
                         loss=F.cross_entropy(logits.float().reshape(-1,config['vocab_size']),y.reshape(-1),ignore_index=-100,reduction='sum')
                     if not bool(torch.isfinite(loss)):raise RuntimeError('Non-finite training loss; last durable checkpoint retained')
                     loss.backward();micro+=1;valid_targets+=targets;loss_sum+=float(loss.detach())
-                    progress['tokens_seen']+=targets
+                    progress['tokens_seen']+=input_tokens if plan['phase']=='pretrain' else targets
+                    progress['loss_targets_seen']+=targets
                     last_batch=index+1==batches
                     reached=plan['phase']=='pretrain' and progress['tokens_seen']>=plan['target_tokens']
                     progress['epoch']=epoch+1 if last_batch else epoch
                     progress['next_batch']=0 if last_batch else index+1
                     if micro==accumulation or last_batch or reached:
-                        for parameter in model.parameters():
-                            if parameter.grad is not None:parameter.grad.div_(valid_targets)
-                        torch.nn.utils.clip_grad_norm_(model.parameters(),plan['gradient_clip'],error_if_nonfinite=True)
-                        optimizer.step();scheduler.step();optimizer.zero_grad(set_to_none=True)
-                        step+=1
-                        progress['last_train_loss']=loss_sum/valid_targets
+                        if valid_targets:
+                            for parameter in model.parameters():
+                                if parameter.grad is not None:parameter.grad.div_(valid_targets)
+                            torch.nn.utils.clip_grad_norm_(model.parameters(),plan['gradient_clip'],error_if_nonfinite=True)
+                            optimizer.step();scheduler.step();step+=1
+                        optimizer.zero_grad(set_to_none=True)
+                        progress['last_train_loss']=loss_sum/valid_targets if valid_targets else None
                         print(json.dumps({'step':step,'tokens_seen':progress['tokens_seen'],'train_loss':progress['last_train_loss'],'learning_rate':scheduler.get_last_lr()[0]}),flush=True)
                         micro=0;valid_targets=0;loss_sum=0.
                         progress['complete']=bool(reached or (plan['phase']=='sft' and epoch+1==max_epochs and last_batch))

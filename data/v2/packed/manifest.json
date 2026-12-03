@@ -6,16 +6,24 @@
   "train": {
     "file": "data/v2/packed/train.bin",
     "tokens": 16025695,
-    "sha256": "07cac8a2345eadddf583268beb1833fcd27c3bdeb45c5cb8bf90ceb37e777474"
+    "sha256": "07cac8a2345eadddf583268beb1833fcd27c3bdeb45c5cb8bf90ceb37e777474",
+    "masked_eos_bos_transitions": 40754,
+    "unmasked_stream_targets": 15984940
   },
   "val": {
     "file": "data/v2/packed/val.bin",
     "tokens": 1403489,
-    "sha256": "7bd0100d315a1de892b1aef2c5ac44125ffd59dc41a7f8b0a2b79919ac2297b9"
+    "sha256": "7bd0100d315a1de892b1aef2c5ac44125ffd59dc41a7f8b0a2b79919ac2297b9",
+    "masked_eos_bos_transitions": 3411,
+    "unmasked_stream_targets": 1400077
   },
   "test": {
     "file": "data/v2/packed/test.bin",
     "tokens": 1426411,
-    "sha256": "0cbfa0a54d808d27dcf4ba3799d1d8cb22da26c925d094372401bd2bdca52839"
-  }
+    "sha256": "0cbfa0a54d808d27dcf4ba3799d1d8cb22da26c925d094372401bd2bdca52839",
+    "masked_eos_bos_transitions": 3612,
+    "unmasked_stream_targets": 1422798
+  },
+  "loss_boundary_policy": "mask_eos_to_bos",
+  "token_budget_unit": "input_stream_tokens"
 }

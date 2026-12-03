@@ -28,17 +28,18 @@ for split in ['val','test']:
     report['held_out_compression'][split]={'characters':chars,'tokens':tokens,'characters_per_token':chars/tokens}
 Path('reports/v2/tokenizer.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 packed=root/'packed';packed.mkdir(parents=True,exist_ok=True)
-p={'runtime':'nextllm-v2','tokenizer_fingerprint':t.fingerprint,'dtype':'uint32-little-endian','corpus_manifest_sha256':file_sha(source/'manifest.json')}
+p={'runtime':'nextllm-v2','tokenizer_fingerprint':t.fingerprint,'dtype':'uint32-little-endian','loss_boundary_policy':'mask_eos_to_bos','token_budget_unit':'input_stream_tokens','corpus_manifest_sha256':file_sha(source/'manifest.json')}
 for split in ['train','val','test']:
-    count=0;file=packed/f'{split}.bin';temporary=file.with_suffix('.tmp')
+    count=0;documents=0;file=packed/f'{split}.bin';temporary=file.with_suffix('.tmp')
     with temporary.open('wb') as stream:
         for text in texts(split):
+            documents+=1
             ids=[t.bos_id]+t.encode(text)+[t.eos_id]
             a=array.array('I',ids)
             if sys.byteorder!='little':a.byteswap()
             stream.write(a.tobytes());count+=len(ids)
     temporary.replace(file)
-    p[split]={'file':str(file),'tokens':count,'sha256':file_sha(file)}
+    p[split]={'file':str(file),'tokens':count,'sha256':file_sha(file),'masked_eos_bos_transitions':max(0,documents-1),'unmasked_stream_targets':max(0,count-1-max(0,documents-1))}
     print('Packed',split,count,'tokens',flush=True)
 (packed/'manifest.json').write_text(json.dumps(p,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False,indent=2))

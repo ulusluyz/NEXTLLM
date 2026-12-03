@@ -22,6 +22,28 @@ def repetition(text):
     w=normalize(text).split();grams=[tuple(w[i:i+4]) for i in range(len(w)-3)]
     return (len(grams)-len(set(grams)))/len(grams) if grams else 0.
 
+def language_statistics(model,dataset,device,*,max_target_tokens=131072,use_bf16=False):
+    """PPL numerator and denominator both exclude ignored document-boundary targets."""
+    from contextlib import nullcontext
+    if max_target_tokens<=0:raise ValueError('Evaluation budget must be positive')
+    loss_sum=0.;targets=0;masked=0
+    model.eval()
+    with torch.inference_mode():
+        for x,y in dataset:
+            if targets>=max_target_tokens:break
+            x=x[None].to(device);y=y.to(device)
+            context=torch.autocast('cuda',dtype=torch.bfloat16) if use_bf16 else nullcontext()
+            with context:logits=model(x)
+            valid=y!=-100;masked+=int((~valid).sum())
+            selected=valid.nonzero(as_tuple=True)[0][:max_target_tokens-targets]
+            if not selected.numel():continue
+            loss_sum+=float(F.cross_entropy(logits[0,selected].float(),y[selected],reduction='sum'))
+            targets+=selected.numel()
+    if not targets:raise ValueError('No supervised language targets')
+    return {'target_tokens':targets,'masked_boundary_targets':masked,'loss_sum':loss_sum,
+            'perplexity':math.exp(min(700,loss_sum/targets)),
+            'boundary_policy':'mask_eos_to_bos'}
+
 def evaluate(checkpoint,output,phase,*,split='val',max_language_tokens=131072):
     if phase not in ['pretrain','assistant'] or split not in ['val','test']:raise ValueError('Invalid evaluation phase/split')
     saved,tok=bundles.read(checkpoint)
@@ -36,17 +58,10 @@ def evaluate(checkpoint,output,phase,*,split='val',max_language_tokens=131072):
     device='cuda' if torch.cuda.is_available() else 'cpu'
     if device=='cpu':raise RuntimeError('Production evaluation requires the prepared GPU runtime; no silent tiny model fallback')
     model=NEXTModel(ModelConfig(**saved['config'])).to(device);model.load_state_dict(saved['model_state_dict']);model.eval()
-    dataset=PackedDataset(spec['file'],saved['config']['max_seq_len']);loss_sum=0.;targets=0
-    with torch.inference_mode():
-        for x,y in dataset:
-            if targets>=max_language_tokens:break
-            x=x[None].to(device);y=y.to(device)
-            with torch.autocast('cuda',dtype=torch.bfloat16):logits=model(x)
-            n=min(len(y),max_language_tokens-targets)
-            loss_sum+=float(F.cross_entropy(logits[0,:n].float(),y[:n],reduction='sum'));targets+=n
-    perplexity=math.exp(min(700,loss_sum/max(1,targets)))
-    language={'target_tokens':targets,'perplexity':perplexity,
-              'passed':targets>=gates['language_min_target_tokens'] and perplexity<=gates['language_max_perplexity']}
+    dataset=PackedDataset(spec['file'],saved['config']['max_seq_len'],tok.bos_id,tok.eos_id)
+    language=language_statistics(model,dataset,device,max_target_tokens=max_language_tokens,use_bf16=True)
+    language['passed']=(language['target_tokens']>=gates['language_min_target_tokens']
+                        and language['perplexity']<=gates['language_max_perplexity'])
     result={'checkpoint_sha256':file_sha(checkpoint),'tokenizer_fingerprint':tok.fingerprint,
             'gates_sha256':canonical_sha(gates),'language_manifest_sha256':file_sha('data/v2/packed/manifest.json'),
             'phase':phase,'split':split,'language_gate':language,'overall_passed':False}

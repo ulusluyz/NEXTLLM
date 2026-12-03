@@ -7,8 +7,10 @@ from torch.utils.data import Dataset
 from .tokenization import message_ids
 
 class PackedDataset(Dataset):
-    def __init__(self,path,sequence_length):
+    def __init__(self,path,sequence_length,bos_id=2,eos_id=3):
         if sequence_length<=0:raise ValueError('Invalid sequence length')
+        if bos_id==eos_id or any(type(v) is not int or v<0 for v in (bos_id,eos_id)):raise ValueError('Invalid document delimiter IDs')
+        self.bos_id,self.eos_id=bos_id,eos_id
         self.tokens=np.memmap(path,dtype='<u4',mode='r')
         self.sequence_length=sequence_length
         self.count=(len(self.tokens)-1)//sequence_length
@@ -18,7 +20,11 @@ class PackedDataset(Dataset):
         if not 0<=index<self.count:raise IndexError(index)
         start=index*self.sequence_length
         values=torch.from_numpy(np.array(self.tokens[start:start+self.sequence_length+1],dtype=np.int64,copy=True))
-        return values[:-1],values[1:]
+        x,y=values[:-1],values[1:].clone()
+        # Keep EOS prediction inside each document; do not learn arbitrary
+        # transitions from the end of one document to the BOS of another.
+        y[(x==self.eos_id)&(y==self.bos_id)]=-100
+        return x,y
 
 class ChatDataset(Dataset):
     def __init__(self,rows,tokenizer,max_length):

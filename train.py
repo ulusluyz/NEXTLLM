@@ -1,3 +1,4 @@
+from optim import adamw_groups
 import argparse
 import hashlib
 import itertools
@@ -295,7 +296,7 @@ def run_training(args):
             print(f'Initialized weights from {args.init_from}; new optimizer and training plan.', flush=True)
         print(get_model_summary(model))
         print(f'Train tokens: {len(train_tokens)} | Validation tokens: {len(val_tokens)} | Context: {config.max_seq_len}')
-        optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+        optimizer = torch.optim.AdamW(adamw_groups(model,args.weight_decay), lr=args.lr)
         scheduler = make_scheduler(optimizer, total_steps)
         scaler = torch.amp.GradScaler('cuda', enabled=amp)
         global_step = 0
