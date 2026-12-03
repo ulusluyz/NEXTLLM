@@ -56,7 +56,7 @@ def bounded_messages(tokenizer,history,user,context,new_tokens,system):
     if len(chat_prefix(tokenizer,messages))+new_tokens>context:raise ValueError('Current input exceeds context; split the document explicitly')
     return messages
 
-def chat(prompt,session_path,registry='configs/v2/registry.json',max_new_tokens=256):
+def chat(prompt,session_path,registry='configs/v2/registry.json',max_new_tokens=256,num_beams=1,length_penalty=1.0):
     release=active_release(registry);saved,tok=bundles.read(release['checkpoint'])
     history=[];session=Path(session_path)
     if session.exists():
@@ -69,7 +69,7 @@ def chat(prompt,session_path,registry='configs/v2/registry.json',max_new_tokens=
     device='cuda' if torch.cuda.is_available() else 'cpu'
     model=NEXTModel(ModelConfig(**saved['config'])).to(device);model.load_state_dict(saved['model_state_dict']);model.eval()
     prefix=chat_prefix(tok,messages)
-    ids=generate_tokens(model,prefix,max_new_tokens,temperature=.7,top_k=40,top_p=.9,eos_id=tok.eos_id,device=device)
+    ids=generate_tokens(model,prefix,max_new_tokens,temperature=.7,top_k=40,top_p=.9,eos_id=tok.eos_id,device=device,num_beams=num_beams,length_penalty=length_penalty)
     answer=tok.decode(ids[len(prefix):],skip_special_tokens=True)
     state={'checkpoint_sha256':release['checkpoint_sha256'],'messages':messages[1:]+[{'role':'assistant','content':answer}]}
     session.parent.mkdir(parents=True,exist_ok=True)
@@ -86,14 +86,14 @@ def main():
     a=sub.add_parser('calc');a.add_argument('expression')
     a=sub.add_parser('read');a.add_argument('path')
     a=sub.add_parser('write');a.add_argument('path');a.add_argument('text');a.add_argument('--confirm-write',action='store_true')
-    a=sub.add_parser('chat');a.add_argument('prompt');a.add_argument('--session',default='runs/mela/session.json')
+    a=sub.add_parser('chat');a.add_argument('prompt');a.add_argument('--session',default='runs/mela/session.json');a.add_argument('--num-beams',type=int,default=1);a.add_argument('--length-penalty',type=float,default=1.0)
     sub.add_parser('status')
     args=p.parse_args();os.chdir(ROOT);tools=Tools(args.tool_root)
     try:
         if args.command=='calc':print(tools.calc(args.expression))
         elif args.command=='read':print(tools.read(args.path))
         elif args.command=='write':print(tools.write(args.path,args.text,confirmed=args.confirm_write))
-        elif args.command=='chat':print(chat(args.prompt,args.session))
+        elif args.command=='chat':print(chat(args.prompt,args.session,num_beams=args.num_beams,length_penalty=args.length_penalty))
         else:print(json.dumps(read_json('configs/v2/registry.json'),ensure_ascii=False,indent=2))
     except (ValueError,RuntimeError,OSError,SyntaxError,ZeroDivisionError) as error:p.exit(2,str(error)+'\n')
 if __name__=='__main__':main()

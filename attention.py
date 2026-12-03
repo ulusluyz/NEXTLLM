@@ -24,7 +24,7 @@ class CausalSelfAttention(nn.Module):
         self.dropout_p = config.dropout
         self.resid_dropout = nn.Dropout(config.dropout) if config.dropout > 0.0 else nn.Identity()
 
-    def forward(self, x: torch.Tensor, start_pos: int = 0, kv_cache=None, use_cache=False):
+    def forward(self, x: torch.Tensor, start_pos: int = 0, kv_cache=None, use_cache=False, attention_mask=None, position_ids=None):
         if use_cache and self.training:
             raise ValueError("KV caching is only supported in eval mode")
         batch_size, seq_len, _ = x.shape
@@ -40,8 +40,8 @@ class CausalSelfAttention(nn.Module):
         v = v.view(batch_size, seq_len, self.num_kv_heads, self.head_dim)
 
         # Apply RoPE to Q and K
-        q = self.rope(q, start_pos=start_pos)
-        k = self.rope(k, start_pos=start_pos)
+        q = self.rope(q, start_pos=start_pos, position_ids=position_ids)
+        k = self.rope(k, start_pos=start_pos, position_ids=position_ids)
 
         # Transpose to (batch, num_heads, seq_len, head_dim) for attention computation
         q = q.transpose(1, 2)
@@ -64,11 +64,21 @@ class CausalSelfAttention(nn.Module):
         # Cached chunks need a lower-right aligned mask; single-token decode
         # can attend to the entire cache. SDPA selects optimized backends.
         mask = None
-        if past_len and seq_len > 1:
+        if attention_mask is not None:
+            if attention_mask.shape != (batch_size, k.size(2)) or attention_mask.device != x.device:
+                raise ValueError("attention_mask must cover all cached and current keys")
+            if not bool(((attention_mask == 0) | (attention_mask == 1)).all()):
+                raise ValueError("attention_mask must contain only 0/1 values")
+            valid = attention_mask.bool()
+            causal = torch.arange(k.size(2), device=x.device)[None, :] <= (
+                past_len + torch.arange(seq_len, device=x.device)[:, None])
+            mask = (causal[None, None] & valid[:, None, None, :]
+                    & valid[:, None, -seq_len:, None])
+        elif past_len and seq_len > 1:
             mask = torch.arange(k.size(2), device=x.device)[None, :] <= (
                 past_len + torch.arange(seq_len, device=x.device)[:, None])
         output = F.scaled_dot_product_attention(
-            q, k, v, attn_mask=mask, is_causal=past_len == 0,
+            q, k, v, attn_mask=mask, is_causal=mask is None and past_len == 0,
             dropout_p=self.dropout_p if self.training else 0.0,
             enable_gqa=self.num_kv_groups > 1,
         )

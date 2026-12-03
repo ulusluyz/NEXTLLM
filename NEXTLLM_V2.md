@@ -94,3 +94,14 @@ Etkinleştirme sonrası sohbet geçmişi model SHA256'sıyla bağlanır. Bağlam
 - Korunan eski ağırlıklar: `reports/v2/legacy-preservation.json`; sonunda SHA256 eşitliği yeniden doğrulandı.
 
 Bu hazırlığın kodu, ayarları, tokenizer'ı ve raporları GitHub deposunda; hazırlanmış veri paketi `packages/` altında ve bağlantısı [V2 hazırlık sürümünde](https://github.com/ulusluyz/NEXTLLM/releases/tag/v2-preparation-2026-12-03) yayımlanır. V2 paketi eski ağırlıkları ve eski deneme eğitimlerini içermez; yeni kaynakları, hazır temiz veri/token paketlerini, gerçek tokenizer'ı, ayarları ve raporları içerir. Ham Wikipedia indirmeleri tekrar indirilebilir kaynak URL/SHA kayıtlarıyla temsil edilir. Eski akademik/QA köken dosyalarının yeniden üretim için önceki çalışma alanından ayrıca korunması gerekir.
+
+## Eğitim dışı çıkarım güncellemesi
+
+- Soldan/sağdan padding için genel attention maskesi ve gerçek tokenlara göre RoPE pozisyonları eklendi. Maskeli cached chunk ve gradient checkpointing yolları da desteklenir.
+- Farklı uzunlukta promptların tek batch içinde üretimi, satır başına EOS durdurma ve bağlam dolduğunda maskeli cache yeniden kurma eklendi.
+- Beam search, log-olasılık/uzunluk puanlaması, beam ebeveynlerine göre KV cache yeniden sıralaması ve güvenli erken bitirme eklendi.
+- V1/V2 checkpoint destekli üretim CLI'sine toplu prompt dosyası ve beam seçenekleri; MELA sohbet CLI'sine beam seçenekleri bağlandı.
+- V2 SFT yolu padding maskesini modele iletiyor; yeni eğitim başlatılmadı.
+- Yerel toplam doğrulama: 122 test. Paddingli/paddingsiz gradient referansı, tekli/toplu çıktı eşitliği, cache açık/kapalı eşitliği, tüm olası yollarla beam puanı karşılaştırması ve CLI testleri dahil.
+
+Bu güncelleme büyük modelin eğitimini tamamlamaz; encoder veya cross-attention eklenmesini gerektirmez. GPU üzerinde performans ve dil yeteneği doğrulaması ayrı işlerdir. Önceki hazırlık arşivi sabit kalır; güncel kod Git dalındadır.

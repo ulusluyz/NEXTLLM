@@ -13,7 +13,10 @@ def save(path,model,tokenizer,optimizer,scheduler,step,progress,plan,data_finger
     prune_checkpoints(Path(path).parent,plan['keep_checkpoints'],path)
 
 def read(path,device='cpu'):
-    c=read_checkpoint(path,device)
+    return validate(read_checkpoint(path,device))
+
+def validate(c):
+    """Validate an already loaded bundle without allocating a second copy."""
     info=c.get('extra_info',{})
     if info.get('runtime')!='nextllm-v2':raise ValueError('A V1 checkpoint is not a V2 model')
     t=TurkishTokenizer.from_dict(info['tokenizer_v2'])

@@ -11,8 +11,9 @@
   "qa_test_examples": 2026,
   "source_identity_examples": 15,
   "unit_and_regression_tests": {
-    "passed": 95,
-    "log": "reports/v2/tests-all.log"
+    "passed": 122,
+    "new_tests": 27,
+    "log": "reports/v2/padding-search-full-tests.log"
   },
   "resume_qualification": "CPU test-only models: exact state equality after controlled stop and actual SIGKILL mid-accumulation. No production or GPU training success claimed.",
   "legacy_weights_unchanged": true,
@@ -23,5 +24,15 @@
     "4": "blocked_hardware_and_corpus_size",
     "5": "evaluation_pipeline_and_holdouts_ready_no_target_weights_to_evaluate",
     "6": "tools_and_sft_runtime_ready_assistant_training_and_activation_blocked"
-  }
+  },
+  "inference_capabilities": [
+    "left_and_right_padding_attention_mask",
+    "logical_rope_positions",
+    "ragged_batched_greedy_and_sampling",
+    "per_row_eos",
+    "masked_cache_rollover",
+    "beam_search_length_penalty_and_cache_reordering",
+    "v1_and_v2_generation_cli",
+    "sft_padding_mask_forwarding"
+  ]
 }

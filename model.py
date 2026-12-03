@@ -57,11 +57,13 @@ class NEXTModel(nn.Module):
             torch.nn.init.ones_(module.weight)
 
     def forward(self, input_ids: torch.Tensor, start_pos: int = 0,
-                kv_cache=None, use_cache: bool = False):
+                kv_cache=None, use_cache: bool = False, attention_mask=None, position_ids=None):
         """
         input_ids shape: (batch_size, seq_len)
         Returns logits (batch, sequence, vocabulary). With use_cache=True,
         returns (logits, per-layer KV cache); caching requires eval mode.
+        attention_mask uses 1 for real tokens and 0 for padding, including cached
+        positions. Logical RoPE positions are inferred from it for either padding side.
         """
         if input_ids.ndim != 2 or input_ids.size(1) == 0:
             raise ValueError("input_ids must be a nonempty (batch, sequence) tensor")
@@ -73,6 +75,16 @@ class NEXTModel(nn.Module):
             start_pos = kv_cache[0][0].size(2)
             if any(entry[0].size(2) != start_pos for entry in kv_cache):
                 raise ValueError("Inconsistent cache lengths")
+        total_length = start_pos + input_ids.size(1)
+        if total_length > self.config.max_seq_len:
+            raise ValueError("Input and cache exceed the configured context")
+        if attention_mask is not None:
+            if attention_mask.shape != (input_ids.size(0), total_length) or attention_mask.device != input_ids.device:
+                raise ValueError("attention_mask must be (batch, cached + current sequence) on the input device")
+            if not bool(((attention_mask == 0) | (attention_mask == 1)).all()):
+                raise ValueError("attention_mask must contain only 0/1 values")
+            if position_ids is None:
+                position_ids = (attention_mask.long().cumsum(-1) - 1).clamp_min(0)[:, -input_ids.size(1):]
         x = self.tok_embeddings(input_ids)
         new_cache = []
 
@@ -82,12 +94,14 @@ class NEXTModel(nn.Module):
                     raise ValueError("Gradient checkpointing cannot be combined with KV caching")
                 from torch.utils.checkpoint import checkpoint
                 def layer_forward(value, current_layer=layer):
-                    return current_layer(value, start_pos=start_pos, use_cache=False)
+                    return current_layer(value, start_pos=start_pos, use_cache=False,
+                                         attention_mask=attention_mask, position_ids=position_ids)
                 result = checkpoint(layer_forward, x, use_reentrant=False)
             else:
                 result = layer(x, start_pos=start_pos,
                                kv_cache=kv_cache[i] if kv_cache is not None else None,
-                               use_cache=use_cache)
+                               use_cache=use_cache, attention_mask=attention_mask,
+                               position_ids=position_ids)
             if use_cache:
                 x, cache = result
                 new_cache.append(cache)

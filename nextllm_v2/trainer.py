@@ -134,7 +134,7 @@ def train(plan,*,qualification=False,stop_after_steps=None):
                     if targets<=0:raise RuntimeError('No targets remain at an optimizer boundary')
                     context=torch.autocast(device_type='cuda',dtype=torch.bfloat16) if device.type=='cuda' else nullcontext()
                     with context:
-                        logits=model(x)
+                        logits=model(x,attention_mask=x.ne(tokenizer.pad_id)) if plan['phase']=='sft' else model(x)
                         loss=F.cross_entropy(logits.float().reshape(-1,config['vocab_size']),y.reshape(-1),ignore_index=-100,reduction='sum')
                     if not bool(torch.isfinite(loss)):raise RuntimeError('Non-finite training loss; last durable checkpoint retained')
                     loss.backward();micro+=1;valid_targets+=targets;loss_sum+=float(loss.detach())

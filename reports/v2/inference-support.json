@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "scope": "Previously identified non-training transformer/inference gaps",
+  "implemented": [
+    "left_and_right_padding_attention_mask",
+    "logical_rope_positions",
+    "ragged_batched_greedy_and_sampling",
+    "per_row_eos",
+    "masked_cache_rollover",
+    "beam_search_length_penalty_and_cache_reordering",
+    "v1_and_v2_generation_cli",
+    "sft_padding_mask_forwarding"
+  ],
+  "tests": {
+    "passed": 122,
+    "new_tests": 27,
+    "log": "reports/v2/padding-search-full-tests.log"
+  },
+  "independent_references": [
+    "unpadded per-example logits and gradients",
+    "single-prompt generation",
+    "uncached generation",
+    "exhaustive beam-path probabilities"
+  ],
+  "legacy_checkpoint_bytes_unchanged": true,
+  "model_parameter_count_unchanged": 1012500480,
+  "production_training_started": false,
+  "gpu_behavior_tested": false,
+  "source_sha256": {
+    "attention.py": "5b955f6c3a7681b101980041938d1b121826a7da4d3c4402d8e76e5d272f809c",
+    "rope.py": "1242345552bb1e159db190f64267ee5e96735f6e76c928dcfcba89ba2a357104",
+    "model.py": "1aaa8debea8191613b92f99fd8a04c803d290eac809db679baeccfc29373637e",
+    "transformer_block.py": "96468b4e84d3a767aef487e293773d8f74af842f1aa24da8972f71d34d8ffdc2",
+    "inference.py": "ee42fca744fda132e07b0477ec69baa9be40b8adc348be024bd2de369d2e93a8",
+    "generate.py": "d7940807c5a39032dd93bae8fef2a8c21583294a700965b3c4d653cd38bb33d8",
+    "nextllm_v2/trainer.py": "3d93a0b7982e917f179fe889572ec1200ec202e8e8cedb364153e7fc36ea7a2a",
+    "nextllm_v2/mela.py": "e016cf24f740fa4da07d97d226b7914b43578a3310a8e69cc419c084167c1e76",
+    "nextllm_v2/bundles.py": "50ccea9b2f49eaabbe39df75e33719435374368948408f89a0be0a02eb882801"
+  }
+}

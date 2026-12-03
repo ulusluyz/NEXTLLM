@@ -1,5 +1,14 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Padding ve üretim desteği
+
+- Decoder attention maskesi, soldan/sağdan padding ve maskeden çıkarılan RoPE pozisyonları eklendi; causal ve cache maskeleri birlikte uygulanır.
+- Farklı uzunluktaki promptlar için gerçek toplu greedy/sampling üretimi ve satır başına EOS durdurma eklendi.
+- Beam search; normalize log-olasılık sıralaması, cache ebeveyn yeniden sıralaması ve iyimser puan sınırıyla erken bitirme içerir.
+- Üretim CLI'si V1/V2 checkpoint'lerini, toplu prompt dosyasını ve beam seçeneklerini destekler; MELA beam seçenekleriyle bağlandı.
+- V2 SFT model çağrısına padding maskesi bağlandı. Parametre şekilleri ve eski checkpoint ağırlıkları korunur.
+- Doğrulama: 122 yerel CPU testi; GPU/dil kalitesi eğitimi bu değişikliğin doğrulaması değildir.
+
 ## 2026-11-29 — Bağımsız NEXTLLM deposu
 
 - Model çekirdeği, eğitim/kurtarma akışı, testler, CI ve MIT lisansı kopyalandı.

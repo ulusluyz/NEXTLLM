@@ -19,10 +19,11 @@ class TransformerBlock(nn.Module):
             dropout=config.dropout,
         )
 
-    def forward(self, x: torch.Tensor, start_pos: int = 0, kv_cache=None, use_cache=False):
+    def forward(self, x: torch.Tensor, start_pos: int = 0, kv_cache=None, use_cache=False, attention_mask=None, position_ids=None):
         # Pre-Norm Causal Attention with Residual Connection
         attention = self.attention(self.input_layernorm(x), start_pos=start_pos,
-                                   kv_cache=kv_cache, use_cache=use_cache)
+                                   kv_cache=kv_cache, use_cache=use_cache,
+                                   attention_mask=attention_mask, position_ids=position_ids)
         if use_cache:
             attention, cache = attention
         h = x + attention

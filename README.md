@@ -15,7 +15,7 @@ Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi bek
 
 Yeni hedef **1.012.500.480 parametre**, 4096 token bağlamdır. 32.768 parçalık
 Türkçe tokenizer eğitildi; temel eğitim ve SFT için kayıt/devam altyapısı ile
-MELA araç katmanı hazırlandı. Yerel doğrulamada **95 test geçti**.
+MELA araç katmanı hazırlandı. Padding/toplu üretim/beam search güncellemesiyle yerel doğrulamada **122 test geçti**.
 
 **Yeni 1B model eğitilmedi; doğrulanmış sohbet modeli henüz yok.** Bu ortamda
 GPU, yeterli RAM/disk ve hedefin gerektirdiği geniş korpus bulunmuyor. Eski
@@ -29,6 +29,40 @@ Hazırlanmış korpusun yaklaşık 95 MB'lık sıkıştırılmış paketi
 model ağırlıkları depoya eklenmez. Arşivi ayrı bir klasöre çıkartıp
 `NEXTLLM/data/` altından gereken verileri güncel checkout'a kopyalayın.
 
+
+## Padding, toplu üretim ve beam search
+
+Model, `attention_mask` ile hem soldan hem sağdan padding destekler; `1` gerçek
+token, `0` padding demektir. RoPE pozisyonları padding sayısından bağımsız
+hesaplanır. Cache kullanırken maske geçmiş ve yeni tokenların tamamını kapsar.
+V2 asistan eğitiminde padding maskesi otomatik aktarılır; padding hedefleri
+loss dışında kalır.
+
+```python
+from inference import generate_batch, beam_search
+
+# Farklı uzunluklar, tek gerçek batch; her satır EOS'ta ayrı durur.
+outputs = generate_batch(model, [[2, 10], [2, 20, 30, 40]],
+                         max_new_tokens=32, temperature=0., pad_id=1, eos_id=3)
+# Deterministik beam search: sampling filtreleri kullanılmaz.
+output = beam_search(model, [2, 10], max_new_tokens=32,
+                     num_beams=4, length_penalty=1., eos_id=3)
+```
+
+Token kimliklerini kendi checkpoint tokenizer'ınızdan alın; örnekteki sayılar
+yalnızca API gösterimidir. Beam araması prompt başına beam'leri toplu işler.
+`generate_batch(..., num_beams=4)` ise her prompt için ayrı beam araması yapar.
+
+Komut satırında tekli üretim için `--num_beams 4 --length_penalty 1.0`, JSON
+metin listesiyle toplu üretim için `--prompts_file prompts.json` kullanılabilir.
+`generate.py` V1 ve V2 checkpoint tokenizer'larını doğrulayarak yükler.
+MELA sohbetinde karşılıkları `--num-beams` ve `--length-penalty` seçenekleridir;
+model etkinleştirme koşulları devam eder.
+
+Bunlar CPU'da matematiksel ve işlevsel olarak test edilen özelliklerdir;
+GPU performansı ve eğitilmiş modelin yanıt kalitesi henüz ölçülmedi.
+`packages/` altındaki arşiv ilk hazırlığın sabit anlık görüntüsüdür; güncel kodu
+bu daldan, hazırlanmış verileri arşivden alın.
 
 ## Güncel durum ve doğrulama
 
