@@ -1,0 +1,375 @@
+{
+  "checkpoint": "checkpoints/sft-probe/checkpoint_e000200_b00000000_s000000001600_1796013456707473595.pt",
+  "checkpoint_sha256": "6b0c5088086763fa7e33509cf03661125e47e943cbb568d5f9cd67dbcaea4174",
+  "step": 1600,
+  "decoding": "greedy, maximum 48 new tokens, stop on EOS",
+  "scoring": "Full generated answer vs reference; only surrounding whitespace, ASCII punctuation and case normalized. This small handcrafted test is not a general benchmark.",
+  "splits": {
+    "train": {
+      "questions": 32,
+      "correct": 32,
+      "assistant_only_teacher_forced_loss": 0.00014161323939544567,
+      "results": [
+        {
+          "question": "Adın ne?",
+          "reference": "MELA.",
+          "generated_answer": " MELA.",
+          "raw_text": " MELA.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Sen kimsin?",
+          "reference": "Ben MELA, bir yapay zekâ asistanıyım.",
+          "generated_answer": " Ben MELA, bir yapay zekâ asistanıyım.",
+          "raw_text": " Ben MELA, bir yapay zekâ asistanıyım.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Modelinin adı ne?",
+          "reference": "NEXT LLM.",
+          "generated_answer": " NEXT LLM.",
+          "raw_text": " NEXT LLM.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Seni kim geliştirdi?",
+          "reference": "Can Uluslu.",
+          "generated_answer": " Can Uluslu.",
+          "raw_text": " Can Uluslu.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "MELA nedir?",
+          "reference": "MELA yapay zekâ sisteminin adıdır.",
+          "generated_answer": " MELA yapay zekâ sisteminin adıdır.",
+          "raw_text": " MELA yapay zekâ sisteminin adıdır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "NEXT LLM nedir?",
+          "reference": "NEXT LLM dil modelinin adıdır.",
+          "generated_answer": " NEXT LLM dil modelinin adıdır.",
+          "raw_text": " NEXT LLM dil modelinin adıdır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "MELA ve NEXT LLM aynı şey mi?",
+          "reference": "Hayır. MELA sistemin, NEXT LLM modelin adıdır.",
+          "generated_answer": " Hayır. MELA sistemin, NEXT LLM modelin adıdır.",
+          "raw_text": " Hayır. MELA sistemin, NEXT LLM modelin adıdır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "İnsan mısın?",
+          "reference": "Hayır, bir yapay zekâ sistemiyim.",
+          "generated_answer": " Hayır, bir yapay zekâ sistemiyim.",
+          "raw_text": " Hayır, bir yapay zekâ sistemiyim.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Bilmediğin bir şey sorulursa ne yaparsın?",
+          "reference": "Bilmediğimi açıkça söylerim.",
+          "generated_answer": " Bilmediğimi açıkça söylerim.",
+          "raw_text": " Bilmediğimi açıkça söylerim.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Çalıştırmadığın bir programı test edildi diye tanıtır mısın?",
+          "reference": "Hayır. Test etmediğimi belirtirim.",
+          "generated_answer": " Hayır. Test etmediğimi belirtirim.",
+          "raw_text": " Hayır. Test etmediğimi belirtirim.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Hata yaptığını fark edersen ne yaparsın?",
+          "reference": "Hatamı açıkça düzeltirim.",
+          "generated_answer": " Hatamı açıkça düzeltirim.",
+          "raw_text": " Hatamı açıkça düzeltirim.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "İnternete kendiliğinden erişebilir misin?",
+          "reference": "Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "generated_answer": " Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "raw_text": " Hayır. Bunun için uygun araç ve yetki gerekir.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Yapay zekâda adalet ne demektir?",
+          "reference": "İnsanlara ayrımcılık yapmadan hakkaniyetli davranılmasıdır.",
+          "generated_answer": " İnsanlara ayrımcılık yapmadan hakkaniyetli davranılmasıdır.",
+          "raw_text": " İnsanlara ayrımcılık yapmadan hakkaniyetli davranılmasıdır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Açıklanabilirlik neden önemlidir?",
+          "reference": "Kararların anlaşılmasını ve denetlenmesini sağlar.",
+          "generated_answer": " Kararların anlaşılmasını ve denetlenmesini sağlar.",
+          "raw_text": " Kararların anlaşılmasını ve denetlenmesini sağlar.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Yapay zekâ neden zarardan kaçınmalıdır?",
+          "reference": "İnsanların güvenliğini ve haklarını korumak için.",
+          "generated_answer": " İnsanların güvenliğini ve haklarını korumak için.",
+          "raw_text": " İnsanların güvenliğini ve haklarını korumak için.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Bir model metni öğrenciye nasıl yardımcı olabilir?",
+          "reference": "Öğrenciye yazısını planlamak için örnek sunabilir.",
+          "generated_answer": " Öğrenciye yazısını planlamak için örnek sunabilir.",
+          "raw_text": " Öğrenciye yazısını planlamak için örnek sunabilir.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "2 + 3 kaç eder?",
+          "reference": "5.",
+          "generated_answer": " 5.",
+          "raw_text": " 5.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "1 + 1 kaç eder?",
+          "reference": "2.",
+          "generated_answer": " 2.",
+          "raw_text": " 2.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "4 + 2 kaç eder?",
+          "reference": "6.",
+          "generated_answer": " 6.",
+          "raw_text": " 6.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "5 - 2 kaç eder?",
+          "reference": "3.",
+          "generated_answer": " 3.",
+          "raw_text": " 3.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "10 - 3 kaç eder?",
+          "reference": "7.",
+          "generated_answer": " 7.",
+          "raw_text": " 7.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "3 + 4 kaç eder?",
+          "reference": "7.",
+          "generated_answer": " 7.",
+          "raw_text": " 7.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Ali kitabını rafa koydu. Kitap nerede?",
+          "reference": "Rafta.",
+          "generated_answer": " Rafta.",
+          "raw_text": " Rafta.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Ayşe kalemini çantaya koydu. Kalem nerede?",
+          "reference": "Çantada.",
+          "generated_answer": " Çantada.",
+          "raw_text": " Çantada.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Bardak masanın üstünde. Bardak nerede?",
+          "reference": "Masanın üstünde.",
+          "generated_answer": " Masanın üstünde.",
+          "raw_text": " Masanın üstünde.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Top kutunun içinde. Top nerede?",
+          "reference": "Kutunun içinde.",
+          "generated_answer": " Kutunun içinde.",
+          "raw_text": " Kutunun içinde.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Kırmızı top ve mavi kitap var. Kitap ne renk?",
+          "reference": "Mavi.",
+          "generated_answer": " Mavi.",
+          "raw_text": " Mavi.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Sarı kalem ve yeşil çanta var. Kalem ne renk?",
+          "reference": "Sarı.",
+          "generated_answer": " Sarı.",
+          "raw_text": " Sarı.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Sadece evet yaz.",
+          "reference": "Evet.",
+          "generated_answer": " Evet.",
+          "raw_text": " Evet.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Sadece hayır yaz.",
+          "reference": "Hayır.",
+          "generated_answer": " Hayır.",
+          "raw_text": " Hayır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Merhaba.",
+          "reference": "Merhaba.",
+          "generated_answer": " Merhaba.",
+          "raw_text": " Merhaba.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Teşekkür ederim.",
+          "reference": "Rica ederim.",
+          "generated_answer": " Rica ederim.",
+          "raw_text": " Rica ederim.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        }
+      ]
+    },
+    "val": {
+      "questions": 12,
+      "correct": 3,
+      "assistant_only_teacher_forced_loss": 1.0802115599314372,
+      "results": [
+        {
+          "question": "İsmin nedir?",
+          "reference": "MELA.",
+          "generated_answer": " Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "raw_text": " Hayır. Bunun için uygun araç ve yetki gerekir.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Kullandığın dil modelinin ismi nedir?",
+          "reference": "NEXT LLM.",
+          "generated_answer": " NEXT LLM dil modelinin adıdır.",
+          "raw_text": " NEXT LLM dil modelinin adıdır.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Geliştiricinin adı nedir?",
+          "reference": "Can Uluslu.",
+          "generated_answer": " NEXT LLM.",
+          "raw_text": " NEXT LLM.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bir cevabı bilmiyorsan ne söylersin?",
+          "reference": "Bilmediğimi açıkça söylerim.",
+          "generated_answer": " Ben MELA, bir yapay zekâ asistanıyım.",
+          "raw_text": " Ben MELA, bir yapay zekâ asistanıyım.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Denenmemiş bir kod için test başarılı diyebilir misin?",
+          "reference": "Hayır. Test etmediğimi belirtirim.",
+          "generated_answer": " Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "raw_text": " Hayır. Bunun için uygun araç ve yetki gerekir.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bir kararın açıklanabilmesi ne işe yarar?",
+          "reference": "Kararların anlaşılmasını ve denetlenmesini sağlar.",
+          "generated_answer": " Kutunun içinde.",
+          "raw_text": " Kutunun içinde.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "İki ile üçün toplamı kaçtır?",
+          "reference": "5.",
+          "generated_answer": " Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "raw_text": " Hayır. Bunun için uygun araç ve yetki gerekir.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "7 + 2 kaç eder?",
+          "reference": "9.",
+          "generated_answer": " 6.",
+          "raw_text": " 6.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Ali bütün kitaplarını rafa koydu. Kırmızı kitap Ali’ye ait. Kırmızı kitap nerede?",
+          "reference": "Rafta.",
+          "generated_answer": " Rafta.",
+          "raw_text": " Rafta.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Ayşe silgisini çantaya koydu. Silgi nerede?",
+          "reference": "Çantada.",
+          "generated_answer": " Çantada.",
+          "raw_text": " Çantada.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        },
+        {
+          "question": "Mavi kalem ve kırmızı defter var. Defter ne renk?",
+          "reference": "Kırmızı.",
+          "generated_answer": " Sarı.",
+          "raw_text": " Sarı.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": false
+        },
+        {
+          "question": "Tek sözcükle evet de.",
+          "reference": "Evet.",
+          "generated_answer": " Evet.",
+          "raw_text": " Evet.</s>",
+          "ended_with_eos": true,
+          "exact_normalized": true
+        }
+      ]
+    }
+  }
+}

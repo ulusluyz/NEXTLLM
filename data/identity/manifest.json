@@ -1,0 +1,14 @@
+{
+  "source_sha256": "684a205a62297c21c2deeb6bda4908edb5b26fa9a07fd6c1cc6b2e3dd0f0d2b6",
+  "train_examples": 60,
+  "validation_examples": 8,
+  "format": "Kullanıcı: soru Asistan: cevap; one document per line",
+  "excluded": [
+    "full specification",
+    "planning tables",
+    "unverified 1.012 billion parameter claim",
+    "unverified Debian 13 claim"
+  ],
+  "training_objective": "causal next-token language modeling on selected QA; no assistant-only loss masking",
+  "identity_status": "system/model/developer identities supplied by user; not externally verified"
+}

@@ -1,0 +1,42 @@
+{
+  "epochs": 5,
+  "optimizer_steps_this_stage": 1045,
+  "parameter_count": 1004672,
+  "training_documents": 269,
+  "validation_documents": 29,
+  "train_tokens_per_epoch": 213141,
+  "before_losses": {
+    "corpus_train": {
+      "tokens": 213141,
+      "loss": 5.60200336889779
+    },
+    "corpus_val": {
+      "tokens": 19611,
+      "loss": 5.523713023464391
+    },
+    "identity_val": {
+      "tokens": 415,
+      "loss": 3.7782657641719504
+    }
+  },
+  "after_losses": {
+    "corpus_train": {
+      "tokens": 213141,
+      "loss": 2.35529107022847
+    },
+    "corpus_val": {
+      "tokens": 19611,
+      "loss": 2.5189031154510015
+    },
+    "identity_val": {
+      "tokens": 415,
+      "loss": 4.162329042591335
+    }
+  },
+  "resume_verified_at_step": 20,
+  "completed_restart_repeated_steps": false,
+  "parent_checkpoint_unchanged": true,
+  "tokenizer_and_config_unchanged": true,
+  "assessment": "Corpus loss improved; generated responses still repetitive/incoherent. Identity validation loss worsened. No demonstrated conversational or ethical reasoning competence.",
+  "storage": "local workspace and downloadable archive; not pushed to GitHub"
+}

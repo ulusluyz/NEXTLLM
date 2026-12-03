@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "step": 1600,
+  "epochs": 200,
+  "source_checkpoint_unchanged": true,
+  "train_reference_matches": 32,
+  "train_questions": 32,
+  "held_out_reference_matches": 3,
+  "held_out_questions": 12,
+  "manual_additional_semantically_correct": 1,
+  "interpretation": "Training examples memorized; transfer to new prompts weak. Small monitored validation set, not an independent benchmark.",
+  "drive_backup": "https://drive.google.com/file/d/1hLJsvyo7-ieXf5JEkyG_TXE3edUrqHP1/view?usp=drivesdk",
+  "drive_backup_scope": "pre-SFT model_state_dict only, verified by download SHA-256"
+}

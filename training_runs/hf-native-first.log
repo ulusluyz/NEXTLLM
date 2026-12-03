@@ -1,0 +1,5 @@
+SFT: 939 train / 88 held-out questions; 13623 assistant targets/epoch; 705 planned steps
+SFT checkpoint: step 0, epoch 0, batch 0
+SFT checkpoint: step 10, epoch 0, batch 10
+SFT checkpoint: step 20, epoch 0, batch 20
+Stopped safely; rerun the same command to resume.

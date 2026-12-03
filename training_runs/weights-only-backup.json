@@ -1,0 +1,10 @@
+{
+  "weights_file": "/workspace/artifacts/NEXTLLM-weights-step18935.pt",
+  "bytes": 4035096,
+  "md5": "1dad64264c8859c8d3ae139011b2752c",
+  "sha256": "31f2c890274699339dbbd9a12499fb51444f500a924b7ebbd6cbaf751a2da985",
+  "contents": "model_state_dict only; no optimizer, tokenizer, training texts, config or credentials",
+  "drive_file_id": "1hLJsvyo7-ieXf5JEkyG_TXE3edUrqHP1",
+  "drive_url": "https://drive.google.com/file/d/1hLJsvyo7-ieXf5JEkyG_TXE3edUrqHP1/view?usp=drivesdk",
+  "download_verified": true
+}

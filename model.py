@@ -14,6 +14,7 @@ class NEXTModel(nn.Module):
         super().__init__()
         config.validate()
         self.config = config
+        self.gradient_checkpointing = False
 
         self.tok_embeddings = TokenEmbedding(config.vocab_size, config.hidden_size)
         self.rope = RoPE(
@@ -76,9 +77,17 @@ class NEXTModel(nn.Module):
         new_cache = []
 
         for i, layer in enumerate(self.layers):
-            result = layer(x, start_pos=start_pos,
-                           kv_cache=kv_cache[i] if kv_cache is not None else None,
-                           use_cache=use_cache)
+            if self.gradient_checkpointing and self.training:
+                if use_cache or kv_cache is not None:
+                    raise ValueError("Gradient checkpointing cannot be combined with KV caching")
+                from torch.utils.checkpoint import checkpoint
+                def layer_forward(value, current_layer=layer):
+                    return current_layer(value, start_pos=start_pos, use_cache=False)
+                result = checkpoint(layer_forward, x, use_reentrant=False)
+            else:
+                result = layer(x, start_pos=start_pos,
+                               kv_cache=kv_cache[i] if kv_cache is not None else None,
+                               use_cache=use_cache)
             if use_cache:
                 x, cache = result
                 new_cache.append(cache)

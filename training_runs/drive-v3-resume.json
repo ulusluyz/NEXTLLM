@@ -1,0 +1,7 @@
+{
+  "step": 20,
+  "epoch": 0,
+  "next_batch": 20,
+  "sha256": "3968485fd9eada6c6022f23e2eafa28c17e2b113951b1e049b682e14fec46f9c",
+  "method": "controlled stop at step 20 then resume_from auto"
+}

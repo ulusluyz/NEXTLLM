@@ -1,0 +1,10 @@
+{
+  "checkpoint": "checkpoints/corpus-v2/checkpoint_e000005_b00000000_s000000001045_1795978936363597245.pt",
+  "question": "Bir yapay zekâ sistemi doğru kararlar verse bile, kararlarını açıklayamıyorsa etik açıdan hangi sorun ortaya çıkar? Neden?",
+  "prompt": "Kullanıcı: Bir yapay zekâ sistemi doğru kararlar verse bile, kararlarını açıklayamıyorsa etik açıdan hangi sorun ortaya çıkar? Neden? Asistan:",
+  "prompt_tokens": 62,
+  "temperature": 0,
+  "max_new_tokens": 80,
+  "raw_answer": " ve teknoloji ve teknoloji ve teknoloji kod kod raporların (2020) ve nitel kelime kod kod kod kod raporların (n",
+  "basis": "Training text includes explainability, transparency and accountability; question asks for an implication, not a quotation."
+}

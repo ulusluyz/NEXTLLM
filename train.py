@@ -175,7 +175,9 @@ def train(argv=None):
     parser.add_argument('--val_file')
     parser.add_argument('--tokenizer_file')
     parser.add_argument('--checkpoint_dir', default='./checkpoints')
-    parser.add_argument('--resume_from', '--resume', help='Checkpoint path or auto for latest valid saved state')
+    start = parser.add_mutually_exclusive_group()
+    start.add_argument('--resume_from', '--resume', help='Checkpoint path or auto for latest valid saved state')
+    start.add_argument('--init_from', help='Start a new data/optimizer plan from checkpoint weights, config and tokenizer')
     parser.add_argument('--epochs', type=int, default=None, help='Total planned epochs, including completed ones')
     parser.add_argument('--stop_after_epoch', type=int, help='Save and exit early without changing the planned schedule')
     parser.add_argument('--seq_len', type=int, help='Training context; defaults to preset maximum')
@@ -204,6 +206,12 @@ def run_training(args):
     if not args.resume_from and checkpoint_candidates(directory):
         raise ValueError('Checkpoint directory is not empty; use --resume_from auto or a new directory')
     checkpoint = read_checkpoint(resume_path) if resume_path else None
+    initial = read_checkpoint(args.init_from) if args.init_from else None
+    bundle = checkpoint if checkpoint is not None else initial
+    initialization = (checkpoint.get('extra_info', {}).get('initialization') if checkpoint else
+                      {'path': str(Path(args.init_from).resolve()),
+                       'sha256': hashlib.sha256(Path(args.init_from).read_bytes()).hexdigest(),
+                       'parent_step': initial.get('step')} if initial else None)
     saved_settings = checkpoint.get('extra_info', {}).get('training_settings', {}) if checkpoint else {}
     defaults = dict(epochs=1, batch_size=4, grad_accum_steps=1, lr=3e-4,
                     weight_decay=0.01, max_grad_norm=1.0, mixed_precision=False, seed=42)
@@ -230,12 +238,12 @@ def run_training(args):
     print(f'Using device: {device}')
     presets = {'tiny': get_tiny_config, '100m': get_100m_config, '300m': get_300m_config,
                '500m': get_500m_config, '1b': get_1b_config}
-    if checkpoint is not None:
-        if checkpoint.get('format_version') != 3 or checkpoint.get('tokenizer') is None:
-            raise ValueError('Exact resume requires a version 3 training bundle; v2 bundles are inference-only')
-        config = ModelConfig(**checkpoint['config'])
-        tokenizer = Tokenizer.from_dict(checkpoint['tokenizer'])
-        if args.preset and args.preset != checkpoint['extra_info'].get('preset'):
+    if bundle is not None:
+        if bundle.get('format_version') != 3 or bundle.get('tokenizer') is None:
+            raise ValueError('Training requires a version 3 bundle with config and tokenizer')
+        config = ModelConfig(**bundle['config'])
+        tokenizer = Tokenizer.from_dict(bundle['tokenizer'])
+        if args.preset and args.preset != bundle['extra_info'].get('preset'):
             raise ValueError('Resume preset differs from checkpoint')
         if args.dropout is not None and args.dropout != config.dropout:
             raise ValueError('Resume dropout differs from checkpoint')
@@ -257,7 +265,7 @@ def run_training(args):
         if args.val_file is None:
             args.val_file = saved_files.get('val_file')
     train_source, val_source = data_sources(args.corpus_file, args.val_file)
-    if checkpoint is None and not args.tokenizer_file:
+    if bundle is None and not args.tokenizer_file:
         tokenizer.train(sample_text(train_source, args.tokenizer_sample_chars), config.vocab_size)
     config.vocab_size = tokenizer.vocab_size
     # Per-process token caches avoid corrupting another run's mapped files.
@@ -282,6 +290,9 @@ def run_training(args):
         tokenizer.save(str(directory / 'tokenizer.json'))
         (directory / 'config.json').write_text(json.dumps(asdict(config), indent=2), encoding='utf-8')
         model = NEXTModel(config).to(device)
+        if initial is not None:
+            model.load_state_dict(initial['model_state_dict'], strict=True)
+            print(f'Initialized weights from {args.init_from}; new optimizer and training plan.', flush=True)
         print(get_model_summary(model))
         print(f'Train tokens: {len(train_tokens)} | Validation tokens: {len(val_tokens)} | Context: {config.max_seq_len}')
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -301,7 +312,7 @@ def run_training(args):
             print(f'Resumed at epoch {progress["epoch"]}, next batch {batch}, step {global_step}', flush=True)
         last_saved_time = time.monotonic()
         last_saved_step = global_step
-        preset = args.preset or (checkpoint['extra_info']['preset'] if checkpoint else 'tiny')
+        preset = args.preset or (bundle['extra_info']['preset'] if bundle else 'tiny')
 
         def persist(current, *, val_loss=None, train_loss=None):
             nonlocal last_saved_time, last_saved_step
@@ -310,7 +321,7 @@ def run_training(args):
                     f's{global_step:012d}_{stamp}.pt')
             path = directory / name
             metrics = current['metrics']
-            info = {'preset': preset, 'training_settings': settings,
+            info = {'preset': preset, 'training_settings': settings, 'initialization': initialization,
                     'data_files': {key: str(Path(getattr(args, key)).resolve()) if getattr(args, key) else None
                                    for key in ('corpus_file', 'val_file')},
                     'train_loss': (train_loss if train_loss is not None else

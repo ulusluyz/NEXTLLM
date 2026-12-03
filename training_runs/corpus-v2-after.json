@@ -1,0 +1,38 @@
+{
+  "checkpoint": "checkpoints/corpus-v2/checkpoint_e000005_b00000000_s000000001045_1795978936363597245.pt",
+  "step": 1045,
+  "epoch": 5,
+  "parameter_count": 1004672,
+  "loss": {
+    "corpus_train": {
+      "tokens": 213141,
+      "loss": 2.35529107022847
+    },
+    "corpus_val": {
+      "tokens": 19611,
+      "loss": 2.5189031154510015
+    },
+    "identity_val": {
+      "tokens": 415,
+      "loss": 4.162329042591335
+    }
+  },
+  "greedy_probes": [
+    {
+      "prompt": "Yapay zekâ etiği",
+      "continuation": " ve Bu (2020) öğrencilerin öğrencilerin öğrencilerin öğrencilerin ö"
+    },
+    {
+      "prompt": "Öğrenme güçlüğü olan öğrenciler",
+      "continuation": "in Aranı ve Arışın (2020) ve tek karşık ve Araşama karşık ve (202"
+    },
+    {
+      "prompt": "Kullanıcı: Adın ne? Asistan:",
+      "continuation": " toplam ABu (2020) (2020) (2020) ve Bu (2020) kod rapor"
+    },
+    {
+      "prompt": "Kullanıcı: Yapay zekâ etiği nedir? Asistan:",
+      "continuation": " teknoloji ve toplum toplum (2020) ve teknoloji teknoloji tek"
+    }
+  ]
+}

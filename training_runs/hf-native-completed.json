@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "epochs": 3,
+  "optimizer_steps": 705,
+  "parent": "academic drive-v3; Codex 32-question probe not used",
+  "parent_unchanged": true,
+  "train_records": 939,
+  "validation_records": 88,
+  "test_records": 131,
+  "data_drive_url": "https://drive.google.com/file/d/1v8368qDjjd79lN3XvcxynGoaaUEklMye/view?usp=drivesdk",
+  "data_drive_readback_verified": true,
+  "checkpoint": "checkpoints/hf-native-sft/checkpoint_e000003_b00000000_s000000000705_1796017700782253626.pt",
+  "checkpoint_sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+  "before_test": {
+    "records": 131,
+    "exact_matches": 0,
+    "mean_word_f1": 0.01029439643931644,
+    "assistant_only_teacher_forced_loss": 2.981742850939433
+  },
+  "after_test": {
+    "records": 131,
+    "exact_matches": 1,
+    "mean_word_f1": 0.03367773024261574,
+    "assistant_only_teacher_forced_loss": 2.4034150222937267
+  },
+  "assessment": "Reading-comprehension training completed; low held-out free-generation score, not reliable QA or assistant capability."
+}

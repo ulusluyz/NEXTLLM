@@ -1,0 +1,10 @@
+{
+  "parent_checkpoint": "checkpoints/identity-v1/checkpoint_e000040_b00000000_s000000000120_1795978503651951766.pt",
+  "parent_sha256": "8d52eac09428fe6ff027c28d9eed4b01d21fecb4da7145cbe31aa4840a7678f2",
+  "training_code_sha256": "344f365a14511d155efcc949145e35a3a7a50b536f8aaa276f7bbad5ccc10de8",
+  "expected_epochs": 5,
+  "checkpoint_every_steps": 10,
+  "checkpoint_every_seconds": 30,
+  "keep_checkpoints": 3,
+  "previous_checks": "74 existing tests passed; new warm-start/exact-resume test passed separately"
+}

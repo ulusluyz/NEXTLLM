@@ -1,0 +1,74 @@
+{
+  "purpose": "Tokenizer development corpus and pipeline qualification data; NOT the full target pretraining corpus",
+  "wikipedia": {
+    "dataset": "wikimedia/wikipedia",
+    "config": "20231101.tr",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "licenses": [
+      "CC-BY-SA-3.0",
+      "GFDL"
+    ],
+    "files": [
+      {
+        "path": "data/v2/raw/train-00000-of-00002.parquet",
+        "source_path": "20231101.tr/train-00000-of-00002.parquet",
+        "sha256": "6994014607c0920f049ff62c3ea03bfaa218848fa31fa331b6ad1e17ef8f393a",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00000-of-00002.parquet"
+      },
+      {
+        "path": "data/v2/raw/train-00001-of-00002.parquet",
+        "source_path": "20231101.tr/train-00001-of-00002.parquet",
+        "sha256": "252310d22e2a6e08cf43fe0da1e4f2761e1e5437451326888b43d1c6798db73e",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00001-of-00002.parquet"
+      }
+    ]
+  },
+  "seed": 42,
+  "sampling": "30,000 Wikipedia articles selected by smallest stable ID hash, before language filtering; all eligible existing academic documents considered",
+  "cleaning": "NFC, whitespace, soft-hyphen cleanup; reject corruption, email addresses and reserved delimiters; langid tr confidence >=0.90; exact dedup",
+  "split": "Group by article/original academic source group; shared 64-word windows at stride 32 merge groups; fixed 85/7.5/7.5 hash split",
+  "counts": {
+    "wikipedia_rows_scanned": 534988,
+    "wikipedia_length_rejected_before_sampling": 106851,
+    "language_removed": 2015,
+    "short_removed": 239,
+    "possible_email_removed": 6,
+    "reserved_delimiter_removed": 1
+  },
+  "limitations": [
+    "Language identification is statistical and may reject genuine Turkish.",
+    "Window dedup is not a guarantee of absence of all paraphrase or near-duplicate leakage.",
+    "User-provided academic material has not been independently rights-audited.",
+    "The sampled corpus is much smaller than the 20B-token production plan."
+  ],
+  "train": {
+    "documents": 40755,
+    "groups": 25358,
+    "characters": 71691021,
+    "sources": {
+      "Turkish Wikipedia 20231101": 24986,
+      "User-provided academic corpus": 15769
+    },
+    "sha256": "f351026c8565880574ea27c0aabffabeb2116c512cc7bfb3d2d1805a9a145918"
+  },
+  "val": {
+    "documents": 3412,
+    "groups": 2189,
+    "characters": 6149683,
+    "sources": {
+      "Turkish Wikipedia 20231101": 2164,
+      "User-provided academic corpus": 1248
+    },
+    "sha256": "70530116cac10d31d61be755bccd40ff593d7255103e1e86e3143257d841d9da"
+  },
+  "test": {
+    "documents": 3613,
+    "groups": 2238,
+    "characters": 6325167,
+    "sources": {
+      "Turkish Wikipedia 20231101": 2205,
+      "User-provided academic corpus": 1408
+    },
+    "sha256": "a1b55962f708bb07414b20d6c1f9fca10bf67cd1dc93b23e9c0ede2b584b0f44"
+  }
+}

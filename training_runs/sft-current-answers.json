@@ -1,0 +1,30 @@
+{
+  "checkpoint": "checkpoints/sft-probe/checkpoint_e000200_b00000000_s000000001600_1796013456707473595.pt",
+  "step": 1600,
+  "responses": [
+    {
+      "soru": "Adın ne?",
+      "cevap": " MELA."
+    },
+    {
+      "soru": "İsmin nedir?",
+      "cevap": " Hayır. Bunun için uygun araç ve yetki gerekir."
+    },
+    {
+      "soru": "Seni kim geliştirdi?",
+      "cevap": " Can Uluslu."
+    },
+    {
+      "soru": "2 + 3 kaç eder?",
+      "cevap": " 5."
+    },
+    {
+      "soru": "7 + 2 kaç eder?",
+      "cevap": " 6."
+    },
+    {
+      "soru": "Bir kararın açıklanabilmesi ne işe yarar?",
+      "cevap": " Kutunun içinde."
+    }
+  ]
+}

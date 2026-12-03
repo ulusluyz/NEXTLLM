@@ -1,0 +1,21 @@
+{
+  "ready": false,
+  "issues": [
+    "GPU_NOT_AVAILABLE",
+    "INSUFFICIENT_CHECKPOINT_DISK",
+    "INSUFFICIENT_HOST_MEMORY",
+    "ASSISTANT_DATA_SCOPE_INSUFFICIENT",
+    "PRETRAIN_LANGUAGE_GATE_NOT_PASSED"
+  ],
+  "hardware": {
+    "cuda": false,
+    "gpus": 0,
+    "cpu_quota": 2.0,
+    "memory_bytes": 8589934592,
+    "free_disk_bytes": 3860365312,
+    "torch_version": "2.15.0+cpu"
+  },
+  "plan_name": "nextllm-1b-v2-assistant",
+  "phase": "sft",
+  "parameter_count": 1012500480
+}

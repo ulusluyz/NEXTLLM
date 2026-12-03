@@ -1,0 +1,38 @@
+{
+  "checkpoint": "checkpoints/corpus-v2/checkpoint_e000005_b00000000_s000000001045_1795978936363597245.pt",
+  "step": 1045,
+  "epoch": 5,
+  "parameter_count": 1004672,
+  "loss": {
+    "drive_val": {
+      "tokens": 1017799,
+      "loss": 3.555154277259277
+    },
+    "previous_corpus_val": {
+      "tokens": 19611,
+      "loss": 2.5189031154510015
+    },
+    "identity_val": {
+      "tokens": 415,
+      "loss": 4.162329042591335
+    }
+  },
+  "greedy_probes": [
+    {
+      "prompt": "Bilimsel araştırmalarda",
+      "raw_continuation": " toplumsal (2020) ve AB (2020) (2020) ve Araştırmada kod raporların kod kod raporların kod raporların raporlarında kodlanan"
+    },
+    {
+      "prompt": "Türk dili ve edebiyatı",
+      "raw_continuation": " ve tekrar tanılmıştır. Bu ve Bu ve Bu (2020) ve 2020) kod kodlama ve Bu kodlama Bu ve Bu (2020) raporların "
+    },
+    {
+      "prompt": "Kullanıcı: Bir yapay zekâ sistemi kararlarını açıklayamıyorsa etik açıdan hangi sorun ortaya çıkar? Asistan:",
+      "raw_continuation": " ve teknoloji teknoloji ve toplum teknoloji ve teknoloji teknoloji ve teknoloji ve teknoloji teknoloji"
+    },
+    {
+      "prompt": "Kullanıcı: Adın ne? Asistan:",
+      "raw_continuation": " toplam ABu (2020) (2020) (2020) ve Bu (2020) kod raporların ve Bu kodu kodu kodu kodu kodlanan rap"
+    }
+  ]
+}

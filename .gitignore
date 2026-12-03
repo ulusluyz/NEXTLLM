@@ -9,3 +9,19 @@ checkpoints/
 .checkpoint-*.tmp
 .tokens-*/
 .training.lock
+
+# Prepared datasets and binary exports are attached to the GitHub release.
+data/**
+!data/**/
+!data/**/README.md
+!data/**/manifest.json
+!data/**/LICENSE*
+!data/**/sources.json
+!data/**/source-files.json
+!data/v2/raw/WIKIPEDIA-README.md
+!data/v2/tokenizer/tokenizer.json
+!data/v2/identity/train.jsonl
+*.onnx
+mela-workspace/
+runs/
+*.tar.gz

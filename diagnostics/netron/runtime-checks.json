@@ -1,0 +1,120 @@
+{
+  "checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "checkpoint_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "step": 18935,
+  "strict_load_missing_keys": [],
+  "strict_load_unexpected_keys": [],
+  "config": {
+    "vocab_size": 832,
+    "hidden_size": 128,
+    "num_layers": 4,
+    "num_attention_heads": 4,
+    "num_kv_heads": 4,
+    "intermediate_size": 344,
+    "max_seq_len": 256,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "tie_embeddings": false
+  },
+  "parameter_count": 1004672,
+  "all_weights_finite": true,
+  "layers": [
+    {
+      "index": 0,
+      "attention_reference_max_error": 1.4901161193847656e-08,
+      "parameter_count": 197888,
+      "all_weights_finite": true
+    },
+    {
+      "index": 1,
+      "attention_reference_max_error": 1.4901161193847656e-08,
+      "parameter_count": 197888,
+      "all_weights_finite": true
+    },
+    {
+      "index": 2,
+      "attention_reference_max_error": 2.9802322387695312e-08,
+      "parameter_count": 197888,
+      "all_weights_finite": true
+    },
+    {
+      "index": 3,
+      "attention_reference_max_error": 3.725290298461914e-08,
+      "parameter_count": 197888,
+      "all_weights_finite": true
+    }
+  ],
+  "parameters_changed_since_parent": 39,
+  "causal_prefix_max_error": 0.0,
+  "cache_checks": [
+    {
+      "case": "question",
+      "identical_token_ids": true
+    },
+    {
+      "case": "window_rollover",
+      "identical_token_ids": true
+    }
+  ],
+  "tokenizer_roundtrips": [
+    {
+      "text": "Merhaba, dünya! Çığ, ışık, öğüt, şüphe.",
+      "exact": true
+    },
+    {
+      "text": "Kullanıcı: Adın ne? Asistan: MELA.",
+      "exact": true
+    },
+    {
+      "text": "MELA / NEXT LLM",
+      "exact": true
+    },
+    {
+      "text": "2 + 3 = 5",
+      "exact": true
+    },
+    {
+      "text": "Français: été. Ελληνικά.",
+      "exact": true
+    }
+  ],
+  "teacher_forced_validation_sample": {
+    "documents": 64,
+    "target_tokens": 65952,
+    "loss": 1.9674356702113256,
+    "perplexity": 7.152312065304505,
+    "next_token_accuracy": 0.5211972343522562,
+    "note": "True preceding tokens are supplied. This is not free-generation or QA accuracy."
+  },
+  "corpus_formats": {
+    "identity": {
+      "characters": 7314,
+      "user_labels": 60,
+      "assistant_labels": 60
+    },
+    "corpus-v2": {
+      "characters": 352849,
+      "user_labels": 0,
+      "assistant_labels": 0
+    },
+    "drive-v3": {
+      "characters": 29854550,
+      "user_labels": 0,
+      "assistant_labels": 0
+    }
+  },
+  "data_hash_checks": {
+    "train": {
+      "token_count": 19389213,
+      "matches_checkpoint": true,
+      "sha256": "80916c843c93979cd43c3cdae8d88f85c02677d217d666abb1cbe28784555a7d"
+    },
+    "val": {
+      "token_count": 1017799,
+      "matches_checkpoint": true,
+      "sha256": "8940705294c54d365c303a5c2222c34c690b8dc72b0ffea5575cfdf6b3616a76"
+    }
+  },
+  "original_checkpoint_unchanged": true
+}

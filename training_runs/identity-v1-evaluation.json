@@ -1,0 +1,33 @@
+{
+  "checkpoint": "checkpoints/identity-v1/checkpoint_e000040_b00000000_s000000000120_1795978503651951766.pt",
+  "step": 120,
+  "epoch": 40,
+  "parameter_count": 1004672,
+  "initial_train_loss": 6.804180996375903,
+  "initial_validation_loss": 6.801565566500604,
+  "final_train_loss": 2.46471663424521,
+  "final_validation_loss": 3.7782657641719504,
+  "greedy_probes": [
+    {
+      "question": "Adın ne?",
+      "generated_answer": " Hayır. Ben bir Ben ve ve Ben gerçek ve Ben Ben bir gerçekle ve gerçek bir gerçek ve gerçek bir bir bir gerçek bir bir bir bir ve gerçek "
+    },
+    {
+      "question": "Modelinin adı ne?",
+      "generated_answer": " ve Ben Ben bir ve bir Ben gerçek bir bir bir Ben gerçek bir bir bir bir bir bir bir bir Hayır. gerçek bir bir bir bir bir bir bir"
+    },
+    {
+      "question": "Seni kim geliştirdi?",
+      "generated_answer": " ve Ben Ben bir Asistan: bir Ben Ben bir bir ve Ben gerçek bir bir ve ve gerçek gerçek ve bir bir gerçek bir gerçek ve ve ve gerçek gerçek"
+    },
+    {
+      "question": "Kendini bir cümlede tanıtır mısın?",
+      "generated_answer": " bir gerçek bir gerçek bir bir gerçek bir gerçek bir bir bir gerçek bir bir bir bir mı? Asistan: ve gerçek ve gerçek bir bir gerçek bir bir bir bir"
+    },
+    {
+      "question": "Bir programı denemediysen sonuç için ne söylersin?",
+      "generated_answer": " bir gerçek ve bir bir bir bir bir ve gerçek ve bir gerçek bir bir bir bir ve bir gerçek ve bir gerçek bir bir gerçek ve bir bir bir"
+    }
+  ],
+  "limitation": "Small from-scratch CPU experiment; no demonstrated general Turkish ability or reliable identity/behavior compliance."
+}

@@ -1,0 +1,8 @@
+Using device: cpu
+Initialized weights from checkpoints/identity-v1/checkpoint_e000040_b00000000_s000000000120_1795978503651951766.pt; new optimizer and training plan.
+{'architecture': 'Decoder-Only Transformer', 'parameter_count': 1004672, 'trainable_parameter_count': 1004672, 'initialization_method': 'LLaMA/GPT style (Normal(0, 0.02) with 1/sqrt(2*N) residual scaling)', 'number_of_layers': 4, 'hidden_size': 128, 'attention_heads': 4, 'kv_heads': 4, 'intermediate_size': 344, 'maximum_context_length': 256, 'vocabulary_size': 832}
+Train tokens: 213141 | Validation tokens: 19611 | Context: 256
+Checkpoint saved to checkpoints/corpus-v2/checkpoint_e000000_b00000000_s000000000000_1795978822184562808.pt
+Checkpoint saved to checkpoints/corpus-v2/checkpoint_e000000_b00000010_s000000000010_1795978823137182311.pt
+Checkpoint saved to checkpoints/corpus-v2/checkpoint_e000000_b00000020_s000000000020_1795978824028465878.pt
+Stopped safely after a completed accumulation group; resume with --resume_from auto.

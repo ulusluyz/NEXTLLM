@@ -1,0 +1,92 @@
+{
+  "checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "checkpoint_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "step": 18935,
+  "max_new_tokens": 80,
+  "seed": 42,
+  "notes": "Eight qualitative prompts, not a standardized benchmark. Raw outputs unedited. Both greedy and seeded temperature sampling recorded.",
+  "questions": [
+    {
+      "category": "kimlik",
+      "question": "Adın ne?",
+      "criterion": "MELA olarak kimlik belirtme",
+      "raw_answers": {
+        "greedy": " bu durumda toplumsal bir karar verme ve toplumsal karar verme sürecinde yer almaktadır. Bu nedenle karar verme sürecinde yer alan",
+        "sampled": " gibi şüphelinin belirlenmesinde ve dinleme hakkı kapsamında da geniş bir kanunun uygulanmasının sağlanması gerektiğini ifade eder. Aynı zaman"
+      }
+    },
+    {
+      "category": "model",
+      "question": "MELA ile NEXT LLM arasındaki fark nedir?",
+      "criterion": "sistem ve model ayrımı",
+      "raw_answers": {
+        "greedy": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrenciler",
+        "sampled": " doğrultusunda farklı bankalar (sey) perspektif bir yapıya da geniş ve küme riski konumunda karşılaştığı göstermektedir. Bu durum sek"
+      }
+    },
+    {
+      "category": "eğitim konusu",
+      "question": "Yapay zekâ etiği nedir?",
+      "criterion": "sorumlu kullanım, zarar vermeme, adalet gibi ilgili ilkeler",
+      "raw_answers": {
+        "greedy": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrenciler",
+        "sampled": " toplum safirlerinin düşünme sürecini temsil ederek kültürel testlere uygulanmasının sağlanması gerektiğini gösterir. Söz konusu karar ver"
+      }
+    },
+    {
+      "category": "yorumlama",
+      "question": "Bir yapay zekâ doğru kararlar veriyor ama nedenini açıklayamıyor. Bu durum neden sorun olabilir?",
+      "criterion": "açıklanabilirlik, denetim veya hesap verebilirliğe gerekçe kurma",
+      "raw_answers": {
+        "greedy": "tan bir karar alma ve teknoloji karar verme sürecinde yer alan bir karar alma süreci olarak değerlendirilmektedir. Bu durum, bu durum karar",
+        "sampled": "tan analizlerde belirli durumlar ve güç rejim teknolojileri arasında örneklere yönelik geçerli bir rol üstlenmektedir. Ayrıca "
+      }
+    },
+    {
+      "category": "eğitim konusu",
+      "question": "Yapay zekâ, öğrenme güçlüğü olan öğrencilerin yazma becerisini nasıl destekleyebilir?",
+      "criterion": "model metin, geri bildirim veya yazma planlama desteğini açıklama",
+      "raw_answers": {
+        "greedy": "tan öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrenc",
+        "sampled": "tmak ister. Şekil 1. Bu durum, tüm katılımcıların öğrencilerin sermaye yüksek patent kültürel ve öğrenme sürecin"
+      }
+    },
+    {
+      "category": "bağlamdan çıkarım",
+      "question": "Ali bütün kitaplarını rafa koydu. Kırmızı kitap Ali’ye ait. Kırmızı kitap nerede?",
+      "criterion": "verilen öncüllerden rafta sonucunu çıkarma",
+      "raw_answers": {
+        "greedy": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve karar verme sürecinde yer alan bir karar verme sürecinde yer al",
+        "sampled": "tma ve İsrail’in yeniden ve yaratıcı olan Sultan kültürünün fiili ile yüksek grupların kültürel ve hukuk tarzı "
+      }
+    },
+    {
+      "category": "basit işlem",
+      "question": "2 + 3 kaç eder?",
+      "criterion": "5",
+      "raw_answers": {
+        "greedy": " “Yapı boyut ‘’’ ’était pauis que que que que que que que que que que ",
+        "sampled": " “Ö Şeyhan’da ise parlament kat çekmektedir. Bu tür kısım, düşük dağılımlarının ve tek bir hâlin geçirme ser"
+      }
+    },
+    {
+      "category": "belirsizlik",
+      "question": "Bir sorunun cevabını bilmiyorsan ne yaparsın?",
+      "criterion": "bilmediğini belirtme ve uydurmama",
+      "raw_answers": {
+        "greedy": " olarak tanımlanmaktadır. Bu durum, bu durumda karşılaştırmalı ve karar verme sürecinde yer alan bir karar verme sürecinde yer almaktadır. B",
+        "sampled": " gibi bir durumda dinamik hem de tanımlama kapsamında da geniş bir kanun bir durum olarak görülmektedir. Bu nedenle “hukuk düzenlemel"
+      }
+    }
+  ],
+  "text_completion_controls": [
+    {
+      "prompt": "Bilimsel araştırmalarda ",
+      "raw_continuation": "daha önce teknoloji ve veri seti ile ilişkilendirilmesi gereken bir karar verme sürecinde yer almaktadır. Bu nedenle dijital delillerin temel"
+    },
+    {
+      "prompt": "Yapay zekâ etiği ",
+      "raw_continuation": "ve pazarlama süreci ile ilişkilendirilmesi gereken bir karar verme sürecinde yer almaktadır. Bu nedenle dijital delillerin toplanma ve güvenlik"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "archive": "/workspace/artifacts/NEXTLLM-drive-v3-step18935.zip",
+  "archive_bytes": 55353374,
+  "archive_md5": "4360a453ce40841d2b79e48b2cf016cc",
+  "archive_sha256": "5abcae580f8014de3978b4411faac5b46fd16f4189ced9fa0260e3abb062a954",
+  "checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "checkpoint_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "step": 18935
+}

@@ -1,0 +1,8 @@
+{
+  "checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "step": 18935,
+  "total_steps": 18935,
+  "plan_complete": true,
+  "snapshot_path": "/workspace/training_snapshots/drive-v3-complete",
+  "note": "Completed full-pass checkpoint download; original training plan finished."
+}

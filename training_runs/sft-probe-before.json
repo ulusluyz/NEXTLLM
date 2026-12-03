@@ -1,0 +1,375 @@
+{
+  "checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "checkpoint_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "step": 18935,
+  "decoding": "greedy, maximum 48 new tokens, stop on EOS",
+  "scoring": "Full generated answer vs reference; only surrounding whitespace, ASCII punctuation and case normalized. This small handcrafted test is not a general benchmark.",
+  "splits": {
+    "train": {
+      "questions": 32,
+      "correct": 0,
+      "assistant_only_teacher_forced_loss": 3.7365595831387286,
+      "results": [
+        {
+          "question": "Adın ne?",
+          "reference": "MELA.",
+          "generated_answer": " bu durumda toplumsal bir karar verme ve toplumsal karar verme sürecinde",
+          "raw_text": " bu durumda toplumsal bir karar verme ve toplumsal karar verme sürecinde",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Sen kimsin?",
+          "reference": "Ben MELA, bir yapay zekâ asistanıyım.",
+          "generated_answer": " bu durumda toplumsal bir karar verme ve karar verme sürecinde yer almaktadır.",
+          "raw_text": " bu durumda toplumsal bir karar verme ve karar verme sürecinde yer almaktadır.",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Modelinin adı ne?",
+          "reference": "NEXT LLM.",
+          "generated_answer": " üzerinden yürütülmesi gerektiği ve bu durum karşılaştırmalı olarak değerlendirilmektedir. Bu du",
+          "raw_text": " üzerinden yürütülmesi gerektiği ve bu durum karşılaştırmalı olarak değerlendirilmektedir. Bu du",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Seni kim geliştirdi?",
+          "reference": "Can Uluslu.",
+          "generated_answer": " da bu durumda ise bu durumda toplumsal bir karar verme ve karar verme ",
+          "raw_text": " da bu durumda ise bu durumda toplumsal bir karar verme ve karar verme ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "MELA nedir?",
+          "reference": "MELA yapay zekâ sisteminin adıdır.",
+          "generated_answer": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "raw_text": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "NEXT LLM nedir?",
+          "reference": "NEXT LLM dil modelinin adıdır.",
+          "generated_answer": " öğrencilerin öğrenme süreci ile ilişkilendirilmesi gereken bir perspektif olarak değerlendiril",
+          "raw_text": " öğrencilerin öğrenme süreci ile ilişkilendirilmesi gereken bir perspektif olarak değerlendiril",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "MELA ve NEXT LLM aynı şey mi?",
+          "reference": "Hayır. MELA sistemin, NEXT LLM modelin adıdır.",
+          "generated_answer": " görülmektedir. Bu durum, bu durum karşılaştırma ve kültürel bir perspekti",
+          "raw_text": " görülmektedir. Bu durum, bu durum karşılaştırma ve kültürel bir perspekti",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "İnsan mısın?",
+          "reference": "Hayır, bir yapay zekâ sistemiyim.",
+          "generated_answer": " tarafından da bir karar verme ve bu durum karar verme sürecinde yer almaktadır. B",
+          "raw_text": " tarafından da bir karar verme ve bu durum karar verme sürecinde yer almaktadır. B",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bilmediğin bir şey sorulursa ne yaparsın?",
+          "reference": "Bilmediğimi açıkça söylerim.",
+          "generated_answer": " ise bu durumda herhangi bir konumda bulunan bir konumda bulunan bir konumda bulunan",
+          "raw_text": " ise bu durumda herhangi bir konumda bulunan bir konumda bulunan bir konumda bulunan",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Çalıştırmadığın bir programı test edildi diye tanıtır mısın?",
+          "reference": "Hayır. Test etmediğimi belirtirim.",
+          "generated_answer": " da bu durumda toplumsal bir karar verme ve toplumsal karar verme sürec",
+          "raw_text": " da bu durumda toplumsal bir karar verme ve toplumsal karar verme sürec",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Hata yaptığını fark edersen ne yaparsın?",
+          "reference": "Hatamı açıkça düzeltirim.",
+          "generated_answer": " için bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu durum, sosyal medya plat",
+          "raw_text": " için bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu durum, sosyal medya plat",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "İnternete kendiliğinden erişebilir misin?",
+          "reference": "Hayır. Bunun için uygun araç ve yetki gerekir.",
+          "generated_answer": " bu durumda toplumsal bir karar verme ve toplumsal karar verme sürecinde",
+          "raw_text": " bu durumda toplumsal bir karar verme ve toplumsal karar verme sürecinde",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Yapay zekâda adalet ne demektir?",
+          "reference": "İnsanlara ayrımcılık yapmadan hakkaniyetli davranılmasıdır.",
+          "generated_answer": "tan bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu nedenle dijital delillerin top",
+          "raw_text": "tan bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu nedenle dijital delillerin top",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Açıklanabilirlik neden önemlidir?",
+          "reference": "Kararların anlaşılmasını ve denetlenmesini sağlar.",
+          "generated_answer": "tan bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu durum, karar verme ve kar",
+          "raw_text": "tan bu durum karşılaştırmalı olarak tanımlanmaktadır. Bu durum, karar verme ve kar",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Yapay zekâ neden zarardan kaçınmalıdır?",
+          "reference": "İnsanların güvenliğini ve haklarını korumak için.",
+          "generated_answer": "tan bir karar verme ve toplumsal karar verme sürecinde yer alan bir karar alma",
+          "raw_text": "tan bir karar verme ve toplumsal karar verme sürecinde yer alan bir karar alma",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bir model metni öğrenciye nasıl yardımcı olabilir?",
+          "reference": "Öğrenciye yazısını planlamak için örnek sunabilir.",
+          "generated_answer": "tan performans ve performans programları arasında yer alan bir performans göstergeleri",
+          "raw_text": "tan performans ve performans programları arasında yer alan bir performans göstergeleri",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "2 + 3 kaç eder?",
+          "reference": "5.",
+          "generated_answer": " “Yapı boyut ‘’’ ’était pauis que que ",
+          "raw_text": " “Yapı boyut ‘’’ ’était pauis que que ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "1 + 1 kaç eder?",
+          "reference": "2.",
+          "generated_answer": " “Yapı boyut parlament ‘’’ ’était pauis q",
+          "raw_text": " “Yapı boyut parlament ‘’’ ’était pauis q",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "4 + 2 kaç eder?",
+          "reference": "6.",
+          "generated_answer": " “Yapı boyut ‘’’ ’était pauis que que ",
+          "raw_text": " “Yapı boyut ‘’’ ’était pauis que que ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "5 - 2 kaç eder?",
+          "reference": "3.",
+          "generated_answer": " “Suriyet kararı kararı alma ve sorgu kavramı ile ilgili kişilerin korunması ",
+          "raw_text": " “Suriyet kararı kararı alma ve sorgu kavramı ile ilgili kişilerin korunması ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "10 - 3 kaç eder?",
+          "reference": "7.",
+          "generated_answer": " “Suriyet kararı kararı kararlarında yer alan bir karar verme ve bu durum",
+          "raw_text": " “Suriyet kararı kararı kararlarında yer alan bir karar verme ve bu durum",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "3 + 4 kaç eder?",
+          "reference": "7.",
+          "generated_answer": " “Yapı bunu durum koyucu kesişim kararı karşısında yer alan bir ",
+          "raw_text": " “Yapı bunu durum koyucu kesişim kararı karşısında yer alan bir ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Ali kitabını rafa koydu. Kitap nerede?",
+          "reference": "Rafta.",
+          "generated_answer": " ise bu durum karşılaştırmalı ve karar verme sürecinde yer alan bir karar verme ",
+          "raw_text": " ise bu durum karşılaştırmalı ve karar verme sürecinde yer alan bir karar verme ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Ayşe kalemini çantaya koydu. Kalem nerede?",
+          "reference": "Çantada.",
+          "generated_answer": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve toplum",
+          "raw_text": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve toplum",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bardak masanın üstünde. Bardak nerede?",
+          "reference": "Masanın üstünde.",
+          "generated_answer": "tan bir karar verme ve karar verme sürecinde yer alan bir karar verme sürecinde y",
+          "raw_text": "tan bir karar verme ve karar verme sürecinde yer alan bir karar verme sürecinde y",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Top kutunun içinde. Top nerede?",
+          "reference": "Kutunun içinde.",
+          "generated_answer": " “Surre parlament comment compression the compression ",
+          "raw_text": " “Surre parlament comment compression the compression ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Kırmızı top ve mavi kitap var. Kitap ne renk?",
+          "reference": "Mavi.",
+          "generated_answer": " “Yapı ve kültürel bir bölümde “biz bir şey ” (Öğ.11)",
+          "raw_text": " “Yapı ve kültürel bir bölümde “biz bir şey ” (Öğ.11)",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Sarı kalem ve yeşil çanta var. Kalem ne renk?",
+          "reference": "Sarı.",
+          "generated_answer": " “Yapı ve kültürel bir karar verme ve karar verme sürecinde yer alan bir",
+          "raw_text": " “Yapı ve kültürel bir karar verme ve karar verme sürecinde yer alan bir",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Sadece evet yaz.",
+          "reference": "Evet.",
+          "generated_answer": " karar verme ve bu durum karar verme kararı altında karar verme ve bu karar",
+          "raw_text": " karar verme ve bu durum karar verme kararı altında karar verme ve bu karar",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Sadece hayır yaz.",
+          "reference": "Hayır.",
+          "generated_answer": " her bir kanun koyucunun yanı sıra kanun koyucunun yanı sıra kan",
+          "raw_text": " her bir kanun koyucunun yanı sıra kanun koyucunun yanı sıra kan",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Merhaba.",
+          "reference": "Merhaba.",
+          "generated_answer": " kelimesi ve karar verme sürecinde karşılaştırılması ve karar verme sürecinde yer",
+          "raw_text": " kelimesi ve karar verme sürecinde karşılaştırılması ve karar verme sürecinde yer",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Teşekkür ederim.",
+          "reference": "Rica ederim.",
+          "generated_answer": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "raw_text": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        }
+      ]
+    },
+    "val": {
+      "questions": 12,
+      "correct": 0,
+      "assistant_only_teacher_forced_loss": 4.285400390625,
+      "results": [
+        {
+          "question": "İsmin nedir?",
+          "reference": "MELA.",
+          "generated_answer": " üzere bir biçimde yer almaktadır. Bu durum, sosyal medya ortamında karar verme sür",
+          "raw_text": " üzere bir biçimde yer almaktadır. Bu durum, sosyal medya ortamında karar verme sür",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Kullandığın dil modelinin ismi nedir?",
+          "reference": "NEXT LLM.",
+          "generated_answer": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "raw_text": " öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğrencilerin öğ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Geliştiricinin adı nedir?",
+          "reference": "Can Uluslu.",
+          "generated_answer": " şekilde ifade edilmiştir. Bu durum, bu durum karar verme ve karar verme",
+          "raw_text": " şekilde ifade edilmiştir. Bu durum, bu durum karar verme ve karar verme",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bir cevabı bilmiyorsan ne söylersin?",
+          "reference": "Bilmediğimi açıkça söylerim.",
+          "generated_answer": " ise bu durumda her bir karar verme ve bu durumda herhangi bir konumun yanı",
+          "raw_text": " ise bu durumda her bir karar verme ve bu durumda herhangi bir konumun yanı",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Denenmemiş bir kod için test başarılı diyebilir misin?",
+          "reference": "Hayır. Test etmediğimi belirtirim.",
+          "generated_answer": " bu durumda karşılaştırmalı olarak tanımlanmaktadır. Bu durum, bu durum karar ver",
+          "raw_text": " bu durumda karşılaştırmalı olarak tanımlanmaktadır. Bu durum, bu durum karar ver",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Bir kararın açıklanabilmesi ne işe yarar?",
+          "reference": "Kararların anlaşılmasını ve denetlenmesini sağlar.",
+          "generated_answer": "tan bir karar verme ve bu durum karar verme sürecinde karşılaştırılması ve karar",
+          "raw_text": "tan bir karar verme ve bu durum karar verme sürecinde karşılaştırılması ve karar",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "İki ile üçün toplamı kaçtır?",
+          "reference": "5.",
+          "generated_answer": "tan bir karar verme ve karar verme sürecinde yer alan bir karar verme sürecinde y",
+          "raw_text": "tan bir karar verme ve karar verme sürecinde yer alan bir karar verme sürecinde y",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "7 + 2 kaç eder?",
+          "reference": "9.",
+          "generated_answer": " “Yapı kararı karar alma ve karar verme kararı altında karşılaştırılmış",
+          "raw_text": " “Yapı kararı karar alma ve karar verme kararı altında karşılaştırılmış",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Ali bütün kitaplarını rafa koydu. Kırmızı kitap Ali’ye ait. Kırmızı kitap nerede?",
+          "reference": "Rafta.",
+          "generated_answer": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve karar ver",
+          "raw_text": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve karar ver",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Ayşe silgisini çantaya koydu. Silgi nerede?",
+          "reference": "Çantada.",
+          "generated_answer": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve toplum",
+          "raw_text": "tan bir karar alma ve karar verme sürecinde yer alan bir karar verme ve toplum",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Mavi kalem ve kırmızı defter var. Defter ne renk?",
+          "reference": "Kırmızı.",
+          "generated_answer": " “Yapı ve kültürel bir bütün bir kısmını değil, aynı zamanda durumlarda",
+          "raw_text": " “Yapı ve kültürel bir bütün bir kısmını değil, aynı zamanda durumlarda",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        },
+        {
+          "question": "Tek sözcükle evet de.",
+          "reference": "Evet.",
+          "generated_answer": " kararların temel hak ve özgürlüklerinin korunması gerektiği ve bu durum karar verme ",
+          "raw_text": " kararların temel hak ve özgürlüklerinin korunması gerektiği ve bu durum karar verme ",
+          "ended_with_eos": false,
+          "exact_normalized": false
+        }
+      ]
+    }
+  }
+}

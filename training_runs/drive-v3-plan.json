@@ -1,0 +1,13 @@
+{
+  "epochs": 1,
+  "total_steps": 18935,
+  "train_tokens": 19389213,
+  "validation_tokens": 1017799,
+  "parent_checkpoint": "checkpoints/corpus-v2/checkpoint_e000005_b00000000_s000000001045_1795978936363597245.pt",
+  "parent_sha256": "fd6a432fd7cf39a7e042d90208e9cb86b932c6cf5dc52e132b79c50f9de3ba95",
+  "parameter_count": 1004672,
+  "checkpoint_every_steps": 10,
+  "checkpoint_every_seconds": 30,
+  "keep_checkpoints": 3,
+  "training_code_sha256": "344f365a14511d155efcc949145e35a3a7a50b536f8aaa276f7bbad5ccc10de8"
+}

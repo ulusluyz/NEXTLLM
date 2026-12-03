@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "calc",
+      "(12+8)*3/2"
+    ],
+    "exit_code": 0,
+    "stdout": "30.0",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "write",
+      "verification.txt",
+      "MELA araç katmanı gerçek dosya testi.",
+      "--confirm-write"
+    ],
+    "exit_code": 0,
+    "stdout": "/workspace/NEXTLLM/mela-workspace/verification.txt",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "read",
+      "verification.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "MELA araç katmanı gerçek dosya testi.",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "chat",
+      "Merhaba"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "Eğitilmiş ve doğrulanmış V2 asistan modeli henüz yok; sohbet devreye alınmadı."
+  }
+]

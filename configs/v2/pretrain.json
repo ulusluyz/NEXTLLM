@@ -1,0 +1,33 @@
+{
+  "name": "nextllm-1b-v2-pretrain",
+  "purpose": "production",
+  "phase": "pretrain",
+  "model_config": "configs/v2/model.json",
+  "tokenizer": "data/v2/tokenizer/tokenizer.json",
+  "data_manifest": "data/v2/packed/manifest.json",
+  "output_dir": "runs/v2-pretrain",
+  "sequence_length": 4096,
+  "micro_batch_size": 1,
+  "gradient_accumulation": 128,
+  "target_tokens": 20000000000,
+  "minimum_unique_train_tokens": 10000000000,
+  "max_data_passes": 2,
+  "learning_rate": 0.0003,
+  "min_lr_ratio": 0.1,
+  "warmup_steps": 1000,
+  "weight_decay": 0.1,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip": 1.0,
+  "gradient_checkpointing": true,
+  "precision": "bf16",
+  "minimum_free_cuda_gib": 32,
+  "minimum_free_disk_gib": 64,
+  "save_every_steps": 100,
+  "save_every_seconds": 300,
+  "keep_checkpoints": 3,
+  "seed": 42,
+  "minimum_host_memory_gib": 32
+}

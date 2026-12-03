@@ -1,0 +1,23 @@
+{
+  "vocab_size": 32768,
+  "fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "trained_on": {
+    "split": "train",
+    "file_sha256": "f351026c8565880574ea27c0aabffabeb2116c512cc7bfb3d2d1805a9a145918",
+    "documents": 40755,
+    "characters": 71691021
+  },
+  "roundtrips_passed": 4,
+  "held_out_compression": {
+    "val": {
+      "characters": 502848,
+      "tokens": 115565,
+      "characters_per_token": 4.351213602734392
+    },
+    "test": {
+      "characters": 424935,
+      "tokens": 98166,
+      "characters_per_token": 4.3287390746286905
+    }
+  }
+}

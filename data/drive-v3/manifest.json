@@ -1,0 +1,38 @@
+{
+  "source_url": "https://drive.google.com/file/d/10q23vhtlmFDJIcHY-0RdJFutY1tQ4ggm/view",
+  "source_name": "egitim_verisi.txt",
+  "source_sha256": "d3e45645f32ab911fb532ae232ea35a41d393a281f9bbff66f44d61e591e6836",
+  "source_bytes": 34701179,
+  "source_characters": 31735308,
+  "encoding": "strict UTF-8",
+  "statistics": {
+    "input_lines": 253529,
+    "blank_lines_removed": 126835,
+    "nonlinguistic_lines_removed": 2816,
+    "page_number_or_punctuation_lines_removed": 598,
+    "duplicate_long_lines_removed": 172,
+    "ocr_lines_quarantined": 10,
+    "train_groups": 453,
+    "val_groups": 24
+  },
+  "cleaning": "NFC, whitespace and control cleanup, page-only lines removed, exact long-line dedup, observed severe OCR fragments quarantined; no speculative word corrections",
+  "split": "fixed hash (seed 42) of contiguous 64K-character source groups, ~5% holdout; exact document dedup before writing; related thesis text may still span splits",
+  "document_max_characters": 1600,
+  "limitations": [
+    "Original source contains mixed languages, citations, tables, historical texts and OCR imperfections; not all semantic errors can be identified automatically.",
+    "This is language-model corpus text, not verified factual knowledge or instruction-tuning examples.",
+    "Paragraph layout is not reliably recoverable from extracted text; adjacent source lines are packed in source order."
+  ],
+  "train": {
+    "documents": 19033,
+    "characters": 29835517,
+    "bytes": 32676042,
+    "sha256": "ef581a88b77ca35973d90d9ac7e87efba6bfb4199c4ca924e75c7b9423dce848"
+  },
+  "val": {
+    "documents": 1008,
+    "characters": 1580499,
+    "bytes": 1721741,
+    "sha256": "b8cab3c2eeee9d15581e34cff857adb5fd8b693ba7eb883298241384007035f3"
+  }
+}

@@ -1,0 +1,18 @@
+Using device: cpu
+{'architecture': 'Decoder-Only Transformer', 'parameter_count': 1004672, 'trainable_parameter_count': 1004672, 'initialization_method': 'LLaMA/GPT style (Normal(0, 0.02) with 1/sqrt(2*N) residual scaling)', 'number_of_layers': 4, 'hidden_size': 128, 'attention_heads': 4, 'kv_heads': 4, 'intermediate_size': 344, 'maximum_context_length': 256, 'vocabulary_size': 832}
+Train tokens: 2493 | Validation tokens: 415 | Context: 256
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000000_b00000000_s000000000000_1795978469952878234.pt
+Epoch 1/40 | Step 3 | Train Loss: 6.4071 | Val Loss: 5.9055 | Tokens/sec: 9420.27 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000001_b00000000_s000000000003_1795978470264146951.pt
+Epoch 2/40 | Step 6 | Train Loss: 5.7446 | Val Loss: 5.6404 | Tokens/sec: 12243.63 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000002_b00000000_s000000000006_1795978470688561098.pt
+Epoch 3/40 | Step 9 | Train Loss: 5.4566 | Val Loss: 5.3650 | Tokens/sec: 11864.99 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000003_b00000000_s000000000009_1795978470978333922.pt
+Epoch 4/40 | Step 12 | Train Loss: 5.1363 | Val Loss: 5.1055 | Tokens/sec: 12921.97 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000004_b00000000_s000000000012_1795978471256277443.pt
+Epoch 5/40 | Step 15 | Train Loss: 4.8598 | Val Loss: 4.8916 | Tokens/sec: 11703.88 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000005_b00000000_s000000000015_1795978471549175550.pt
+Epoch 6/40 | Step 18 | Train Loss: 4.6215 | Val Loss: 4.7177 | Tokens/sec: 10009.43 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000006_b00000000_s000000000018_1795978471884491797.pt
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000006_b00000002_s000000000020_1795978472103914830.pt
+Stopped safely after a completed accumulation group; resume with --resume_from auto.

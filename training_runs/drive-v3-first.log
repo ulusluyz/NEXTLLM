@@ -1,0 +1,8 @@
+Using device: cpu
+Initialized weights from checkpoints/corpus-v2/checkpoint_e000005_b00000000_s000000001045_1795978936363597245.pt; new optimizer and training plan.
+{'architecture': 'Decoder-Only Transformer', 'parameter_count': 1004672, 'trainable_parameter_count': 1004672, 'initialization_method': 'LLaMA/GPT style (Normal(0, 0.02) with 1/sqrt(2*N) residual scaling)', 'number_of_layers': 4, 'hidden_size': 128, 'attention_heads': 4, 'kv_heads': 4, 'intermediate_size': 344, 'maximum_context_length': 256, 'vocabulary_size': 832}
+Train tokens: 19389213 | Validation tokens: 1017799 | Context: 256
+Checkpoint saved to checkpoints/drive-v3/checkpoint_e000000_b00000000_s000000000000_1795988250601357678.pt
+Checkpoint saved to checkpoints/drive-v3/checkpoint_e000000_b00000010_s000000000010_1795988255383362887.pt
+Checkpoint saved to checkpoints/drive-v3/checkpoint_e000000_b00000020_s000000000020_1795988257899751870.pt
+Stopped safely after a completed accumulation group; resume with --resume_from auto.

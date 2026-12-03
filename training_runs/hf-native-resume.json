@@ -1,0 +1,11 @@
+{
+  "step": 20,
+  "epoch": 0,
+  "next_batch": 20,
+  "sha256": "9cab40c8206f1db114578b41a92070d560fdac01bd778936f4e1862b59316733",
+  "parent": {
+    "path": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+    "sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+    "step": 18935
+  }
+}

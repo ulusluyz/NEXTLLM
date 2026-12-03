@@ -1,0 +1,55 @@
+{
+  "source_checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "source_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "onnx": "diagnostics/netron/NEXTLLM-drive-v3.onnx",
+  "opset": 18,
+  "nodes": 886,
+  "initializers": 41,
+  "config": {
+    "vocab_size": 832,
+    "hidden_size": 128,
+    "num_layers": 4,
+    "num_attention_heads": 4,
+    "num_kv_heads": 4,
+    "intermediate_size": 344,
+    "max_seq_len": 256,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "tie_embeddings": false
+  },
+  "parameters": 1004672,
+  "equivalence_checks": [
+    {
+      "length": 1,
+      "real_rope_max_abs_error": 0.0,
+      "onnx_max_abs_error": 6.67572021484375e-06,
+      "argmax_agreement": 1.0
+    },
+    {
+      "length": 7,
+      "real_rope_max_abs_error": 0.0,
+      "onnx_max_abs_error": 1.33514404296875e-05,
+      "argmax_agreement": 1.0
+    },
+    {
+      "length": 32,
+      "real_rope_max_abs_error": 0.0,
+      "onnx_max_abs_error": 1.811981201171875e-05,
+      "argmax_agreement": 1.0
+    },
+    {
+      "length": 128,
+      "real_rope_max_abs_error": 0.0,
+      "onnx_max_abs_error": 1.430511474609375e-05,
+      "argmax_agreement": 1.0
+    },
+    {
+      "length": 256,
+      "real_rope_max_abs_error": 0.0,
+      "onnx_max_abs_error": 2.09808349609375e-05,
+      "argmax_agreement": 1.0
+    }
+  ],
+  "limitation": "ONNX is an inference-only export copy; complex RoPE lowered to real operations. Original PyTorch model/checkpoint unchanged."
+}

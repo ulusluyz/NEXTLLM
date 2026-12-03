@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "file": "yapay_zeka_etigi_temiz_egitim.jsonl",
+      "sha256": "42537a219e9365ab54d6332dca79aa8152e78254c766be47008990ab38e2c5d2",
+      "parsed_rows": 147,
+      "unique_rows": 147
+    },
+    {
+      "file": "yapay_zeka_egitim_temiz_korpus.jsonl",
+      "sha256": "b7cc885b783defcaf60495bc8cfe25bb54d9c6238f5608ac2b055924f61e4e4d",
+      "parsed_rows": 151,
+      "unique_rows": 151
+    }
+  ],
+  "duplicates_removed": 0,
+  "empty_removed": 0,
+  "seed": 42,
+  "split_method": "hold out section groups within each source; no exact text overlap; related thesis content may remain across splits",
+  "fields_used_for_training": [
+    "text"
+  ],
+  "normalization": "NFC and whitespace, including literal newline escapes",
+  "objective": "causal next-token language modeling; document content is data, not execution instructions",
+  "train": {
+    "documents": 269,
+    "characters": 352580,
+    "sources": {
+      "yapay_zeka_etigi_temiz_egitim.jsonl": 134,
+      "yapay_zeka_egitim_temiz_korpus.jsonl": 135
+    },
+    "sha256": "75bd361baa550a4e11a532438ca37252ba52e3c1c34eadefe4c81dd75b5eeb0b"
+  },
+  "val": {
+    "documents": 29,
+    "characters": 33539,
+    "sources": {
+      "yapay_zeka_etigi_temiz_egitim.jsonl": 13,
+      "yapay_zeka_egitim_temiz_korpus.jsonl": 16
+    },
+    "sha256": "985290fe5403c9a51808fc5a510d97eada77569c823655ca84c45ee9e32f800f"
+  }
+}

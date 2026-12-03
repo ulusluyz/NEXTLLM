@@ -1,0 +1,72 @@
+Using device: cpu
+{'architecture': 'Decoder-Only Transformer', 'parameter_count': 1004672, 'trainable_parameter_count': 1004672, 'initialization_method': 'LLaMA/GPT style (Normal(0, 0.02) with 1/sqrt(2*N) residual scaling)', 'number_of_layers': 4, 'hidden_size': 128, 'attention_heads': 4, 'kv_heads': 4, 'intermediate_size': 344, 'maximum_context_length': 256, 'vocabulary_size': 832}
+Train tokens: 2493 | Validation tokens: 415 | Context: 256
+Resumed at epoch 6, next batch 2, step 20
+Epoch 7/40 | Step 21 | Train Loss: 4.4058 | Val Loss: 4.5369 | Tokens/sec: 6299.81 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000007_b00000000_s000000000021_1795978494282495371.pt
+Epoch 8/40 | Step 24 | Train Loss: 4.2209 | Val Loss: 4.4328 | Tokens/sec: 11575.96 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000008_b00000000_s000000000024_1795978494604095849.pt
+Epoch 9/40 | Step 27 | Train Loss: 4.0535 | Val Loss: 4.2996 | Tokens/sec: 13927.76 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000009_b00000000_s000000000027_1795978494860254300.pt
+Epoch 10/40 | Step 30 | Train Loss: 3.9027 | Val Loss: 4.2240 | Tokens/sec: 12973.62 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000010_b00000000_s000000000030_1795978495131078305.pt
+Epoch 11/40 | Step 33 | Train Loss: 3.7970 | Val Loss: 4.1556 | Tokens/sec: 10352.28 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000011_b00000000_s000000000033_1795978495457659809.pt
+Epoch 12/40 | Step 36 | Train Loss: 3.6915 | Val Loss: 4.0538 | Tokens/sec: 11031.28 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000012_b00000000_s000000000036_1795978495770511356.pt
+Epoch 13/40 | Step 39 | Train Loss: 3.5840 | Val Loss: 3.9711 | Tokens/sec: 13756.22 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000013_b00000000_s000000000039_1795978496030372138.pt
+Epoch 14/40 | Step 42 | Train Loss: 3.4794 | Val Loss: 3.9707 | Tokens/sec: 11079.50 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000014_b00000000_s000000000042_1795978496337047940.pt
+Epoch 15/40 | Step 45 | Train Loss: 3.3823 | Val Loss: 3.9471 | Tokens/sec: 10444.72 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000015_b00000000_s000000000045_1795978496673976955.pt
+Epoch 16/40 | Step 48 | Train Loss: 3.2935 | Val Loss: 3.9056 | Tokens/sec: 13996.44 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000016_b00000000_s000000000048_1795978496939048854.pt
+Epoch 17/40 | Step 51 | Train Loss: 3.2163 | Val Loss: 3.8706 | Tokens/sec: 14468.10 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000017_b00000000_s000000000051_1795978497187001955.pt
+Epoch 18/40 | Step 54 | Train Loss: 3.1374 | Val Loss: 3.8504 | Tokens/sec: 11525.14 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000018_b00000000_s000000000054_1795978497478778939.pt
+Epoch 19/40 | Step 57 | Train Loss: 3.0790 | Val Loss: 3.8649 | Tokens/sec: 13309.08 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000019_b00000000_s000000000057_1795978497742971218.pt
+Epoch 20/40 | Step 60 | Train Loss: 3.0239 | Val Loss: 3.8143 | Tokens/sec: 12686.75 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000020_b00000000_s000000000060_1795978498026729765.pt
+Epoch 21/40 | Step 63 | Train Loss: 2.9537 | Val Loss: 3.7968 | Tokens/sec: 14352.21 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000021_b00000000_s000000000063_1795978498276161170.pt
+Epoch 22/40 | Step 66 | Train Loss: 2.8959 | Val Loss: 3.7864 | Tokens/sec: 14066.17 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000022_b00000000_s000000000066_1795978498528968638.pt
+Epoch 23/40 | Step 69 | Train Loss: 2.8390 | Val Loss: 3.7780 | Tokens/sec: 14499.84 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000023_b00000000_s000000000069_1795978498776424707.pt
+Epoch 24/40 | Step 72 | Train Loss: 2.7912 | Val Loss: 3.7911 | Tokens/sec: 12204.94 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000024_b00000000_s000000000072_1795978499064384946.pt
+Epoch 25/40 | Step 75 | Train Loss: 2.7476 | Val Loss: 3.7623 | Tokens/sec: 13228.32 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000025_b00000000_s000000000075_1795978499334097745.pt
+Epoch 26/40 | Step 78 | Train Loss: 2.7046 | Val Loss: 3.7748 | Tokens/sec: 12071.39 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000026_b00000000_s000000000078_1795978499617236591.pt
+Epoch 27/40 | Step 81 | Train Loss: 2.6613 | Val Loss: 3.7631 | Tokens/sec: 12401.53 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000027_b00000000_s000000000081_1795978499924060591.pt
+Epoch 28/40 | Step 84 | Train Loss: 2.6304 | Val Loss: 3.7533 | Tokens/sec: 10097.29 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000028_b00000000_s000000000084_1795978500252285899.pt
+Epoch 29/40 | Step 87 | Train Loss: 2.6003 | Val Loss: 3.7711 | Tokens/sec: 14218.21 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000029_b00000000_s000000000087_1795978500503764939.pt
+Epoch 30/40 | Step 90 | Train Loss: 2.5731 | Val Loss: 3.7751 | Tokens/sec: 9592.70 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000030_b00000000_s000000000090_1795978500881073470.pt
+Epoch 31/40 | Step 93 | Train Loss: 2.5517 | Val Loss: 3.7722 | Tokens/sec: 11546.38 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000031_b00000000_s000000000093_1795978501185731071.pt
+Epoch 32/40 | Step 96 | Train Loss: 2.5307 | Val Loss: 3.7655 | Tokens/sec: 12466.87 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000032_b00000000_s000000000096_1795978501469594166.pt
+Epoch 33/40 | Step 99 | Train Loss: 2.5116 | Val Loss: 3.7792 | Tokens/sec: 12879.49 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000033_b00000000_s000000000099_1795978501751015399.pt
+Epoch 34/40 | Step 102 | Train Loss: 2.4986 | Val Loss: 3.7770 | Tokens/sec: 12500.93 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000034_b00000000_s000000000102_1795978502038394940.pt
+Epoch 35/40 | Step 105 | Train Loss: 2.4873 | Val Loss: 3.7731 | Tokens/sec: 13239.89 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000035_b00000000_s000000000105_1795978502310569155.pt
+Epoch 36/40 | Step 108 | Train Loss: 2.4780 | Val Loss: 3.7759 | Tokens/sec: 13035.52 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000036_b00000000_s000000000108_1795978502576924765.pt
+Epoch 37/40 | Step 111 | Train Loss: 2.4717 | Val Loss: 3.7779 | Tokens/sec: 13793.70 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000037_b00000000_s000000000111_1795978502834794245.pt
+Epoch 38/40 | Step 114 | Train Loss: 2.4677 | Val Loss: 3.7780 | Tokens/sec: 12406.30 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000038_b00000000_s000000000114_1795978503115799521.pt
+Epoch 39/40 | Step 117 | Train Loss: 2.4656 | Val Loss: 3.7782 | Tokens/sec: 13576.03 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000039_b00000000_s000000000117_1795978503376688015.pt
+Epoch 40/40 | Step 120 | Train Loss: 2.4648 | Val Loss: 3.7783 | Tokens/sec: 13008.71 | GPU Mem: 0.0MB
+Checkpoint saved to checkpoints/identity-v1/checkpoint_e000040_b00000000_s000000000120_1795978503651951766.pt

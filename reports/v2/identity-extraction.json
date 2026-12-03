@@ -1,0 +1,14 @@
+{
+  "source_sha256": "684a205a62297c21c2deeb6bda4908edb5b26fa9a07fd6c1cc6b2e3dd0f0d2b6",
+  "examples": 15,
+  "file": "data/v2/identity/train.jsonl",
+  "sha256": "74951e7bc2e71e5d7f9765c9055e5b0dea20747447ea4b1a2c3be0923e815064",
+  "excluded": [
+    {
+      "question": "Hangi sistemde geliştirildin?",
+      "reason": "Historical Debian 13 development claim not independently verified"
+    }
+  ],
+  "policy": "Only literal supplied question/answer rows extracted; no 4,400-example synthetic expansion or whole-document training. Identity data alone is insufficient for assistant training.",
+  "parameter_answer": "1.012B identity value is valid only for the planned new target, not historical 1M checkpoints."
+}

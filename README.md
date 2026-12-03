@@ -11,6 +11,24 @@ Bu depo şu anda model çekirdeği, küçük eğitim deneyleri ve kesinti sonras
 altyapısını içerir. **Eğitilmiş, dil yeteneği kanıtlanmış bir Türkçe LLM yayımlanmamıştır.**
 Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi beklenir.
 
+## V2 / MELA hazırlığı — 3 Aralık 2026
+
+Yeni hedef **1.012.500.480 parametre**, 4096 token bağlamdır. 32.768 parçalık
+Türkçe tokenizer eğitildi; temel eğitim ve SFT için kayıt/devam altyapısı ile
+MELA araç katmanı hazırlandı. Yerel doğrulamada **95 test geçti**.
+
+**Yeni 1B model eğitilmedi; doğrulanmış sohbet modeli henüz yok.** Bu ortamda
+GPU, yeterli RAM/disk ve hedefin gerektirdiği geniş korpus bulunmuyor. Eski
+küçük eğitimlerin ağırlıkları yeni hedef yerine kullanılmaz.
+
+Ayrıntılar ve komutlar: [NEXTLLM_V2.md](NEXTLLM_V2.md).
+Hazırlanmış veri, tokenizer ve kaynak paketi:
+[V2 hazırlık sürümü](https://github.com/ulusluyz/NEXTLLM/releases/tag/v2-preparation-2026-12-03).
+Büyük veriler Git geçmişine eklenmez; sürüm ekinden indirilip proje kökünün
+üst dizinine açıldığında `NEXTLLM/data/` altına yerleşir. Arşivde eski depo
+anlık görüntüsünü korumak için mevcut dosyaların üzerine açmadan önce ayrı
+bir dizine çıkartıp gereken veri dosyalarını kopyalayın.
+
 ## Güncel durum ve doğrulama
 
 2026-11-29 tarihinde Linux / Python 3.12.14 / PyTorch 2.15.0+cpu ortamında
@@ -42,7 +60,7 @@ git clone https://github.com/ulusluyz/NEXTLLM.git
 cd NEXTLLM
 python3 -m venv .venv
 .venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-v2.txt
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv/bin/python -m pytest -q
 ```
 

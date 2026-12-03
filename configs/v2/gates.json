@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "provisional_before_training": true,
+  "language_min_target_tokens": 100000,
+  "language_max_perplexity": 35.0,
+  "qa_min_examples": 100,
+  "qa_min_exact_match": 0.2,
+  "qa_min_word_f1": 0.4,
+  "generation_max_repeated_fourgram_fraction": 0.15,
+  "human_review_required_for_assistant_activation": true,
+  "note": "Engineering acceptance thresholds fixed before target training; not proof of general intelligence. Never lower thresholds to retroactively pass a failed model."
+}

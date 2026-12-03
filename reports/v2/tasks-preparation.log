@@ -1,0 +1,44 @@
+{
+  "runtime": "nextllm-v2",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "ready_for_general_assistant_sft": false,
+  "scope": "Native Turkish source reading comprehension only; no generated examples.",
+  "missing_coverage": [
+    "human-authored multi-turn assistant conversations",
+    "tool use trajectories",
+    "writing and planning tasks",
+    "MELA identity examples approved from the original specification"
+  ],
+  "split_policy": "article/context union groups, seeded SHA order 80/10/10; whole heldout groups removed for 64-word overlap with pretraining train/val and QA train",
+  "limitations": [
+    "Near-duplicates, shorter spans and paraphrases may remain.",
+    "Human factual review and full upstream license review remain required before production use."
+  ],
+  "filters": {
+    "input_records": 15551,
+    "unverified_native_origin_or_answer": 196,
+    "duplicates": 870,
+    "malformed_or_not_span": 2,
+    "contact_or_reserved_or_encoding": 7,
+    "heldout_groups_removed_for_64_word_overlap": 0
+  },
+  "original_sources_manifest_sha256": "27d12cc9e95762a53c3d717a0100304e4d73972cafc4dfbde78c4cc91ffcd36d",
+  "train": {
+    "file": "data/v2/tasks/train.jsonl",
+    "records": 11078,
+    "groups": 469,
+    "sha256": "6256c8b5748ee3cc88658df551f674e760cd0ae5e73191996251fc91335c21c0"
+  },
+  "val": {
+    "file": "data/v2/tasks/val.jsonl",
+    "records": 1361,
+    "groups": 59,
+    "sha256": "abee81607fbb2e53dbf899c007f7830d3f94a3d839be50f75f272eb862aa07d1"
+  },
+  "test": {
+    "file": "data/v2/tasks/test.jsonl",
+    "records": 2026,
+    "groups": 59,
+    "sha256": "ce885aef5a025f1dbf1f5d85daccd7f42c4fd73d9853c48a32c8199d191ae927"
+  }
+}

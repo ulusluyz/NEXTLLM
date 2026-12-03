@@ -1,0 +1,21 @@
+{
+  "runtime": "nextllm-v2",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "dtype": "uint32-little-endian",
+  "corpus_manifest_sha256": "baa33ad2be82827f29c38241fb1f301b61fc3bb39692d073143418e1d645f2d3",
+  "train": {
+    "file": "data/v2/packed/train.bin",
+    "tokens": 16025695,
+    "sha256": "07cac8a2345eadddf583268beb1833fcd27c3bdeb45c5cb8bf90ceb37e777474"
+  },
+  "val": {
+    "file": "data/v2/packed/val.bin",
+    "tokens": 1403489,
+    "sha256": "7bd0100d315a1de892b1aef2c5ac44125ffd59dc41a7f8b0a2b79919ac2297b9"
+  },
+  "test": {
+    "file": "data/v2/packed/test.bin",
+    "tokens": 1426411,
+    "sha256": "0cbfa0a54d808d27dcf4ba3799d1d8cb22da26c925d094372401bd2bdca52839"
+  }
+}

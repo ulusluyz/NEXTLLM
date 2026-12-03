@@ -1,0 +1,23 @@
+{
+  "dataset": "wikimedia/wikipedia",
+  "config": "20231101.tr",
+  "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "licenses": [
+    "CC-BY-SA-3.0",
+    "GFDL"
+  ],
+  "files": [
+    {
+      "path": "data/v2/raw/train-00000-of-00002.parquet",
+      "source_path": "20231101.tr/train-00000-of-00002.parquet",
+      "sha256": "6994014607c0920f049ff62c3ea03bfaa218848fa31fa331b6ad1e17ef8f393a",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00000-of-00002.parquet"
+    },
+    {
+      "path": "data/v2/raw/train-00001-of-00002.parquet",
+      "source_path": "20231101.tr/train-00001-of-00002.parquet",
+      "sha256": "252310d22e2a6e08cf43fe0da1e4f2761e1e5437451326888b43d1c6798db73e",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00001-of-00002.parquet"
+    }
+  ]
+}

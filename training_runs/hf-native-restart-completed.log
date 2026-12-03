@@ -1,0 +1,3 @@
+Resumed SFT at epoch 3, batch 0, step 705
+SFT: 939 train / 88 held-out questions; 13623 assistant targets/epoch; 705 planned steps
+SFT plan complete; no optimizer steps repeated.

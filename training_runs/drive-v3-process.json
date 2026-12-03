@@ -1,0 +1,9 @@
+{
+  "pid": 2416,
+  "command": [
+    "bash",
+    "scripts/train_drive_v3.sh"
+  ],
+  "log": "training_runs/drive-v3-resumed.log",
+  "state": "launched; verify live process and checkpoint before relying on state"
+}

@@ -1,0 +1,38 @@
+{
+  "checkpoint": "/workspace/training_snapshots/drive-v3/checkpoints/drive-v3/checkpoint_e000000_b00000620_s000000000620_1795988399204471818.pt",
+  "step": 620,
+  "epoch": 0,
+  "parameter_count": 1004672,
+  "loss": {
+    "drive_val": {
+      "tokens": 1017799,
+      "loss": 2.790551165857874
+    },
+    "previous_corpus_val": {
+      "tokens": 19611,
+      "loss": 2.5042743330765354
+    },
+    "identity_val": {
+      "tokens": 415,
+      "loss": 4.203830295138889
+    }
+  },
+  "greedy_probes": [
+    {
+      "prompt": "Bilimsel araştırmalarda",
+      "raw_continuation": " bir karşılaştırılmıştır. Bu karşılaştırılması ve karar karşılaştırılması ve karar karşılaştırılması ve karar karşılaştırılması ve karar karşı"
+    },
+    {
+      "prompt": "Türk dili ve edebiyatı",
+      "raw_continuation": " karşılaştırılması ve karşılaştırılması ve karşılaştırılması ve karşılaştırılması ve karşılaştırılması ve karşılaştırılması ve karşılaştırılması ve kar"
+    },
+    {
+      "prompt": "Kullanıcı: Bir yapay zekâ sistemi kararlarını açıklayamıyorsa etik açıdan hangi sorun ortaya çıkar? Asistan:",
+      "raw_continuation": " ve karar karşılaştırılması ve karar karşılaştırılması ve karar karar karşılaştırılması ve karar karşılaştırılması ve karar karar karşılaştır"
+    },
+    {
+      "prompt": "Kullanıcı: Adın ne? Asistan:",
+      "raw_continuation": " ve Bu karar karar karar karar karar karar karar karar karar karar karar karar karar karar karar karar karar karar kar"
+    }
+  ]
+}

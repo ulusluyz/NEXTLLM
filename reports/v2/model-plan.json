@@ -1,0 +1,29 @@
+{
+  "parameters": 1012500480,
+  "config": {
+    "vocab_size": 32768,
+    "hidden_size": 2048,
+    "num_layers": 24,
+    "num_attention_heads": 32,
+    "num_kv_heads": 8,
+    "intermediate_size": 4704,
+    "max_seq_len": 4096,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "tie_embeddings": true
+  },
+  "hardware": {
+    "cuda": false,
+    "gpus": 0,
+    "cpu_quota": 2.0,
+    "memory_bytes": 8589934592,
+    "free_disk_bytes": 4580073472,
+    "torch_version": "2.15.0+cpu"
+  },
+  "bf16_weight_bytes": 2025000960,
+  "fp32_adam_training_state_lower_bound_bytes": 16200007680,
+  "recommended_gpu": "One 80 GiB CUDA/BF16 GPU; exact throughput and peak memory require hardware measurement.",
+  "initialization": "Fresh weights only. V1 checkpoints/token IDs cannot be relabeled as V2.",
+  "context": "4096 token target; actual long-context skill remains unverified until training and evaluation."
+}

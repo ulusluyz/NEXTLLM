@@ -1,0 +1,7 @@
+{
+  "stopped_at_step": 20,
+  "epoch": 6,
+  "next_batch": 2,
+  "checkpoint_sha256": "d078e771cf57c480d068a2be60884cf522bc8b0cf3ae0612ce1a288d93439204",
+  "method": "controlled stop_after_step then resume_from auto; no power loss simulated"
+}

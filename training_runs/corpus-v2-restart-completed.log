@@ -1,0 +1,5 @@
+Using device: cpu
+{'architecture': 'Decoder-Only Transformer', 'parameter_count': 1004672, 'trainable_parameter_count': 1004672, 'initialization_method': 'LLaMA/GPT style (Normal(0, 0.02) with 1/sqrt(2*N) residual scaling)', 'number_of_layers': 4, 'hidden_size': 128, 'attention_heads': 4, 'kv_heads': 4, 'intermediate_size': 344, 'maximum_context_length': 256, 'vocabulary_size': 832}
+Train tokens: 213141 | Validation tokens: 19611 | Context: 256
+Resumed at epoch 5, next batch 0, step 1045
+Training plan is already complete; no optimizer steps were repeated.

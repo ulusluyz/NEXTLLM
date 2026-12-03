@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "file": "native-4cb26d6fae7f.json",
+      "bytes": 78202,
+      "sha256": "2edb403631f92201fdc4da1065412ad425c8f78daabae66ba1d344e89a5884a4"
+    },
+    {
+      "file": "native-d575b54542e4.json",
+      "bytes": 120300,
+      "sha256": "13a0b72088bed5b90b7b47bd23cf27b711fc9eda98ea37dde69f3e92227d630e"
+    },
+    {
+      "file": "thquad-LICENSE",
+      "bytes": 1061,
+      "sha256": "628f37e6392eb31bbbf352d42f907aac0376f8135cc62cbc6433819d25a1b7a5"
+    },
+    {
+      "file": "native-6099ad4d90b1.json",
+      "bytes": 922088,
+      "sha256": "9ff08b7d7e1b955195755432e202abc7284d283ae6bb52f8da9efae340d11b77"
+    },
+    {
+      "file": "hf-thquad-train.json",
+      "bytes": 21789983,
+      "sha256": "a2920fae815c4b780eb00e6f874d07f4db95ff996b9bcfb59ececc8eebebc3f2"
+    },
+    {
+      "file": "hf-thquad-README.md",
+      "bytes": 916,
+      "sha256": "d3483df8d00526f432d3a2230e2736d4580cbe1b0863e46484ffa8ed2293b902"
+    },
+    {
+      "file": "native-f6752325aeb5.json",
+      "bytes": 998811,
+      "sha256": "ea89322a4c279f2d7f10928c0b7bb3f1c6d2ff5fa354a6693b1e9b94d4efc477"
+    },
+    {
+      "file": "native-9d771a1bc0a2.json",
+      "bytes": 5820490,
+      "sha256": "457586c966e044f438165b37758db54b900a1234296b24d8b2399771d3ded393"
+    },
+    {
+      "file": "upstream-final_train_data_v2.json",
+      "bytes": 8191605,
+      "sha256": "08e93f1479143d1d74e11f66e529ce00967f05505c95267b5d47016b722a766b"
+    },
+    {
+      "file": "native-7d67905988a9.json",
+      "bytes": 109311,
+      "sha256": "ae9ee0ea113be5124d3a677d45599feff4de7d9363d0e7336110946ca3639a70"
+    },
+    {
+      "file": "native-origin-index.json",
+      "bytes": 3931,
+      "sha256": "3f5a5fcbdb7744bba2677743c470659dae22b2bf45971e379ac644286c5db449"
+    },
+    {
+      "file": "upstream-tree.json",
+      "bytes": 14853826,
+      "sha256": "441261fff77bde9c3aec9d68948c9a1bb29f4e56eece0ce796e40e8098ed91e1"
+    },
+    {
+      "file": "hf-thquad-test.json",
+      "bytes": 2478039,
+      "sha256": "67fb971f663bdbe5ccf8809b1277074790a7e9d599c36b03a88c88c235af1283"
+    },
+    {
+      "file": "native-ace3e35dec19.json",
+      "bytes": 1250804,
+      "sha256": "ffacba321ea3aa2bf72b2f44c0db1fb200c26e510ffff336fb675cc8b991c96b"
+    },
+    {
+      "file": "upstream-final_dev_data_v2.json",
+      "bytes": 1352783,
+      "sha256": "d94484bcdc4ca18cf5109dcf9a2ab9ec12d44183d9ce45bc278c1ae21b01bc27"
+    },
+    {
+      "file": "native-2fbd434e52c0.json",
+      "bytes": 764730,
+      "sha256": "9ef3eb3818e1ca31f0db6600fa603bf1e0dd8079bad25e416e0748b3d183a82a"
+    }
+  ],
+  "native_origin_index": [
+    {
+      "file": "data/hf-native/raw/native-f6752325aeb5.json",
+      "upstream_path": "data/2018-teknofest-squad-dataset/dev-v0.1.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2018-teknofest-squad-dataset/dev-v0.1.json",
+      "blob_sha": "8ad8295c450c19b0706fc8c66081c97762814e06",
+      "sha256": "ea89322a4c279f2d7f10928c0b7bb3f1c6d2ff5fa354a6693b1e9b94d4efc477",
+      "source": "TQuAD-2018"
+    },
+    {
+      "file": "data/hf-native/raw/native-9d771a1bc0a2.json",
+      "upstream_path": "data/2018-teknofest-squad-dataset/train-v0.1.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2018-teknofest-squad-dataset/train-v0.1.json",
+      "blob_sha": "e8b85bd73c517e3fd3c12baf829c397f31c1e549",
+      "sha256": "457586c966e044f438165b37758db54b900a1234296b24d8b2399771d3ded393",
+      "source": "TQuAD-2018"
+    },
+    {
+      "file": "data/hf-native/raw/native-4cb26d6fae7f.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1299-1451/train_data.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1299-1451/train_data.json",
+      "blob_sha": "c33bf34e9cb6c2584ae6e5849f087b305d3c8579",
+      "sha256": "2edb403631f92201fdc4da1065412ad425c8f78daabae66ba1d344e89a5884a4",
+      "source": "THQuAD-2020"
+    },
+    {
+      "file": "data/hf-native/raw/native-7d67905988a9.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1451-1579/test_data.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1451-1579/test_data.json",
+      "blob_sha": "edcfe44c3498eb55ccd952e24dec6d391ec618c6",
+      "sha256": "ae9ee0ea113be5124d3a677d45599feff4de7d9363d0e7336110946ca3639a70",
+      "source": "THQuAD-2020"
+    },
+    {
+      "file": "data/hf-native/raw/native-2fbd434e52c0.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1451-1579/train_data.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1451-1579/train_data.json",
+      "blob_sha": "9aae1e4bd5775ac166526a2ddf6bc3eeddcb0aff",
+      "sha256": "9ef3eb3818e1ca31f0db6600fa603bf1e0dd8079bad25e416e0748b3d183a82a",
+      "source": "THQuAD-2020"
+    },
+    {
+      "file": "data/hf-native/raw/native-ace3e35dec19.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1579-1792/train_data_v2.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1579-1792/train_data_v2.json",
+      "blob_sha": "edbe3196fd015daf018870b25161c0c95938eef7",
+      "sha256": "ffacba321ea3aa2bf72b2f44c0db1fb200c26e510ffff336fb675cc8b991c96b",
+      "source": "THQuAD-2020"
+    },
+    {
+      "file": "data/hf-native/raw/native-d575b54542e4.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1792-1922/test_data.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1792-1922/test_data.json",
+      "blob_sha": "4627a3444dd51413255abbcf3e7b5bdccda27eae",
+      "sha256": "13a0b72088bed5b90b7b47bd23cf27b711fc9eda98ea37dde69f3e92227d630e",
+      "source": "THQuAD-2020"
+    },
+    {
+      "file": "data/hf-native/raw/native-6099ad4d90b1.json",
+      "upstream_path": "data/2020-enelpi-squad-dataset/1792-1922/train_data.json",
+      "url": "https://raw.githubusercontent.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset/master/data/2020-enelpi-squad-dataset/1792-1922/train_data.json",
+      "blob_sha": "70de426e06f7005e348ead810f3abb25d3a30eb7",
+      "sha256": "9ff08b7d7e1b955195755432e202abc7284d283ae6bb52f8da9efae340d11b77",
+      "source": "THQuAD-2020"
+    }
+  ]
+}
