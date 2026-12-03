@@ -24,10 +24,11 @@ küçük eğitimlerin ağırlıkları yeni hedef yerine kullanılmaz.
 Ayrıntılar ve komutlar: [NEXTLLM_V2.md](NEXTLLM_V2.md).
 Hazırlanmış veri, tokenizer ve kaynak paketi:
 [V2 hazırlık sürümü](https://github.com/ulusluyz/NEXTLLM/releases/tag/v2-preparation-2026-12-03).
-Büyük veriler Git geçmişine eklenmez; sürüm ekinden indirilip proje kökünün
-üst dizinine açıldığında `NEXTLLM/data/` altına yerleşir. Arşivde eski depo
-anlık görüntüsünü korumak için mevcut dosyaların üzerine açmadan önce ayrı
-bir dizine çıkartıp gereken veri dosyalarını kopyalayın.
+Hazırlanmış korpusun yaklaşık 95 MB'lık sıkıştırılmış paketi
+[`packages/`](packages/) altında tutulur. Ham Wikipedia parquet dosyaları ve
+model ağırlıkları depoya eklenmez. Arşivi ayrı bir klasöre çıkartıp
+`NEXTLLM/data/` altından gereken verileri güncel checkout'a kopyalayın.
+
 
 ## Güncel durum ve doğrulama
 
