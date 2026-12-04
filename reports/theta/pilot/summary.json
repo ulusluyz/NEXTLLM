@@ -1,0 +1,147 @@
+{
+  "protocol_sha256": "dfa44e266131ac2d75766dd7cccd2fc410c0b41b18f3e17dcd491c8458f76b02",
+  "task_file_sha256": "86a645dd24601608ab1f2498e2f4a1c830e8edd22c11e01b928e6b1403606043",
+  "limited_pilot": true,
+  "checkpoints": [
+    {
+      "path": "/workspace/NEXTLLM/checkpoints/hf-native-sft/checkpoint_e000003_b00000000_s000000000705_1796017700782253626.pt",
+      "sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+      "step": 705,
+      "parameters": 1004672,
+      "config": {
+        "vocab_size": 832,
+        "hidden_size": 128,
+        "num_layers": 4,
+        "num_attention_heads": 4,
+        "num_kv_heads": 4,
+        "intermediate_size": 344,
+        "max_seq_len": 256,
+        "rope_theta": 10000.0,
+        "rms_norm_eps": 1e-06,
+        "dropout": 0.0,
+        "tie_embeddings": false
+      },
+      "loading": "meta skeleton + strict assign of every checkpoint tensor; no random-weight fallback",
+      "weights_and_file_unchanged": true
+    },
+    {
+      "path": "/workspace/NEXTLLM/checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+      "sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+      "step": 18935,
+      "parameters": 1004672,
+      "config": {
+        "vocab_size": 832,
+        "hidden_size": 128,
+        "num_layers": 4,
+        "num_attention_heads": 4,
+        "num_kv_heads": 4,
+        "intermediate_size": 344,
+        "max_seq_len": 256,
+        "rope_theta": 10000.0,
+        "rms_norm_eps": 1e-06,
+        "dropout": 0.0,
+        "tie_embeddings": false
+      },
+      "loading": "meta skeleton + strict assign of every checkpoint tensor; no random-weight fallback",
+      "weights_and_file_unchanged": true
+    }
+  ],
+  "total_generations": 11,
+  "matched_compute_pairs": 4,
+  "all_main_pairs_matched_compute": true,
+  "groups": {
+    "primary|physics_hypothesis|native|greedy": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.3264944029979233
+    },
+    "primary|physics_hypothesis|theta_off|greedy": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.6089877269987483
+    },
+    "primary|physics_hypothesis|theta_on|greedy": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.6489841520015034
+    },
+    "primary|physics_hypothesis|native|sample17": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.2276308180007618
+    },
+    "primary|physics_hypothesis|theta_off|sample17": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.6599530170024082
+    },
+    "primary|physics_hypothesis|theta_on|sample17": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.6874646489995939
+    },
+    "primary|physics_hypothesis|native|sample29": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.22309230199971353
+    },
+    "primary|physics_hypothesis|theta_off|sample29": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.7008720769990759
+    },
+    "primary|physics_hypothesis|theta_on|sample29": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.7605959529973916
+    },
+    "secondary|physics_hypothesis|theta_off|greedy": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.6384479019980063
+    },
+    "secondary|physics_hypothesis|theta_on|greedy": {
+      "n": 1,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 1
+      },
+      "seconds": 0.711606158001814
+    }
+  },
+  "different_output_pairs": 3,
+  "mean_first_logit_change": 0.019379866775125265,
+  "conclusion_policy": "Changes in activations/logits are mechanism evidence only, not learning or hypothesis success. Unverified outputs are never counted as verified discoveries.",
+  "outputs_sha256": "73fadd54328ec4d4f0293053525f9957fd1cad449e1d7b7f755e329d2d9fa48e",
+  "pairs_sha256": "26ccda3d40087e27e9fe3cc0cd79ffe3a7f3feb81ff41110a14a1fbbc0ac27b4"
+}

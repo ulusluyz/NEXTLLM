@@ -1,0 +1,5 @@
+USDT:2026-12-05 01:58:35 2923:2923 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 01:58:35 2923:2923 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 01:58:35 2923:2923 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 01:58:35 2923:2923 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{'checkpoint_sha256': '39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630', 'prompt_id': 'physics_gas', 'equal_reported_flops': True, 'equal_flop_operator_signatures': True, 'limitations': 'PyTorch does not report FLOPs for every fused/scalar operation; whole-study module-shape and associative-operation ledgers provide additional equality checks. Not wall-clock equality.'}

@@ -1,0 +1,267 @@
+{
+  "protocol_sha256": "dfa44e266131ac2d75766dd7cccd2fc410c0b41b18f3e17dcd491c8458f76b02",
+  "task_file_sha256": "86a645dd24601608ab1f2498e2f4a1c830e8edd22c11e01b928e6b1403606043",
+  "limited_pilot": false,
+  "checkpoints": [
+    {
+      "path": "/workspace/NEXTLLM/checkpoints/hf-native-sft/checkpoint_e000003_b00000000_s000000000705_1796017700782253626.pt",
+      "sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+      "step": 705,
+      "parameters": 1004672,
+      "config": {
+        "vocab_size": 832,
+        "hidden_size": 128,
+        "num_layers": 4,
+        "num_attention_heads": 4,
+        "num_kv_heads": 4,
+        "intermediate_size": 344,
+        "max_seq_len": 256,
+        "rope_theta": 10000.0,
+        "rms_norm_eps": 1e-06,
+        "dropout": 0.0,
+        "tie_embeddings": false
+      },
+      "loading": "meta skeleton + strict assign of every checkpoint tensor; no random-weight fallback",
+      "weights_and_file_unchanged": true
+    },
+    {
+      "path": "/workspace/NEXTLLM/checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+      "sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+      "step": 18935,
+      "parameters": 1004672,
+      "config": {
+        "vocab_size": 832,
+        "hidden_size": 128,
+        "num_layers": 4,
+        "num_attention_heads": 4,
+        "num_kv_heads": 4,
+        "intermediate_size": 344,
+        "max_seq_len": 256,
+        "rope_theta": 10000.0,
+        "rms_norm_eps": 1e-06,
+        "dropout": 0.0,
+        "tie_embeddings": false
+      },
+      "loading": "meta skeleton + strict assign of every checkpoint tensor; no random-weight fallback",
+      "weights_and_file_unchanged": true
+    }
+  ],
+  "total_generations": 156,
+  "matched_compute_pairs": 54,
+  "all_main_pairs_matched_compute": true,
+  "groups": {
+    "primary|physics_hypothesis|native|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 1.2848964229960984
+    },
+    "primary|physics_hypothesis|theta_off|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.6913042559936002
+    },
+    "primary|physics_hypothesis|theta_on|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.686648865997995
+    },
+    "primary|symbolic_composition|native|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 0.969639761999133
+    },
+    "primary|symbolic_composition|theta_off|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.2153299630008405
+    },
+    "primary|symbolic_composition|theta_on|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.183569164004439
+    },
+    "primary|seen_fact_recall|native|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 0.819844382993324
+    },
+    "primary|seen_fact_recall|theta_off|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 2.8407274420023896
+    },
+    "primary|seen_fact_recall|theta_on|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 2.83725813199635
+    },
+    "primary|heldout_context_qa|native|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 2.021152510002139
+    },
+    "primary|heldout_context_qa|theta_off|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 7.281238602998201
+    },
+    "primary|heldout_context_qa|theta_on|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "source_answer_not_matched": 6
+      },
+      "seconds": 6.992378517999896
+    },
+    "primary|physics_hypothesis|native|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 1.1408428690047003
+    },
+    "primary|physics_hypothesis|theta_off|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.8066679219955404
+    },
+    "primary|physics_hypothesis|theta_on|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.720123561000946
+    },
+    "primary|symbolic_composition|native|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 1.004945728007442
+    },
+    "primary|symbolic_composition|theta_off|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.4421052309990046
+    },
+    "primary|symbolic_composition|theta_on|sample17": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.518396589992335
+    },
+    "primary|physics_hypothesis|native|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 1.3883257859997684
+    },
+    "primary|physics_hypothesis|theta_off|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 4.17955257200083
+    },
+    "primary|physics_hypothesis|theta_on|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 4.170340758002567
+    },
+    "primary|symbolic_composition|native|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 1.0590898409973306
+    },
+    "primary|symbolic_composition|theta_off|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.3654154740033846
+    },
+    "primary|symbolic_composition|theta_on|sample29": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unparsed_relation": 6
+      },
+      "seconds": 3.345590084001742
+    },
+    "secondary|physics_hypothesis|theta_off|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.4737908149909345
+    },
+    "secondary|physics_hypothesis|theta_on|greedy": {
+      "n": 6,
+      "supported": 0,
+      "status_counts": {
+        "unverified_no_parseable_physical_hypothesis": 6
+      },
+      "seconds": 3.534518713997386
+    }
+  },
+  "different_output_pairs": 26,
+  "mean_first_logit_change": 0.021863715774897072,
+  "conclusion_policy": "Changes in activations/logits are mechanism evidence only, not learning or hypothesis success. Unverified outputs are never counted as verified discoveries.",
+  "outputs_sha256": "91ec07e49289af61e28faf3f3c34f5edc69cbbddacdc70d464220f47acc3fde6",
+  "pairs_sha256": "e53a04d3bade2ff10a83786358b35ea7bd0a484a72e514675aaf2401cd90c14e"
+}

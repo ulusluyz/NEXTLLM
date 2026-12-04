@@ -11,9 +11,10 @@
   "qa_test_examples": 2026,
   "source_identity_examples": 15,
   "unit_and_regression_tests": {
-    "passed": 158,
-    "new_olmo3_tests": 21,
-    "log": "reports/olmo3/tests-all.log"
+    "passed": 168,
+    "new_theta_tests": 10,
+    "log": "reports/theta/tests-all.log",
+    "real_trained_checkpoints_present": true
   },
   "resume_qualification": "CPU test-only models: exact state equality after controlled stop and actual SIGKILL mid-accumulation. No production or GPU training success claimed.",
   "legacy_weights_unchanged": true,
@@ -36,5 +37,6 @@
     "sft_padding_mask_forwarding"
   ],
   "review_fixes_report": "reports/v2/review-fixes.json",
-  "olmo3_adaptation_report": "reports/olmo3/status.json"
+  "olmo3_adaptation_report": "reports/olmo3/status.json",
+  "theta_experiment_report": "reports/theta/status.json"
 }

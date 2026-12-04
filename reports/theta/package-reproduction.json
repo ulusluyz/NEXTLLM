@@ -1,0 +1,11 @@
+{
+  "standalone_bundle": "NEXTLLM-THETA-deney.zip",
+  "sha256": "229acf4d953f22376cd5586da0c194a742e1de8e88c97b31ae1a79cf5c54420e",
+  "bytes": 23454062,
+  "private_download_contains_original_checkpoints": true,
+  "public_git_contains_checkpoint_weights": false,
+  "isolated_directory_reproduced_generations": 11,
+  "exact_token_and_first_logit_match": true,
+  "same_matrix_budget": true,
+  "model_hypothesis_success_claimed": false
+}

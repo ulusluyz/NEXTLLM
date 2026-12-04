@@ -15,6 +15,7 @@ class NEXTModel(nn.Module):
         config.validate()
         self.config = config
         self.gradient_checkpointing = False
+        self.activation_reprocessor = None
 
         self.tok_embeddings = TokenEmbedding(config.vocab_size, config.hidden_size)
         self.rope = RoPE(
@@ -75,6 +76,9 @@ class NEXTModel(nn.Module):
             start_pos = kv_cache[0][0].size(2)
             if any(entry[0].size(2) != start_pos for entry in kv_cache):
                 raise ValueError("Inconsistent cache lengths")
+        if self.activation_reprocessor is not None:
+            if self.training:raise ValueError("Activation reprocessing is inference-only")
+            if use_cache or kv_cache is not None:raise ValueError("Activation reprocessing requires full-prefix inference without KV cache")
         total_length = start_pos + input_ids.size(1)
         if total_length > self.config.max_seq_len:
             raise ValueError("Input and cache exceed the configured context")
@@ -107,6 +111,9 @@ class NEXTModel(nn.Module):
                 new_cache.append(cache)
             else:
                 x = result
+            if self.activation_reprocessor is not None and self.activation_reprocessor.selected(i):
+                x = self.activation_reprocessor(layer,x,layer_index=i,start_pos=start_pos,
+                                               attention_mask=attention_mask,position_ids=position_ids)
 
         x = self.norm(x)
         logits = self.lm_head(x)

@@ -1,0 +1,26 @@
+{
+  "phase": "experimental frozen-checkpoint inference only",
+  "software_tests_passed": 168,
+  "primary_parameters": 1004672,
+  "total_generations": 156,
+  "equal_compute_pairs": 54,
+  "matched_budget_all_pairs": true,
+  "physical_hypothesis_primary_theta_off": "0/18",
+  "physical_hypothesis_primary_theta_on": "0/18",
+  "symbolic_primary_theta_off": "0/18",
+  "symbolic_primary_theta_on": "0/18",
+  "novel_empirical_discoveries_verified": 0,
+  "original_checkpoints_unchanged": true,
+  "new_learned_parameters": 0,
+  "random_weight_model_used": false,
+  "source_code": "experiments/theta",
+  "raw_outputs": "reports/theta/main/outputs.jsonl",
+  "frozen_protocol": "reports/theta/preregister.json",
+  "profiler": "reports/theta/profiler.json",
+  "verification": "reports/theta/independent-verification.json",
+  "limitations": [
+    "Static-gate recurrent control, not original single-pass, is the equal-compute comparator.",
+    "Fixed 48-token budget includes post-EOS computation; only pre-EOS text graded.",
+    "Tiny weak baseline, limited fixed tasks; no conclusion about larger trained models or biological theta."
+  ]
+}

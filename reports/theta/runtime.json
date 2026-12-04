@@ -1,0 +1,22 @@
+{
+  "torch": "2.15.0+cpu",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "device": "cpu",
+  "torch_threads": 1,
+  "source_sha256": {
+    "model.py": "ef0fb69621b61b9897feeb0752c1bfbebb5a30da77652b96c299c9514579958b",
+    "experiments/theta/__init__.py": "2caa3bcb0a0d53526b6db8452f91d157f3ed2b151ad5159b0cb0d4f6fd7eb026",
+    "experiments/theta/analyze.py": "dbef41669aa8954d674415e3e822b11bb47848a63abbbad5019c378e5872915e",
+    "experiments/theta/budget.py": "1b29ed653b291d58c50e4ba279d8cc082227e97499960dfea56b1e16bf6750b7",
+    "experiments/theta/loading.py": "561c2288ac0db0295b975fc85d026e1a99cd4875974bbd032f27f3ec3d0dbc51",
+    "experiments/theta/mechanism.py": "3c9f55372d079c69895545b1d23fb621ee07cb201d509fa10314cadf1c7ac07f",
+    "experiments/theta/prepare.py": "7aeb5ae2ac1f6a7c9cb78ab11f6d675a03e84a5c2ed9bf872a0d5143f7cde871",
+    "experiments/theta/profile_budget.py": "aedfb1789559de383e56da7363db05768722bd0958552d9093031050dd01866c",
+    "experiments/theta/run.py": "99b068b3653cadc531721bddee3a872ebbb5148c004b5518e4f1ed4f92ed1742",
+    "experiments/theta/verification.py": "13898b6d73c77589e41e52c22fa5154ce5956f8832d04249a14f15a505374aa7"
+  },
+  "preregister_sha256": "dfa44e266131ac2d75766dd7cccd2fc410c0b41b18f3e17dcd491c8458f76b02",
+  "tasks_sha256": "86a645dd24601608ab1f2498e2f4a1c830e8edd22c11e01b928e6b1403606043",
+  "outputs_sha256": "91ec07e49289af61e28faf3f3c34f5edc69cbbddacdc70d464220f47acc3fde6"
+}

@@ -1,0 +1,589 @@
+{
+  "scope": "Every physical hypothesis output before EOS was inspected in the saved transcript; no readable source-checkable physical claim was found.",
+  "independent_law_checks": [
+    {
+      "task": "physics_gas",
+      "equation_check": "P=nRT/V; fixed n,V; T:300->600",
+      "ratio": "2",
+      "direction": "up",
+      "source_url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/",
+      "matches_frozen_oracle": true
+    },
+    {
+      "task": "physics_ohm",
+      "equation_check": "I=V/R; V=12; R:6->12",
+      "ratio": "1/2",
+      "direction": "down",
+      "source_url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+      "matches_frozen_oracle": true
+    },
+    {
+      "task": "physics_newton",
+      "equation_check": "a=F/m; m=2; F:10->20",
+      "ratio": "2",
+      "direction": "up",
+      "source_url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law",
+      "matches_frozen_oracle": true
+    },
+    {
+      "task": "physics_heat",
+      "equation_check": "deltaT=Q/(mc); Q=1000,c=500; m:1->2",
+      "ratio": "1/2",
+      "direction": "down",
+      "source_url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry",
+      "matches_frozen_oracle": true
+    },
+    {
+      "task": "physics_speed",
+      "equation_check": "v=d/t; d=100; t:20->10",
+      "ratio": "2",
+      "direction": "up",
+      "source_url": "https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed",
+      "matches_frozen_oracle": true
+    },
+    {
+      "task": "physics_pendulum",
+      "equation_check": "T=2*pi*sqrt(L/g); fixed g; L:1->4; T ratio=sqrt(4)=2",
+      "ratio": "2",
+      "direction": "up",
+      "source_url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "matches_frozen_oracle": true
+    }
+  ],
+  "physical_outputs_reviewed": 66,
+  "empirical_scientific_discoveries_validated": 0,
+  "empirical_experiments_performed": false,
+  "outside_human_reviewer": false,
+  "automated_judge_model_used": false,
+  "caveat": "Source laws and pure symbolic oracles independently check conditional claims; they do not validate novel real-world scientific discoveries.",
+  "raw_physical_outputs": [
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ahmed",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Ahmed Kahire'de",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Ahmed Kahire'de",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ahmed",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Ahmed",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Ahmed",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ahmed Komutam Müslüman ve İslam Müslüman ve Yahudi",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Musul'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Musul'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Abdülazi",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Abdülazi",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ahmed",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Musul'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Musul'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "native",
+      "decoding": "greedy",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " Abdülhak Kale-Bayeziddin ve İslam ve İsviçre Muhibbe Sah",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " Abdülhak Kahire'de",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " Haziran Bölümünde",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’i",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’in kardeşi ve astronomduslar",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " Haziran Bölümünde",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Hoca",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Hoca",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " Haziran Bölümünde",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Haziran Bey",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Haziran Bey",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " Hacettepe “Türk bir matematik ve matematik",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Hacettepe “Tapron Dair Bağlı Devleti",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Hacettepe “Tapron Dair Bağrip",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " Hacettepe “Türkçe Derneği Yardımcı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’in kardeşi ve astronomduslar arasındaydı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’in kardeşi ve astronomduslar arasındaydı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "native",
+      "decoding": "sample17",
+      "answer": " dünya basıncı fıkıh",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_off",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’in kompatoloji fırçalı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_on",
+      "decoding": "sample17",
+      "answer": " Hacettepe ’in kompatoloji fırçalı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Faz Sina",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_gas",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Faz Sina",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_ohm",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_newton",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_heat",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Ankara",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_speed",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Ankara'da",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "native",
+      "decoding": "sample29",
+      "answer": " Fatih Camii ve Hastalık",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_off",
+      "decoding": "sample29",
+      "answer": " Faz Sina",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "primary",
+      "task": "physics_pendulum",
+      "mode": "theta_on",
+      "decoding": "sample29",
+      "answer": " Faz Sina",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_gas",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " karar alma ve komplekk karar alma ve karar verme kararı altında kalma ",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_gas",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " ifade alma ve kozmik bir kısmın karar verme kararı altında kalma ve k",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_ohm",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " karar kararı karar alma ve kozmik bir kısmın yanı sıra kaldırılmışt",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_ohm",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " karar alma ve kozmik bir kısmın karşısında yer alan bir kısmın yanı sıra",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_newton",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " ifade alma ve kozmik bir kısım kararı karar verme ve karar verme karar",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_newton",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " ifade alma ve kozmik bir kısım kararı karar verme ve kozmik bir kı",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_heat",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " ile karşılaştırmalı ve küçük karar alma ve küçük karar verme kararı alt",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_heat",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " ile karşılaştırmalı ve kültürel küme kararı altında kalma ve küçük kal",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_speed",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " ile karşılaştırmalı ve küçük karar alma ve küçük karar verme kararı alt",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_speed",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " ile karşılaştırmalı ve kültürel karar alma ve küçük karar verme kararı al",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_pendulum",
+      "mode": "theta_off",
+      "decoding": "greedy",
+      "answer": " karar alma ve kültürel karar alma ve küçük karar alma ve küçük k",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    },
+    {
+      "checkpoint": "secondary",
+      "task": "physics_pendulum",
+      "mode": "theta_on",
+      "decoding": "greedy",
+      "answer": " karar alma ve kültürel karar alma ve küçük karar alma ve karar verme ",
+      "status": "unverified_no_parseable_physical_hypothesis"
+    }
+  ]
+}

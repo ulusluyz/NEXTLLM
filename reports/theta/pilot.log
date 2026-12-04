@@ -1,0 +1,9 @@
+primary greedy physics_gas: native=unverified_no_parseable_physical_hypothesis, theta_off=unverified_no_parseable_physical_hypothesis, theta_on=unverified_no_parseable_physical_hypothesis
+primary sample17 physics_gas: native=unverified_no_parseable_physical_hypothesis, theta_off=unverified_no_parseable_physical_hypothesis, theta_on=unverified_no_parseable_physical_hypothesis
+primary sample29 physics_gas: native=unverified_no_parseable_physical_hypothesis, theta_off=unverified_no_parseable_physical_hypothesis, theta_on=unverified_no_parseable_physical_hypothesis
+secondary greedy physics_gas: theta_off=unverified_no_parseable_physical_hypothesis, theta_on=unverified_no_parseable_physical_hypothesis
+{
+  "generations": 11,
+  "pairs": 4,
+  "matched": true
+}

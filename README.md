@@ -11,6 +11,17 @@ Bu depo şu anda model çekirdeği, küçük eğitim deneyleri ve kesinti sonras
 altyapısını içerir. **Eğitilmiş, dil yeteneği kanıtlanmış bir Türkçe LLM yayımlanmamıştır.**
 Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi beklenir.
 
+## Deneysel THETA — negatif sonuç raporu
+
+Mevcut eğitilmiş **1.004.672 parametreli** checkpoint üzerinde, ağırlıkları
+değiştirmeden faz kontrollü gizli aktivasyon yeniden işleme çalıştırıldı.
+156 gerçek üretim ve 54 eşit bütçeli çiftte mekanizma aktivasyonları değiştirdi;
+**doğrulanmış hipotez üretiminde artış görülmedi**. Bu, eğitilmiş 1B model veya
+biyolojik theta başarısı değildir. Varsayılan model davranışı değişmez.
+
+[Deney, kontrol tanımı ve sınırlar](THETA_EXPERIMENT.md) ·
+[Gerçek çıktılar ve sonuçlar](reports/theta/RESULTS.md).
+
 ## Doğrudan kullanılacak 1B reçete
 
 [Altı aşamalı reçete ve komutlar](NEXTLLM_1B_RECETE.md) ·

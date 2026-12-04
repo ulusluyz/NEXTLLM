@@ -1,5 +1,13 @@
 # Değişiklik kaydı
 
+## 2026-12-04 — Donmuş checkpoint üzerinde THETA deneyi
+
+- Model ileri geçişine varsayılan kapalı, parametresiz ve yalnız inference için aktivasyon yeniden işleme girişi eklendi.
+- Gerçek eğitilmiş ~1M checkpoint'ler meta skeleton + strict tensor assignment ile yüklendi; rastgele ağırlıkla model deneyi yapılmadı.
+- Fazlı okuma/yazma ve aynı aktif hesaplamayı yapan sabit-kapılı kontrol; 156 üretim, 54 eşit matmul/modül şekil bütçeli çift çalıştırıldı.
+- Kaynaklı fizik yasaları ve bağımsız sembolik doğrulama: hipotez/mantık başarısında artış görülmedi; ham başarısız çıktılar saklandı.
+- Asıl checkpoint dosyaları/tensörleri korundu; 168 yazılım testi geçti. Bunlar modelin hipotez üretme başarısı değildir.
+
 ## 2026-12-04 — Olmo 3 kaynak ve aşama uyarlaması
 
 - Ai2'nin resmî veri kartları/kodları incelendi; 10 gerçek kaynak dosyası sabit revision, boyut ve SHA256 ile doğrulandı.

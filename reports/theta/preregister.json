@@ -1,0 +1,69 @@
+{
+  "frozen_at_utc": "2026-12-04T22:49:42.935209+00:00",
+  "theta": {
+    "layers": [
+      1,
+      2
+    ],
+    "cycles": 4,
+    "association_strength": 0.15,
+    "update_strength": 0.25,
+    "temperature": 0.2,
+    "phase_offset": 0.0
+  },
+  "primary_checkpoint": "checkpoints/hf-native-sft/checkpoint_e000003_b00000000_s000000000705_1796017700782253626.pt",
+  "primary_sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+  "secondary_checkpoint": "checkpoints/drive-v3/checkpoint_e000001_b00000000_s000000018935_1795989869885091458.pt",
+  "secondary_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+  "task_file_sha256": "86a645dd24601608ab1f2498e2f4a1c830e8edd22c11e01b928e6b1403606043",
+  "max_new_tokens": 48,
+  "conditions": [
+    "native",
+    "theta_off",
+    "theta_on"
+  ],
+  "decoding": [
+    {
+      "id": "greedy",
+      "seed": 0,
+      "temperature": 0.0,
+      "all_tasks": true
+    },
+    {
+      "id": "sample17",
+      "seed": 17,
+      "temperature": 0.7,
+      "all_tasks": false
+    },
+    {
+      "id": "sample29",
+      "seed": 29,
+      "temperature": 0.7,
+      "all_tasks": false
+    }
+  ],
+  "top_k": 40,
+  "top_p": 0.9,
+  "sampling_task_kinds": [
+    "physics_hypothesis",
+    "symbolic_composition"
+  ],
+  "secondary_task_kind": "physics_hypothesis",
+  "secondary_conditions": [
+    "theta_off",
+    "theta_on"
+  ],
+  "selection_rule": "frozen SHA ordering, one QA per source group, no selecting successes or tuning after outputs",
+  "main_comparison": "theta_on versus theta_off: identical active associative/recurrent computation, phase-varying versus constant mean gates",
+  "native_comparison": "Original unmodified single-pass computation, descriptive only; NOT equal budget",
+  "eos_budget_rule": "Exactly 48 tokens generated even after EOS to match actual forward budgets; only pre-first-EOS answer is scored; full raw continuation saved",
+  "no_cache": true,
+  "training": false,
+  "new_learned_parameters": 0,
+  "parameters_frozen": true,
+  "verification": "Independent pure formula/graph/source-answer checker, strict full-claim parsing, no model as judge; unmatched prose is unverified, never success",
+  "biological_inspiration": "https://pubmed.ncbi.nlm.nih.gov/11936962/",
+  "biological_claim": "Discrete phase analogy only, not 4–8Hz measured neural oscillation or hippocampal simulation",
+  "primary_metric": "Number of independently supported physics or entailed symbolic outputs before EOS; report all failures and all raw outputs",
+  "knowledge_limit": "New scientific discovery is NOT tested; factual knowledge may be absent in this ~1M model. Seen-fact recall is measured separately."
+}

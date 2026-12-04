@@ -1,0 +1,78 @@
+[
+  {
+    "checkpoint_sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+    "task_id": "physics_gas",
+    "decoding": "greedy",
+    "matched_budget": true,
+    "first_logit_mean_abs_change": 0.01591961830854416,
+    "first_logit_kl_on_off": 3.0685077945236117e-06,
+    "same_complete_output": true,
+    "off_supported": false,
+    "on_supported": false,
+    "on_budget": {
+      "module_signature_sha256": "854f5968868688bda458e9c64bce7b69c0a4d79b8c4040f9bc010c1942de99b8",
+      "association_signature_sha256": "684ae9053528f6124e7c714359fa70520716c3ec0d845a61d5ef532261dbd9a6",
+      "module_calls": 5904,
+      "associative_cycles": 384,
+      "dense_equivalent_matmul_flops": 29304504320,
+      "scope": "learned linear/LM head, SDPA QK/AV and associative read matmuls; other elementwise operations have fixed identical shapes in both theta conditions"
+    }
+  },
+  {
+    "checkpoint_sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+    "task_id": "physics_gas",
+    "decoding": "sample17",
+    "matched_budget": true,
+    "first_logit_mean_abs_change": 0.01591961830854416,
+    "first_logit_kl_on_off": 3.0685077945236117e-06,
+    "same_complete_output": false,
+    "off_supported": false,
+    "on_supported": false,
+    "on_budget": {
+      "module_signature_sha256": "854f5968868688bda458e9c64bce7b69c0a4d79b8c4040f9bc010c1942de99b8",
+      "association_signature_sha256": "684ae9053528f6124e7c714359fa70520716c3ec0d845a61d5ef532261dbd9a6",
+      "module_calls": 5904,
+      "associative_cycles": 384,
+      "dense_equivalent_matmul_flops": 29304504320,
+      "scope": "learned linear/LM head, SDPA QK/AV and associative read matmuls; other elementwise operations have fixed identical shapes in both theta conditions"
+    }
+  },
+  {
+    "checkpoint_sha256": "39156a20e17aeebf2261b0d113fef1d012e00750407d5179395dea9216431630",
+    "task_id": "physics_gas",
+    "decoding": "sample29",
+    "matched_budget": true,
+    "first_logit_mean_abs_change": 0.01591961830854416,
+    "first_logit_kl_on_off": 3.0685077945236117e-06,
+    "same_complete_output": false,
+    "off_supported": false,
+    "on_supported": false,
+    "on_budget": {
+      "module_signature_sha256": "854f5968868688bda458e9c64bce7b69c0a4d79b8c4040f9bc010c1942de99b8",
+      "association_signature_sha256": "684ae9053528f6124e7c714359fa70520716c3ec0d845a61d5ef532261dbd9a6",
+      "module_calls": 5904,
+      "associative_cycles": 384,
+      "dense_equivalent_matmul_flops": 29304504320,
+      "scope": "learned linear/LM head, SDPA QK/AV and associative read matmuls; other elementwise operations have fixed identical shapes in both theta conditions"
+    }
+  },
+  {
+    "checkpoint_sha256": "a8906d37773579c8d1269e948cecfbe8af0552f9fd81e94b30481af54241a6ac",
+    "task_id": "physics_gas",
+    "decoding": "greedy",
+    "matched_budget": true,
+    "first_logit_mean_abs_change": 0.029760612174868584,
+    "first_logit_kl_on_off": 0.0002940674312412739,
+    "same_complete_output": false,
+    "off_supported": false,
+    "on_supported": false,
+    "on_budget": {
+      "module_signature_sha256": "854f5968868688bda458e9c64bce7b69c0a4d79b8c4040f9bc010c1942de99b8",
+      "association_signature_sha256": "684ae9053528f6124e7c714359fa70520716c3ec0d845a61d5ef532261dbd9a6",
+      "module_calls": 5904,
+      "associative_cycles": 384,
+      "dense_equivalent_matmul_flops": 29304504320,
+      "scope": "learned linear/LM head, SDPA QK/AV and associative read matmuls; other elementwise operations have fixed identical shapes in both theta conditions"
+    }
+  }
+]
