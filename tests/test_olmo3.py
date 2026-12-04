@@ -193,4 +193,3 @@ def test_new_curriculum_requires_measured_turkish_mix(monkeypatch,tmp_path):
     assert 'TURKISH_FIRST_MIX_NOT_MET' in planning.preflight(plan)['issues']
     data.write_text(json.dumps({'audit_only':True,'train':{'tokens':20000000000},'language_content_tokens':{'tr':1000}}))
     assert 'AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS' in planning.preflight(plan)['issues']
-
