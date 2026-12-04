@@ -11,11 +11,25 @@ Bu depo şu anda model çekirdeği, küçük eğitim deneyleri ve kesinti sonras
 altyapısını içerir. **Eğitilmiş, dil yeteneği kanıtlanmış bir Türkçe LLM yayımlanmamıştır.**
 Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi beklenir.
 
+## Olmo 3 veri ve eğitim akışı uyarlaması — 4 Aralık 2026
+
+Ai2'nin Dolma/Dolmino/Longmino ve Dolci SFT/DPO/RL veri aşamaları incelendi;
+1B NEXT modeline Türkçe öncelikli bir akış eklendi. Native DPO ve yalnızca
+sayısal doğrulayıcılı RLVR yolları, aşama geçişleri ve kesintiden devam testleri
+vardır. **Bu, eğitilmiş bir Olmo veya NEXT asistanı yayımlamaz.** 8192 bağlam
+ayrı bir eğitim hedefidir; ölçülmüş yeni bir yetenek değildir.
+
+[Uyarlama raporu ve komutlar](OLMO3_ADAPTATION.md) ·
+[Aşama ayarları](configs/olmo3/flow.json) ·
+[Veri önizleme paketi](packages/README.md).
+Üretim ön kontrolleri donanım, tam veri, Türkçe oranı ve bağımsız öncül testlerini
+zorunlu tutar; audit önizlemeleri üretim eğitimine kabul edilmez.
+
 ## V2 / MELA hazırlığı — 3 Aralık 2026
 
 Yeni hedef **1.012.500.480 parametre**, 4096 token bağlamdır. 32.768 parçalık
 Türkçe tokenizer eğitildi; temel eğitim ve SFT için kayıt/devam altyapısı ile
-MELA araç katmanı hazırlandı. Padding/toplu üretim/beam search ve inceleme düzeltmeleriyle yerel doğrulamada **137 test geçti**.
+MELA araç katmanı hazırlandı. Padding/toplu üretim/beam search ve inceleme düzeltmeleriyle yerel doğrulamada **158 test geçti**.
 
 **Yeni 1B model eğitilmedi; doğrulanmış sohbet modeli henüz yok.** Bu ortamda
 GPU, yeterli RAM/disk ve hedefin gerektirdiği geniş korpus bulunmuyor. Eski

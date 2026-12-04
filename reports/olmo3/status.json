@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-04",
+  "official_sources": "configs/olmo3/sources.lock.json",
+  "verified_raw_files": 10,
+  "verified_download_bytes": 495859995,
+  "source_shard_rows_limit": 1000,
+  "curriculum_stages": [
+    "pretrain",
+    "midtrain",
+    "longcontext",
+    "sft",
+    "dpo",
+    "rlvr"
+  ],
+  "native_dpo_runner": true,
+  "native_numeric_rlvr_runner": true,
+  "ai2_reproduction": false,
+  "arbitrary_code_verifier": false,
+  "gpu_training_started": false,
+  "new_trained_assistant_published": false,
+  "tests": {
+    "passed": 158,
+    "log": "reports/olmo3/tests-all.log"
+  },
+  "preview_manifest": "reports/olmo3/mixtures.json",
+  "production_preflight": "reports/olmo3/preflight.json",
+  "language_policy": "At least 80% Turkish content tokens; at most 20% English, NEXT-specific proposed policy",
+  "legacy_weights_unchanged": true,
+  "tokenizer_unchanged_sha256": "5d39e19275e68a07d8d5b4064bc3ab0ee34eb696d08287a1dd1f7fa00ca9a96b",
+  "preview_package": {
+    "file": "packages/NEXTLLM-olmo3-preview.tar.gz",
+    "bytes": 121322864,
+    "sha256": "294487c3bdce7f8984524aa1302d2b1a7e8a09784f39b41bbaf2ab14941061d2"
+  }
+}

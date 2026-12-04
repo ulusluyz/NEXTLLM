@@ -1,0 +1,6 @@
+pretrain {"records": 41395, "tokens": 19852663, "language_content_tokens": {"tr": 15944185, "en": 3825688}}
+midtrain {"records": 11973, "tokens": 3922366, "language_content_tokens": {"tr": 3195447, "en": 702973}}
+longcontext {"records": 237, "tokens": 1766686, "language_content_tokens": {"tr": 1421769, "en": 344443}}
+sft {"records": 11911, "tokens": null, "language_content_tokens": {"tr": 3185626, "en": 503071}}
+dpo {"records": 3, "tokens": null, "language_content_tokens": {"tr": 746, "en": 171}}
+rlvr {"records": 1, "tokens": null, "language_content_tokens": {"tr": 112}}

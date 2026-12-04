@@ -93,14 +93,27 @@ def preflight(plan):
     manifest=ROOT/plan['data_manifest']
     if manifest.is_file():
         data=read_json(manifest)
+        if data.get('audit_only',False):issues.append('AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS')
+        if plan.get('minimum_turkish_token_fraction') is not None:
+            language=data.get('language_content_tokens',{});total=sum(language.values())
+            if not total:issues.append('LANGUAGE_MIX_UNMEASURED')
+            elif (language.get('tr',0)/total<plan['minimum_turkish_token_fraction']-1e-9
+                  or language.get('en',0)/total>plan.get('maximum_english_token_fraction',1)+1e-9):issues.append('TURKISH_FIRST_MIX_NOT_MET')
+        if data.get('train',{}).get('records',0)<plan.get('minimum_train_records',0):issues.append('INSUFFICIENT_STAGE_RECORDS')
         if plan['phase']=='pretrain':
             unique=data.get('train',{}).get('tokens',0)
             if unique<plan['minimum_unique_train_tokens']:issues.append('INSUFFICIENT_UNIQUE_PRETRAIN_TOKENS')
             usable=max(0,(unique-1)//plan['sequence_length'])*plan['sequence_length']
             if usable*plan['max_data_passes']<plan['target_tokens']:issues.append('TOKEN_BUDGET_EXCEEDS_DATA_PASS_LIMIT')
+        elif plan['phase']=='rlvr':
+            if not data.get('ready_for_rlvr',False):issues.append('RLVR_DATA_NOT_QUALIFIED')
+        elif plan['phase']=='dpo':
+            if not data.get('ready_for_dpo',False):issues.append('DPO_DATA_NOT_QUALIFIED')
         elif not data.get('ready_for_general_assistant_sft',False):issues.append('ASSISTANT_DATA_SCOPE_INSUFFICIENT')
-    if plan['phase']=='sft':
+    if plan.get('parent_run'):
         parent=ROOT/plan['parent_evaluation']
-        if not parent.is_file() or not read_json(parent).get('language_gate',{}).get('passed',False):issues.append('PRETRAIN_LANGUAGE_GATE_NOT_PASSED')
+        gate='overall_passed' if plan.get('parent_phase') in ['sft','dpo'] else None
+        valid=parent.is_file() and (read_json(parent).get(gate,False) if gate else read_json(parent).get('language_gate',{}).get('passed',False))
+        if not valid:issues.append('PARENT_EVALUATION_NOT_PASSED')
     return {'ready':not issues,'issues':issues,'hardware':h,'plan_name':plan['name'],
             'phase':plan['phase'],'parameter_count':parameter_count(read_json(ROOT/plan['model_config']))}

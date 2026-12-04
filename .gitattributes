@@ -1,1 +1,2 @@
 packages/NEXTLLM-v2-hazirlik.tar.gz filter=lfs diff=lfs merge=lfs -text
+packages/NEXTLLM-olmo3-preview.tar.gz filter=lfs diff=lfs merge=lfs -text

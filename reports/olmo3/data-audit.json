@@ -1,0 +1,239 @@
+{
+  "sources_lock_sha256": "bb763278057b6ca5688c5469130673876ba5b2def9ed9c04850dd4385f7f5f50",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "scope": "Bounded shard-prefix audit, NOT the full Ai2 data or a production corpus",
+  "counts": {
+    "pretrain:read": 1784,
+    "pretrain:rejected:possible_contact_information": 310,
+    "pretrain:rejected:empty_or_corrupt_or_removed": 1,
+    "pretrain:rejected:language_not_confident_tr_or_en": 10,
+    "midtrain:read": 1121,
+    "longcontext:read": 69,
+    "longcontext:rejected:possible_contact_information": 26,
+    "sft:read": 1000,
+    "dpo:read": 1000,
+    "dpo:rejected:language_not_confident_tr_or_en": 91,
+    "dpo:rejected:DPO pair exceeds context; not silently truncated": 51,
+    "dpo:rejected:identical_preferences": 6,
+    "dpo:rejected:possible_contact_information": 6,
+    "dpo:rejected:empty_or_corrupt_or_removed": 1,
+    "dpo:rejected:non_text": 1,
+    "rlvr:read": 2000,
+    "rlvr:rejected:possible_contact_information": 6,
+    "pretrain:rejected:exact_duplicate": 646,
+    "midtrain:rejected:language_not_confident_tr_or_en": 11,
+    "longcontext:rejected:empty_or_corrupt_or_removed": 1,
+    "longcontext:rejected:language_not_confident_tr_or_en": 1,
+    "rlvr:rejected:language_not_confident_tr_or_en": 95
+  },
+  "old_heldout_overlap_groups_removed": 0,
+  "split_policy": "global prompt/exact 64-word-window union across all stages, SHA seed 42 ~80/10/10; exclude overlap with existing val/test",
+  "limitations": [
+    "Near duplicates, translated equivalents and short shared passages can remain.",
+    "Selected shard prefixes are not representative of the complete upstream mixtures.",
+    "Database licenses do not independently clear all underlying source rights."
+  ],
+  "pretrain": {
+    "train": {
+      "file": "data/olmo3/prepared/pretrain/train.bin",
+      "records": 640,
+      "groups": 639,
+      "sha256": "6f8ec3fd03f453742f4bbc5eeebe7d3c65de9302dba9083630747f1db2272a35",
+      "languages": {
+        "en": 640
+      },
+      "tokens": 3826968,
+      "documents_file": "data/olmo3/prepared/pretrain/train.jsonl",
+      "documents_sha256": "0e9b988d019524e10d7ea5fbfe7f3a0abe9f96736f21558f48e0de6b9e28c157"
+    },
+    "val": {
+      "file": "data/olmo3/prepared/pretrain/val.bin",
+      "records": 84,
+      "groups": 84,
+      "sha256": "606f255ce1bd03f12076316bb499476dc982373b00df54cee8069abea5cb0ce4",
+      "languages": {
+        "en": 84
+      },
+      "tokens": 740754,
+      "documents_file": "data/olmo3/prepared/pretrain/val.jsonl",
+      "documents_sha256": "05ae4d2323c7026a5ceb88604d31d321a5623e8a1e00a97296adce17eadfe261"
+    },
+    "test": {
+      "file": "data/olmo3/prepared/pretrain/test.bin",
+      "records": 93,
+      "groups": 93,
+      "sha256": "2745a85013f917bdf6025d17c0098d9fdd2892fc9ecd7970d1babfa21af1af8b",
+      "languages": {
+        "en": 93
+      },
+      "tokens": 639877,
+      "documents_file": "data/olmo3/prepared/pretrain/test.jsonl",
+      "documents_sha256": "545fdb10ef61890d123cb8a0a26f912234bf192bb2fe96169887b8e98c6284f4"
+    }
+  },
+  "midtrain": {
+    "train": {
+      "file": "data/olmo3/prepared/midtrain/train.bin",
+      "records": 895,
+      "groups": 895,
+      "sha256": "8e0773419856e4b8055d5b834d1b1e5f1f68fa312d0d27cbb25d2d336fa33891",
+      "languages": {
+        "en": 895
+      },
+      "tokens": 704763,
+      "documents_file": "data/olmo3/prepared/midtrain/train.jsonl",
+      "documents_sha256": "f0c22a5ca66d1d04e936b1c39e2861c693fd6348a039c5e304fd64695732f2e8"
+    },
+    "val": {
+      "file": "data/olmo3/prepared/midtrain/val.bin",
+      "records": 108,
+      "groups": 108,
+      "sha256": "2db9b72b22b8563fea0cd7b53f59df3134dabefdbbeb944b54e2e3243776c873",
+      "languages": {
+        "en": 108
+      },
+      "tokens": 82671,
+      "documents_file": "data/olmo3/prepared/midtrain/val.jsonl",
+      "documents_sha256": "df6ad5b3063034d8e19e0696d47b51dfe9a29a0676ed678c702a2788eede1a16"
+    },
+    "test": {
+      "file": "data/olmo3/prepared/midtrain/test.bin",
+      "records": 107,
+      "groups": 107,
+      "sha256": "78fc3629cb68f8fcd5b7d2f6534cdba6f56fa8740c697c74cb896deb26153df7",
+      "languages": {
+        "en": 107
+      },
+      "tokens": 88338,
+      "documents_file": "data/olmo3/prepared/midtrain/test.jsonl",
+      "documents_sha256": "5d7503b666def28d7b5af23bcdf9bdaf4e30e8bd76880baa62dc1dd0e9935123"
+    }
+  },
+  "longcontext": {
+    "train": {
+      "file": "data/olmo3/prepared/longcontext/train.bin",
+      "records": 36,
+      "groups": 36,
+      "sha256": "c84ed037bdc5ee4ef633d9e2b3400b19b3338035c720c7f533b2ae9efb11a9c6",
+      "languages": {
+        "en": 36
+      },
+      "tokens": 2572961,
+      "documents_file": "data/olmo3/prepared/longcontext/train.jsonl",
+      "documents_sha256": "cbe9a0aec1b71dd162e00fab8394374dcaa248cbf5b602cc777db7de0052cb13"
+    },
+    "val": {
+      "file": "data/olmo3/prepared/longcontext/val.bin",
+      "records": 3,
+      "groups": 3,
+      "sha256": "d6ec843a45752eb0a70a18e8109bfdf3ae8f676d1e1027afbda997d6cc84008c",
+      "languages": {
+        "en": 3
+      },
+      "tokens": 209092,
+      "documents_file": "data/olmo3/prepared/longcontext/val.jsonl",
+      "documents_sha256": "783e79df4daf91ea1f5a54358645d711603cc23f3f8e30153bf4f95f5d9c720d"
+    },
+    "test": {
+      "file": "data/olmo3/prepared/longcontext/test.bin",
+      "records": 2,
+      "groups": 2,
+      "sha256": "92337df1fcf3ec4d83d4629973641e16119a8ba79f3b506d5b66deea6cbc6816",
+      "languages": {
+        "en": 2
+      },
+      "tokens": 201048,
+      "documents_file": "data/olmo3/prepared/longcontext/test.jsonl",
+      "documents_sha256": "f610b3a301aad0aac88661d451bb011b9e972b81d05b666fd00227854fd46dc4"
+    }
+  },
+  "sft": {
+    "train": {
+      "file": "data/olmo3/prepared/sft/train.jsonl",
+      "records": 818,
+      "groups": 641,
+      "sha256": "2a44996b198ed6b0bcbfd55bc38e21172cd7fe6f5f3aaf99190f968ee1b7fd67",
+      "languages": {
+        "en": 818
+      }
+    },
+    "val": {
+      "file": "data/olmo3/prepared/sft/val.jsonl",
+      "records": 91,
+      "groups": 79,
+      "sha256": "7a27f5fe869e709d860e5c03131912acbca96ec3ba5a952b55a6b53828d1a545",
+      "languages": {
+        "en": 91
+      }
+    },
+    "test": {
+      "file": "data/olmo3/prepared/sft/test.jsonl",
+      "records": 91,
+      "groups": 83,
+      "sha256": "81a05a55587f6580bbba7d81ad42fd54f0afdb76a9d61afeb1450be0808ed2de",
+      "languages": {
+        "en": 91
+      }
+    }
+  },
+  "dpo": {
+    "train": {
+      "file": "data/olmo3/prepared/dpo/train.jsonl",
+      "records": 684,
+      "groups": 677,
+      "sha256": "5845b0091492604aca19806a81909a0da47657dd72915a34695b98f5bdc3862a",
+      "languages": {
+        "en": 683,
+        "tr": 1
+      }
+    },
+    "val": {
+      "file": "data/olmo3/prepared/dpo/val.jsonl",
+      "records": 84,
+      "groups": 84,
+      "sha256": "0c5f17f66e8159c134accd34e6a7f5de8d4d2f22b66e1f54d80abdd0b58d859d",
+      "languages": {
+        "en": 84
+      }
+    },
+    "test": {
+      "file": "data/olmo3/prepared/dpo/test.jsonl",
+      "records": 76,
+      "groups": 74,
+      "sha256": "da708e5865cf3e77c6bdf53ca5ee7eb53d8c35e7d9a68b6116250f803260a179",
+      "languages": {
+        "en": 76
+      }
+    }
+  },
+  "rlvr": {
+    "train": {
+      "file": "data/olmo3/prepared/rlvr/train.jsonl",
+      "records": 1544,
+      "groups": 1544,
+      "sha256": "f3c8debdf2dfb9963956e0b46660242d8e9d92d36dce2aa457cf7fdc9d801453",
+      "languages": {
+        "en": 1543,
+        "tr": 1
+      }
+    },
+    "val": {
+      "file": "data/olmo3/prepared/rlvr/val.jsonl",
+      "records": 174,
+      "groups": 174,
+      "sha256": "c42c519ed6e4ea68297eb80ae6d536d54763473187b05917d023d305755d7c4c",
+      "languages": {
+        "en": 174
+      }
+    },
+    "test": {
+      "file": "data/olmo3/prepared/rlvr/test.jsonl",
+      "records": 181,
+      "groups": 181,
+      "sha256": "08d26f5736f11dffdd27a96a0608acd4c393538865a4f88cffcc2188117a87ee",
+      "languages": {
+        "en": 181
+      }
+    }
+  }
+}

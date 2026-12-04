@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "upstream": "Ai2 Olmo 3 Instruct pathway",
+  "selection": "Bounded source-stratified shards for adapter audit, not a representative or full training mix",
+  "sources": [
+    {
+      "stage": "pretrain",
+      "repo": "allenai/dolma3_mix-6T",
+      "revision": "689a3ea2d8217e64d73a5058913fa43ad15e81aa",
+      "path": "data/olmocr_science_pdfs-education_and_jobs/shard_00029536.jsonl.zst",
+      "bytes": 9295787,
+      "sha256": "2c47b8b3028ac506bdd1ebd5fb9c3c3877f01f657822184fa59f053671b067b0",
+      "local_file": "data/olmo3/raw/dolma3_mix-6T/shard_00029536.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "901a231cdcae33ea8ce765d1bdef7606555780c4a108b0bcf046a65fa5d5adf9"
+    },
+    {
+      "stage": "midtrain",
+      "repo": "allenai/dolma3_dolmino_mix-100B-1025",
+      "revision": "f23942ae8a8114af6e992efe8188ce8c531acd16",
+      "path": "data/wiki_to_rcqa-part2/00023_f265.jsonl.zst",
+      "bytes": 32829,
+      "sha256": "8214195878495765c94dd35c850791de554d744f101a2a1f08d67e28cfd6f310",
+      "local_file": "data/olmo3/raw/dolma3_dolmino_mix-100B-1025/00023_f265.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "140a245b86919a292efac76e801445caf2d3c0d1dba89c27b21e41fe55e6332a"
+    },
+    {
+      "stage": "longcontext",
+      "repo": "allenai/dolma3_longmino_mix-50B-1025",
+      "revision": "8c0b3b265f95514c0f1b643c95da518e261a32a7",
+      "path": "data/olmocr_science_pdfs-high_quality-home_hobbies-2e14/home_hobbies_p060_shard_00005984.jsonl.zst",
+      "bytes": 34425,
+      "sha256": "d509cd3017b6aa241aa36323114086a5efd17f90797fa95d8c94c7a7029c3f0e",
+      "local_file": "data/olmo3/raw/dolma3_longmino_mix-50B-1025/home_hobbies_p060_shard_00005984.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "7f591dd4172838f67da4a11714d2865486917e584acc27cded201598d37ee49a"
+    },
+    {
+      "stage": "sft",
+      "repo": "allenai/Dolci-Instruct-SFT",
+      "revision": "bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221",
+      "path": "data/train-00010-of-00015.parquet",
+      "bytes": 96264948,
+      "sha256": "5e56730a541f69db586167e9595a8a7907d7946f590aac83e204d8400b479766",
+      "local_file": "data/olmo3/raw/Dolci-Instruct-SFT/train-00010-of-00015.parquet",
+      "license": "odc-by",
+      "card_sha256": "db0307ffbeab4a90bb41cb966fcc2bca09ce3495afcdb8e173c0370287002a5b"
+    },
+    {
+      "stage": "dpo",
+      "repo": "allenai/Dolci-Instruct-DPO",
+      "revision": "aed155cf32e809b590490b6c3577ee4b0d0a5019",
+      "path": "data/train-00001-of-00004.parquet",
+      "bytes": 200664462,
+      "sha256": "6a504a884b70d292d987d6e39b52c48dbf1a34faf5e88cb6fa7b334e7f2610fb",
+      "local_file": "data/olmo3/raw/Dolci-Instruct-DPO/train-00001-of-00004.parquet",
+      "license": "odc-by",
+      "card_sha256": "a1096bd7355b83b2cdf5d780a1658fe0cd6d68275fc7d32e9fce2ac7d3af1ff7"
+    },
+    {
+      "stage": "rlvr",
+      "repo": "allenai/Dolci-Instruct-RL",
+      "revision": "1a8d79b1012d77e4bb1fd7f699c5c7eb33ef931e",
+      "path": "data/train-00000-of-00003.parquet",
+      "bytes": 43129635,
+      "sha256": "f7b13e5d8d9dda83f8ac153d89667386dac7ac34ee1c40d07b103f37acecd610",
+      "local_file": "data/olmo3/raw/Dolci-Instruct-RL/train-00000-of-00003.parquet",
+      "license": null,
+      "card_sha256": "6596fc0bfec5e373b391c06d97f75b4ec273e307a1ca8abb751314d0dfeb1dde"
+    },
+    {
+      "stage": "pretrain",
+      "repo": "allenai/dolma3_mix-6T",
+      "revision": "689a3ea2d8217e64d73a5058913fa43ad15e81aa",
+      "path": "data/common_crawl-games-0018/shard_00000656.jsonl.zst",
+      "bytes": 6162880,
+      "sha256": "82eb4c0d6c3d0ad19e5430220632d719cd5fafb00af059f68c01369c0d45cbcf",
+      "local_file": "data/olmo3/raw/dolma3_mix-6T/shard_00000656.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "901a231cdcae33ea8ce765d1bdef7606555780c4a108b0bcf046a65fa5d5adf9"
+    },
+    {
+      "stage": "midtrain",
+      "repo": "allenai/dolma3_dolmino_mix-100B-1025",
+      "revision": "f23942ae8a8114af6e992efe8188ce8c531acd16",
+      "path": "data/tinymath-mind/output_030.jsonl.zst",
+      "bytes": 4193795,
+      "sha256": "b77c1ce04f69194f8fed2b81e23462cf899bf397272d9586c28bfe1285339ecd",
+      "local_file": "data/olmo3/raw/dolma3_dolmino_mix-100B-1025/output_030.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "140a245b86919a292efac76e801445caf2d3c0d1dba89c27b21e41fe55e6332a"
+    },
+    {
+      "stage": "longcontext",
+      "repo": "allenai/dolma3_longmino_mix-50B-1025",
+      "revision": "8c0b3b265f95514c0f1b643c95da518e261a32a7",
+      "path": "data/olmocr_science_pdfs-high_quality-science_tech-2e15/science_tech_p050_shard_00003066.jsonl.zst",
+      "bytes": 4370380,
+      "sha256": "0cc50d3c1552fcfc69b0e02e0c1146ef53130916db813b18882a31a2087368b8",
+      "local_file": "data/olmo3/raw/dolma3_longmino_mix-50B-1025/science_tech_p050_shard_00003066.jsonl.zst",
+      "license": "odc-by",
+      "card_sha256": "7f591dd4172838f67da4a11714d2865486917e584acc27cded201598d37ee49a"
+    },
+    {
+      "stage": "rlvr",
+      "repo": "allenai/Dolci-Instruct-RL",
+      "revision": "1a8d79b1012d77e4bb1fd7f699c5c7eb33ef931e",
+      "path": "data/train-00002-of-00003.parquet",
+      "bytes": 131710854,
+      "sha256": "296fe53c814505a740a99b8b42feadfe75d2241d8ce5ada850e7e4b192b4bb12",
+      "local_file": "data/olmo3/raw/Dolci-Instruct-RL/train-00002-of-00003.parquet",
+      "license": null,
+      "card_sha256": "6596fc0bfec5e373b391c06d97f75b4ec273e307a1ca8abb751314d0dfeb1dde"
+    }
+  ]
+}

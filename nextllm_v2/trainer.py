@@ -13,6 +13,9 @@ from checkpoint import find_latest_checkpoint,restore_rng
 from recovery import StopRequest,TrainingLock,ResumableBatchSampler
 from utils import set_seed
 from optim import adamw_groups
+from .curriculum import load_parent
+from .rlvr import VerifierDataset,collect_rollouts,objective as rlvr_objective
+from .preference import PreferenceDataset,collate_preferences,response_logps,dpo_loss
 from . import bundles
 from .data import PackedDataset,ChatDataset,collate
 from .planning import ROOT,read_json,file_sha,canonical_sha,parameter_count,preflight
@@ -32,6 +35,7 @@ def _rows(path):
 def train(plan,*,qualification=False,stop_after_steps=None):
     if plan['precision']!='bf16':raise ValueError('Only the declared BF16 production precision is supported')
     config=read_json(plan['model_config'])
+    if plan['phase']=='rlvr' and config['dropout']!=0:raise ValueError('RLVR requires dropout=0 for on-policy rollout likelihoods')
     if qualification:
         if plan.get('purpose')!='qualification' or parameter_count(config)>=1000000:
             raise ValueError('Qualification cannot substitute a small model for the production target')
@@ -52,6 +56,12 @@ def train(plan,*,qualification=False,stop_after_steps=None):
     elif plan['phase']=='sft':
         dataset=ChatDataset(_rows(manifest['train']['file']),tokenizer,plan['sequence_length'])
         make_batch=lambda batch:collate(batch,tokenizer.pad_id)
+    elif plan['phase']=='dpo':
+        dataset=PreferenceDataset(_rows(manifest['train']['file']),tokenizer,plan['sequence_length'])
+        make_batch=lambda batch:collate_preferences(batch,tokenizer.pad_id)
+    elif plan['phase']=='rlvr':
+        dataset=VerifierDataset(_rows(manifest['train']['file']),tokenizer,plan['sequence_length'],plan.get('max_new_tokens',128))
+        make_batch=list
     else:raise ValueError('Unknown phase')
     batches=math.ceil(len(dataset)/plan['micro_batch_size'])
     accumulation=plan['gradient_accumulation']
@@ -65,9 +75,13 @@ def train(plan,*,qualification=False,stop_after_steps=None):
     output=Path(plan['output_dir'])
     with TrainingLock(output):
         device=torch.device('cpu' if qualification else 'cuda')
-        implementation=['model.py','config.py','checkpoint.py','recovery.py','attention.py','transformer_block.py','embeddings.py','rmsnorm.py','mlp.py','rope.py','lm_head.py','utils.py','nextllm_v2/trainer.py','nextllm_v2/bundles.py','nextllm_v2/data.py','nextllm_v2/tokenization.py','optim.py']
+        implementation=['model.py','config.py','checkpoint.py','recovery.py','attention.py','transformer_block.py','embeddings.py','rmsnorm.py','mlp.py','rope.py','lm_head.py','utils.py','nextllm_v2/trainer.py','nextllm_v2/bundles.py','nextllm_v2/data.py','nextllm_v2/tokenization.py','optim.py','nextllm_v2/curriculum.py','nextllm_v2/preference.py','nextllm_v2/rlvr.py','nextllm_v2/olmo3_data.py','inference.py']
         runtime={'torch':str(torch.__version__),'python':platform.python_version(),'device':device.type,
                  'cuda':torch.version.cuda,'implementation_sha256':canonical_sha({p:file_sha(ROOT/p) for p in implementation})}
+        parent_path=parent_saved=None
+        if plan.get('parent_run'):
+            parent_path,parent_saved=load_parent(plan,config,tokenizer)
+            runtime['parent_sha256']=file_sha(parent_path)
         set_seed(plan['seed'])
         model=NEXTModel(ModelConfig(**config)).to(device)
         model.gradient_checkpointing=plan['gradient_checkpointing']
@@ -90,20 +104,17 @@ def train(plan,*,qualification=False,stop_after_steps=None):
             if progress['epoch']==max_epochs and not progress['complete']:raise ValueError('Incomplete checkpoint has exhausted its data budget')
             if plan['phase']=='pretrain' and not 0<=progress['tokens_seen']<=plan['target_tokens']:raise ValueError('Invalid saved token count')
             print('Resumed optimizer step',step,'epoch',progress['epoch'],'batch',progress['next_batch'],flush=True)
-        elif plan['phase']=='sft':
-            parent=find_latest_checkpoint(plan['parent_run'])
-            if parent is None:raise ValueError('Missing pretrained V2 weights')
-            saved,parent_tokenizer=bundles.read(parent,str(device))
-            if saved['extra_info']['phase']!='pretrain' or not saved['progress'].get('complete'):raise ValueError('Parent pretraining is incomplete')
-            if saved['config']!=config or parent_tokenizer.fingerprint!=tokenizer.fingerprint:raise ValueError('SFT parent is incompatible')
-            # The parent language gate is bound to these exact checkpoint bytes.
-            evaluation=read_json(plan['parent_evaluation'])
-            if (evaluation.get('checkpoint_sha256')!=file_sha(parent) or not evaluation.get('language_gate',{}).get('passed')
-                or evaluation.get('phase')!='pretrain' or evaluation.get('split')!='test'
-                or evaluation.get('tokenizer_fingerprint')!=tokenizer.fingerprint
-                or evaluation.get('gates_sha256')!=canonical_sha(read_json('configs/v2/gates.json'))):
-                raise ValueError('Parent language evaluation does not match the weights')
-            model.load_state_dict(saved['model_state_dict'],strict=True)
+        elif parent_saved is not None:
+            model.load_state_dict(parent_saved['model_state_dict'],strict=True)
+        elif plan['phase'] in ['sft','dpo','rlvr']:
+            raise ValueError('Posttraining requires a verified parent stage')
+        reference=None
+        if plan['phase'] in ['dpo','rlvr']:
+            reference=NEXTModel(ModelConfig(**config)).to(device)
+            reference.load_state_dict(parent_saved['model_state_dict'],strict=True)
+            reference.eval();reference.requires_grad_(False)
+            # Reference initialization must not perturb the resumed policy RNG.
+            if path:restore_rng(saved['rng_state'])
         last=time.monotonic()
         def persist():
             nonlocal last
@@ -125,8 +136,12 @@ def train(plan,*,qualification=False,stop_after_steps=None):
                 loader=DataLoader(dataset,batch_sampler=sampler,collate_fn=make_batch,
                                   generator=torch.Generator().manual_seed(plan['seed']+epoch),num_workers=0)
                 model.train()
-                for index,(x,y) in enumerate(loader,start=start):
-                    x=x.to(device);y=y.to(device)
+                for index,batch in enumerate(loader,start=start):
+                    advantages=None
+                    if plan['phase']=='rlvr':
+                        x,y,advantages,metrics=collect_rollouts(model,batch,tokenizer,plan,device)
+                        progress['rollout_metrics']=metrics;model.train()
+                    else:x,y=batch;x=x.to(device);y=y.to(device)
                     input_tokens=y.numel()
                     if plan['phase']=='pretrain':
                         remaining=plan['target_tokens']-progress['tokens_seen']
@@ -136,10 +151,22 @@ def train(plan,*,qualification=False,stop_after_steps=None):
                     targets=int((y!=-100).sum())
                     context=torch.autocast(device_type='cuda',dtype=torch.bfloat16) if device.type=='cuda' else nullcontext()
                     with context:
-                        logits=model(x,attention_mask=x.ne(tokenizer.pad_id)) if plan['phase']=='sft' else model(x)
-                        loss=F.cross_entropy(logits.float().reshape(-1,config['vocab_size']),y.reshape(-1),ignore_index=-100,reduction='sum')
+                        logits=model(x,attention_mask=x.ne(tokenizer.pad_id)) if plan['phase'] in ['sft','dpo','rlvr'] else model(x)
+                        if plan['phase']=='dpo':
+                            with torch.no_grad():ref_logits=reference(x,attention_mask=x.ne(tokenizer.pad_id))
+                            loss=dpo_loss(response_logps(logits,y),response_logps(ref_logits,y),plan.get('dpo_beta',.1)).sum()
+                            normalization=x.size(0)//2
+                        elif plan['phase']=='rlvr':
+                            with torch.no_grad():
+                                old_logits=model(x,attention_mask=x.ne(tokenizer.pad_id))
+                                ref_logits=reference(x,attention_mask=x.ne(tokenizer.pad_id))
+                            loss=rlvr_objective(logits,old_logits,ref_logits,y,advantages,plan)*targets
+                            normalization=0 if not bool(advantages.any()) and float(loss.detach())==0. else targets
+                        else:
+                            loss=F.cross_entropy(logits.float().reshape(-1,config['vocab_size']),y.reshape(-1),ignore_index=-100,reduction='sum')
+                            normalization=targets
                     if not bool(torch.isfinite(loss)):raise RuntimeError('Non-finite training loss; last durable checkpoint retained')
-                    loss.backward();micro+=1;valid_targets+=targets;loss_sum+=float(loss.detach())
+                    loss.backward();micro+=1;valid_targets+=normalization;loss_sum+=float(loss.detach())
                     progress['tokens_seen']+=input_tokens if plan['phase']=='pretrain' else targets
                     progress['loss_targets_seen']+=targets
                     last_batch=index+1==batches
@@ -156,7 +183,7 @@ def train(plan,*,qualification=False,stop_after_steps=None):
                         progress['last_train_loss']=loss_sum/valid_targets if valid_targets else None
                         print(json.dumps({'step':step,'tokens_seen':progress['tokens_seen'],'train_loss':progress['last_train_loss'],'learning_rate':scheduler.get_last_lr()[0]}),flush=True)
                         micro=0;valid_targets=0;loss_sum=0.
-                        progress['complete']=bool(reached or (plan['phase']=='sft' and epoch+1==max_epochs and last_batch))
+                        progress['complete']=bool(reached or (plan['phase'] in ['sft','dpo','rlvr'] and epoch+1==max_epochs and last_batch))
                         stop=stopping.requested or (stop_after_steps is not None and step>=stop_after_steps)
                         if step%plan['save_every_steps']==0 or time.monotonic()-last>=plan['save_every_seconds'] or stop or progress['complete']:persist()
                         if stop or progress['complete']:return

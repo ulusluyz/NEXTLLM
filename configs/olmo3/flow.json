@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "NEXTLLM-1B Turkish-first Olmo-3-inspired Instruct flow",
+  "source_lock": "configs/olmo3/sources.lock.json",
+  "not_an_ai2_reproduction": true,
+  "model_weights": "fresh NEXT LLM only; no Ai2 weights or source tokenizer IDs",
+  "language_policy": {
+    "tr_token_floor": 0.8,
+    "en_token_ceiling": 0.2,
+    "policy": "Proposed NEXT-specific mix; measured after NEXT tokenization, never assumed from row counts. No automatic translation or example generation."
+  },
+  "stages": [
+    {
+      "id": "pretrain",
+      "plan": "configs/olmo3/pretrain.json",
+      "training_runner": true,
+      "requires": "qualified full pretraining mixture"
+    },
+    {
+      "id": "midtrain",
+      "plan": "configs/olmo3/midtrain.json",
+      "training_runner": true,
+      "requires": "completed and independently evaluated previous stage"
+    },
+    {
+      "id": "longcontext",
+      "plan": "configs/olmo3/longcontext.json",
+      "training_runner": true,
+      "requires": "completed and independently evaluated previous stage"
+    },
+    {
+      "id": "sft",
+      "plan": "configs/olmo3/sft.json",
+      "training_runner": true,
+      "requires": "completed and independently evaluated previous stage"
+    },
+    {
+      "id": "dpo",
+      "plan": "configs/olmo3/dpo.json",
+      "training_runner": true,
+      "requires": "completed and independently evaluated previous stage"
+    },
+    {
+      "id": "rlvr",
+      "plan": "configs/olmo3/rlvr.json",
+      "training_runner": true,
+      "requires": "completed and independently evaluated previous stage",
+      "scope": "Native on-policy group-relative updates, exact_numeric verifier only, no arbitrary code or LLM judge"
+    }
+  ]
+}

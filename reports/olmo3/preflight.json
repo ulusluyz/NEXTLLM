@@ -1,0 +1,185 @@
+{
+  "flow": "NEXTLLM-1B Turkish-first Olmo-3-inspired Instruct flow",
+  "ready": false,
+  "stages": [
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "INSUFFICIENT_UNIQUE_PRETRAIN_TOKENS",
+        "TOKEN_BUDGET_EXCEEDS_DATA_PASS_LIMIT"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9544032256,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5946355712,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-pretrain",
+      "phase": "pretrain",
+      "parameter_count": 1012500480,
+      "stage": "pretrain",
+      "plan_sha256": "1aacc9ff44737f27ddefd93bdec2571cc477a219b662e419698a421ee3456c5d"
+    },
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "INSUFFICIENT_UNIQUE_PRETRAIN_TOKENS",
+        "TOKEN_BUDGET_EXCEEDS_DATA_PASS_LIMIT",
+        "PARENT_EVALUATION_NOT_PASSED"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9467441152,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5869809664,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-midtrain",
+      "phase": "pretrain",
+      "parameter_count": 1012500480,
+      "stage": "midtrain",
+      "plan_sha256": "2437078ce8339aacc866e8e297dce3b6d931df01cb15887e4a282d9012507675"
+    },
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "INSUFFICIENT_UNIQUE_PRETRAIN_TOKENS",
+        "TOKEN_BUDGET_EXCEEDS_DATA_PASS_LIMIT",
+        "PARENT_EVALUATION_NOT_PASSED"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9467441152,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5869809664,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-longcontext",
+      "phase": "pretrain",
+      "parameter_count": 1012500480,
+      "stage": "longcontext",
+      "plan_sha256": "344b6d29a82e888ea95c4821424feb61c05e9b2ff45a52c5633680875e9ae99a"
+    },
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "ASSISTANT_DATA_SCOPE_INSUFFICIENT",
+        "PARENT_EVALUATION_NOT_PASSED"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9467441152,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5869809664,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-sft",
+      "phase": "sft",
+      "parameter_count": 1012500480,
+      "stage": "sft",
+      "plan_sha256": "80b58b3714e7bb6619697fd58b9c8c9d25226f096def434a629851f055feb5f8"
+    },
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "INSUFFICIENT_STAGE_RECORDS",
+        "DPO_DATA_NOT_QUALIFIED",
+        "PARENT_EVALUATION_NOT_PASSED"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9467441152,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5869809664,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-dpo",
+      "phase": "dpo",
+      "parameter_count": 1012500480,
+      "stage": "dpo",
+      "plan_sha256": "5c7d5880043bf7996cb8f81656ae8dcd6f64e914941b26e8b596ce38170e8992"
+    },
+    {
+      "ready": false,
+      "issues": [
+        "GPU_NOT_AVAILABLE",
+        "INSUFFICIENT_CHECKPOINT_DISK",
+        "INSUFFICIENT_HOST_MEMORY",
+        "INSUFFICIENT_AVAILABLE_HOST_MEMORY",
+        "AUDIT_PREVIEW_NOT_PRODUCTION_CORPUS",
+        "LANGUAGE_MIX_UNMEASURED",
+        "INSUFFICIENT_STAGE_RECORDS",
+        "RLVR_DATA_NOT_QUALIFIED",
+        "PARENT_EVALUATION_NOT_PASSED"
+      ],
+      "hardware": {
+        "cuda": false,
+        "gpus": 0,
+        "cpu_quota": 2.0,
+        "physical_memory_bytes": 10452434944,
+        "physical_available_memory_bytes": 9467441152,
+        "cgroup_memory_limit_bytes": 8589934592,
+        "memory_bytes": 8589934592,
+        "available_memory_bytes": 5869809664,
+        "free_disk_bytes": 1450745856,
+        "torch_version": "2.15.0+cpu"
+      },
+      "plan_name": "nextllm-1b-olmo3-rlvr",
+      "phase": "rlvr",
+      "parameter_count": 1012500480,
+      "stage": "rlvr",
+      "plan_sha256": "92d46e6072c5c6c6a9cafce7ac65d85698d79b75ab261ec3164ace4578c21d57"
+    }
+  ]
+}

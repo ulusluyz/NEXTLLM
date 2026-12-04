@@ -1,0 +1,42 @@
+Read pretrain shard_00029536.jsonl.zst accepted total 493
+Read midtrain 00023_f265.jsonl.zst accepted total 614
+Read longcontext home_hobbies_p060_shard_00005984.jsonl.zst accepted total 614
+Read sft train-00010-of-00015.parquet accepted total 1614
+Read dpo train-00001-of-00004.parquet accepted total 2458
+Read rlvr train-00000-of-00003.parquet accepted total 3453
+Read pretrain shard_00000656.jsonl.zst accepted total 3777
+Read midtrain output_030.jsonl.zst accepted total 4766
+Read longcontext science_tech_p050_shard_00003066.jsonl.zst accepted total 4807
+Read rlvr train-00002-of-00003.parquet accepted total 5711
+{
+  "pretrain": {
+    "train": 640,
+    "val": 84,
+    "test": 93
+  },
+  "midtrain": {
+    "train": 895,
+    "val": 108,
+    "test": 107
+  },
+  "longcontext": {
+    "train": 36,
+    "val": 3,
+    "test": 2
+  },
+  "sft": {
+    "train": 818,
+    "val": 91,
+    "test": 91
+  },
+  "dpo": {
+    "train": 684,
+    "val": 84,
+    "test": 76
+  },
+  "rlvr": {
+    "train": 1544,
+    "val": 174,
+    "test": 181
+  }
+}

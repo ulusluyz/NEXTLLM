@@ -109,3 +109,7 @@ Bu güncelleme büyük modelin eğitimini tamamlamaz; encoder veya cross-attenti
 ## Son inceleme düzeltmeleri
 
 RMSNorm decay grubu, fiziksel RAM ön kontrolü, EOS→BOS loss/perplexity maskesi ve arşivin Git LFS'e geçişi uygulandı. Önceki optimizer grupları veya kod imzası değiştiğinde exact resume sessizce sürmez. Güncel toplam doğrulama 137 CPU testidir; [ayrıntılar](REVIEW_FIXES.md). Eski arşiv blob'u Git geçmişinde korunur; depo geçmişi küçültülmüş sayılmaz.
+
+## Olmo 3 uyarlaması — 4 Aralık 2026
+
+Ai2'nin açık veri aşamalarının 1B/Türkçe öncelikli uyarlaması `configs/olmo3` altında; kaynak, veri, native DPO/sayısal RLVR ve sınırlamalar [OLMO3_ADAPTATION.md](OLMO3_ADAPTATION.md) içinde açıklanır. Mevcut 4096 config'i korunur, 8192 yalnızca ayrı bir aşama hedefidir. Önizleme verileri üretime uygun değildir; gerçek 1B eğitim yapılmadı. Toplam yerel doğrulama 158 test.

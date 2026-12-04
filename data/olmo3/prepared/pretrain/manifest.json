@@ -1,0 +1,48 @@
+{
+  "runtime": "nextllm-v2",
+  "stage": "pretrain",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "ready_for_general_assistant_sft": false,
+  "ready_for_dpo": false,
+  "ready_for_rlvr": false,
+  "audit_only": true,
+  "sources_lock_sha256": "bb763278057b6ca5688c5469130673876ba5b2def9ed9c04850dd4385f7f5f50",
+  "loss_boundary_policy": "mask_eos_to_bos",
+  "token_budget_unit": "input_stream_tokens",
+  "train": {
+    "file": "data/olmo3/prepared/pretrain/train.bin",
+    "records": 640,
+    "groups": 639,
+    "sha256": "6f8ec3fd03f453742f4bbc5eeebe7d3c65de9302dba9083630747f1db2272a35",
+    "languages": {
+      "en": 640
+    },
+    "tokens": 3826968,
+    "documents_file": "data/olmo3/prepared/pretrain/train.jsonl",
+    "documents_sha256": "0e9b988d019524e10d7ea5fbfe7f3a0abe9f96736f21558f48e0de6b9e28c157"
+  },
+  "val": {
+    "file": "data/olmo3/prepared/pretrain/val.bin",
+    "records": 84,
+    "groups": 84,
+    "sha256": "606f255ce1bd03f12076316bb499476dc982373b00df54cee8069abea5cb0ce4",
+    "languages": {
+      "en": 84
+    },
+    "tokens": 740754,
+    "documents_file": "data/olmo3/prepared/pretrain/val.jsonl",
+    "documents_sha256": "05ae4d2323c7026a5ceb88604d31d321a5623e8a1e00a97296adce17eadfe261"
+  },
+  "test": {
+    "file": "data/olmo3/prepared/pretrain/test.bin",
+    "records": 93,
+    "groups": 93,
+    "sha256": "2745a85013f917bdf6025d17c0098d9fdd2892fc9ecd7970d1babfa21af1af8b",
+    "languages": {
+      "en": 93
+    },
+    "tokens": 639877,
+    "documents_file": "data/olmo3/prepared/pretrain/test.jsonl",
+    "documents_sha256": "545fdb10ef61890d123cb8a0a26f912234bf192bb2fe96169887b8e98c6284f4"
+  }
+}

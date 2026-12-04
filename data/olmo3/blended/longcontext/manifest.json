@@ -1,0 +1,51 @@
+{
+  "runtime": "nextllm-v2",
+  "stage": "longcontext",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "ready_for_general_assistant_sft": false,
+  "ready_for_dpo": false,
+  "ready_for_rlvr": false,
+  "audit_only": true,
+  "sources_lock_sha256": "bb763278057b6ca5688c5469130673876ba5b2def9ed9c04850dd4385f7f5f50",
+  "loss_boundary_policy": "mask_eos_to_bos",
+  "token_budget_unit": "input_stream_tokens",
+  "train": {
+    "file": "data/olmo3/blended/longcontext/train.bin",
+    "sha256": "7528d717ec0f1601d7d80c344e0938ce6e9385288fa264c41eb702e6b2fec4dd",
+    "records": 237,
+    "language_content_tokens": {
+      "tr": 1421769,
+      "en": 344443
+    },
+    "tokens": 1766686,
+    "documents_file": "data/olmo3/blended/longcontext/train.jsonl",
+    "documents_sha256": "8dfb2507c225bc823a47378f41a7c773a7ece755328d64707af7cb0ab65e22cf"
+  },
+  "val": {
+    "file": "data/olmo3/blended/longcontext/val.bin",
+    "sha256": "a4eee384042d847243b38fd4ca535b66f47f3d51472d981ad6ea3cd6f3dcf7d0",
+    "records": 27,
+    "language_content_tokens": {
+      "tr": 150817
+    },
+    "tokens": 150871,
+    "documents_file": "data/olmo3/blended/longcontext/val.jsonl",
+    "documents_sha256": "09ee0a0d5d75e374e0fea4b2102aa461fd1a9d8b21ce4d00e0a4745c5ead6355"
+  },
+  "test": {
+    "file": "data/olmo3/blended/longcontext/test.bin",
+    "sha256": "3448b065dc6eb4af614e090312a678565c5cb0ccf03a8b95e75889b212049336",
+    "records": 19,
+    "language_content_tokens": {
+      "tr": 120346
+    },
+    "tokens": 120384,
+    "documents_file": "data/olmo3/blended/longcontext/test.jsonl",
+    "documents_sha256": "7ced499387f5d004510fa0d9664633e4c01b7fab35122ba934243bfc71a8882a"
+  },
+  "mixture_policy": "Turkish content token floor 0.8, other languages at most 0.2; unique records only",
+  "language_content_tokens": {
+    "tr": 1421769,
+    "en": 344443
+  }
+}

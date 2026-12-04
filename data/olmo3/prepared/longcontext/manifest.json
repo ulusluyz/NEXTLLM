@@ -1,0 +1,48 @@
+{
+  "runtime": "nextllm-v2",
+  "stage": "longcontext",
+  "tokenizer_fingerprint": "09d28fded2af5af0380d8f1e6783b876bb75d1db4e1f25400fbec3a03f49d9ce",
+  "ready_for_general_assistant_sft": false,
+  "ready_for_dpo": false,
+  "ready_for_rlvr": false,
+  "audit_only": true,
+  "sources_lock_sha256": "bb763278057b6ca5688c5469130673876ba5b2def9ed9c04850dd4385f7f5f50",
+  "loss_boundary_policy": "mask_eos_to_bos",
+  "token_budget_unit": "input_stream_tokens",
+  "train": {
+    "file": "data/olmo3/prepared/longcontext/train.bin",
+    "records": 36,
+    "groups": 36,
+    "sha256": "c84ed037bdc5ee4ef633d9e2b3400b19b3338035c720c7f533b2ae9efb11a9c6",
+    "languages": {
+      "en": 36
+    },
+    "tokens": 2572961,
+    "documents_file": "data/olmo3/prepared/longcontext/train.jsonl",
+    "documents_sha256": "cbe9a0aec1b71dd162e00fab8394374dcaa248cbf5b602cc777db7de0052cb13"
+  },
+  "val": {
+    "file": "data/olmo3/prepared/longcontext/val.bin",
+    "records": 3,
+    "groups": 3,
+    "sha256": "d6ec843a45752eb0a70a18e8109bfdf3ae8f676d1e1027afbda997d6cc84008c",
+    "languages": {
+      "en": 3
+    },
+    "tokens": 209092,
+    "documents_file": "data/olmo3/prepared/longcontext/val.jsonl",
+    "documents_sha256": "783e79df4daf91ea1f5a54358645d711603cc23f3f8e30153bf4f95f5d9c720d"
+  },
+  "test": {
+    "file": "data/olmo3/prepared/longcontext/test.bin",
+    "records": 2,
+    "groups": 2,
+    "sha256": "92337df1fcf3ec4d83d4629973641e16119a8ba79f3b506d5b66deea6cbc6816",
+    "languages": {
+      "en": 2
+    },
+    "tokens": 201048,
+    "documents_file": "data/olmo3/prepared/longcontext/test.jsonl",
+    "documents_sha256": "f610b3a301aad0aac88661d451bb011b9e972b81d05b666fd00227854fd46dc4"
+  }
+}

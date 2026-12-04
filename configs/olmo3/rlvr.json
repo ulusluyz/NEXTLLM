@@ -1,0 +1,53 @@
+{
+  "name": "nextllm-1b-olmo3-rlvr",
+  "purpose": "production",
+  "phase": "rlvr",
+  "model_config": "configs/olmo3/model-8192.json",
+  "tokenizer": "data/v2/tokenizer/tokenizer.json",
+  "parent_run": "runs/olmo3-dpo",
+  "parent_evaluation": "reports/olmo3/dpo-evaluation.json",
+  "data_manifest": "data/olmo3/blended/rlvr/manifest.json",
+  "output_dir": "runs/olmo3-rlvr",
+  "sequence_length": 8192,
+  "micro_batch_size": 1,
+  "gradient_accumulation": 8,
+  "epochs": 1,
+  "learning_rate": 1e-05,
+  "min_lr_ratio": 0.1,
+  "warmup_steps": 100,
+  "weight_decay": 0.0,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip": 1.0,
+  "gradient_checkpointing": true,
+  "precision": "bf16",
+  "minimum_free_cuda_gib": 48,
+  "minimum_free_disk_gib": 64,
+  "save_every_steps": 100,
+  "save_every_seconds": 300,
+  "keep_checkpoints": 3,
+  "seed": 42,
+  "minimum_host_memory_gib": 32,
+  "stage": "rlvr",
+  "parent_stage": "dpo",
+  "parent_phase": "dpo",
+  "runner_implemented": true,
+  "rollouts_per_prompt": 4,
+  "clip_ratio": 0.2,
+  "kl_beta": 0.01,
+  "supported_verifiers": [
+    "exact_numeric"
+  ],
+  "unsupported_verifiers": [
+    "arbitrary_code",
+    "unregistered_judges"
+  ],
+  "minimum_turkish_token_fraction": 0.8,
+  "maximum_english_token_fraction": 0.2,
+  "minimum_train_records": 10000,
+  "max_new_tokens": 128,
+  "temperature": 0.8,
+  "top_p": 0.95
+}

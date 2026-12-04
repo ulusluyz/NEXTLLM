@@ -1,0 +1,2 @@
+-r requirements-v2.txt
+zstandard==0.25.0

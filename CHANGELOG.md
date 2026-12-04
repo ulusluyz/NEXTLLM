@@ -1,5 +1,14 @@
 # Değişiklik kaydı
 
+## 2026-12-04 — Olmo 3 kaynak ve aşama uyarlaması
+
+- Ai2'nin resmî veri kartları/kodları incelendi; 10 gerçek kaynak dosyası sabit revision, boyut ve SHA256 ile doğrulandı.
+- Türkçe içerik token oranı en az %80 olacak biçimde sınırlı Dolma/Dolci önizlemeleri ve karışımları hazırlandı; tam korpus veya üretim yeterliliği iddia edilmez.
+- Temel→ara→uzun bağlam→SFT→DPO→sayısal RLVR aşama ayarları; doğrulanmış öncül checkpoint ve değerlendirme zorunluluğu eklendi.
+- Donmuş referanslı native DPO ve on-policy grup göreli sayısal RLVR; optimizer/RNG/veri konumuyla devam testleri eklendi.
+- Kendi tokenizer'ımız ve MELA kimliği korundu; Ai2 ağırlıkları ve token ID'leri aktarılmadı. Gerçek 1B eğitim başlatılmadı.
+- Yerel doğrulama: 158 CPU testi. Veri önizleme paketi Git LFS ile yönetilir.
+
 ## 2026-12-03 — İnceleme düzeltmeleri
 
 - Norm/bias parametreleri AdamW decay dışına alındı; tied ağırlıklar tekilleştirilir.

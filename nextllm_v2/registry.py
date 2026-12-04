@@ -6,7 +6,7 @@ from .planning import file_sha,read_json,canonical_sha
 
 def validate_release(checkpoint,evaluation_path,review_path):
     saved,tok=bundles.read(checkpoint);info=saved['extra_info']
-    if info['model_plan'].get('purpose')!='production' or info['phase']!='sft' or not saved['progress'].get('complete'):
+    if info['model_plan'].get('purpose')!='production' or info['phase'] not in ['sft','dpo','rlvr'] or not saved['progress'].get('complete'):
         raise ValueError('Assistant activation requires completed production SFT')
     report=read_json(evaluation_path);review=read_json(review_path);digest=file_sha(checkpoint)
     if report.get('phase')!='assistant' or report.get('split')!='test':raise ValueError('Independent assistant test required')

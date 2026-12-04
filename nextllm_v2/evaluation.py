@@ -50,7 +50,7 @@ def evaluate(checkpoint,output,phase,*,split='val',max_language_tokens=131072):
     plan=saved['extra_info']['model_plan']
     if plan.get('purpose')!='production' or not saved['progress'].get('complete'):raise ValueError('Only completed production weights can be evaluated for activation')
     expected='pretrain' if phase=='pretrain' else 'sft'
-    if saved['extra_info']['phase']!=expected:raise ValueError('Wrong checkpoint phase')
+    if saved['extra_info']['phase'] not in (['sft','dpo','rlvr'] if phase=='assistant' else [expected]):raise ValueError('Wrong checkpoint phase')
     gates=read_json('configs/v2/gates.json');packed=read_json('data/v2/packed/manifest.json')
     if packed['tokenizer_fingerprint']!=tok.fingerprint:raise ValueError('Language dataset tokenizer mismatch')
     spec=packed[split]
