@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "package_name": "NEXTLLM-OLMo3-recete.zip",
+  "package_bytes": 635221,
+  "package_sha256": "78915b920e880a0efebf4113545eb3c9b60b7bd43d0d94b67207860d9e4fee31",
+  "contents": "Source code, original NEXT tokenizer, six production stage plans, Turkish recipe and notebook; no model weights/full corpus",
+  "extracted_package_cpu_tests_passed": 158,
+  "notebook_code_cells_ast_valid": true,
+  "shell_syntax_verified": true,
+  "six_stage_preflight_executed": true,
+  "automatic_eval_paths_verified": true,
+  "missing_checkpoint_and_invalid_stage_rejected": true,
+  "kaggle_live_session_tested": false,
+  "gpu_training_started": false
+}

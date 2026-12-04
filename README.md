@@ -11,6 +11,21 @@ Bu depo şu anda model çekirdeği, küçük eğitim deneyleri ve kesinti sonras
 altyapısını içerir. **Eğitilmiş, dil yeteneği kanıtlanmış bir Türkçe LLM yayımlanmamıştır.**
 Rastgele modelin veya birkaç adımlık denemenin anlamsız çıktı vermesi beklenir.
 
+## Doğrudan kullanılacak 1B reçete
+
+[Altı aşamalı reçete ve komutlar](NEXTLLM_1B_RECETE.md) ·
+[Kaggle notebook](notebooks/NEXTLLM_OLMo3.ipynb)
+
+```bash
+bash scripts/run_olmo3.sh check
+bash scripts/run_olmo3.sh train pretrain
+bash scripts/run_olmo3.sh eval pretrain
+```
+
+`eval`, son sağlam checkpoint'i seçerek bir sonraki aşamanın beklediği raporu
+yazar. Eğitim için donanım, nitelikli tam veri ve öncül değerlendirmeleri gerekir.
+Notebook'un ücretsiz donanımda 1B eğitime sığdığı doğrulanmış değildir.
+
 ## Olmo 3 veri ve eğitim akışı uyarlaması — 4 Aralık 2026
 
 Ai2'nin Dolma/Dolmino/Longmino ve Dolci SFT/DPO/RL veri aşamaları incelendi;
